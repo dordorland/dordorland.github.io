@@ -76,7 +76,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .hero h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sand) 75%,transparent) 62%)}
 .hero .intro{margin:22px 0 28px;font-size:17px;max-width:30em}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px}
-.isle{width:100%;max-width:500px;aspect-ratio:1/0.92;justify-self:center;display:block}
+.isle{width:100%;max-width:520px;aspect-ratio:420/345;justify-self:center;display:block}
 .sway{transform-origin:50% 100%;transform-box:fill-box;animation:sway 4s ease-in-out infinite}
 .drip{animation:drip 4s ease-in infinite}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
@@ -179,34 +179,43 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.25);padding-top:20px;display
 </div>
 </div>
 
-<svg class="isle" viewBox="0 0 500 460" role="img" aria-label="DorDorLand 小島插畫：沙灘上長出一朵珊瑚紅大花，旁邊有綠葉和水滴，四周是藍色海水">
-<ellipse cx="250" cy="372" rx="226" ry="56" fill="#92d5eb"/>
-<path d="M40 380 C60 352 150 344 250 344 C360 344 450 352 462 376 C470 398 400 418 250 420 C110 420 30 404 40 380Z" fill="#67bddb"/>
-<g stroke="#fefaf4" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75">
-<path d="M96 396 q20 -8 40 0"/><path d="M330 404 q22 -8 44 0"/><path d="M200 410 q14 -6 28 0"/>
+<svg class="isle" viewBox="50 0 420 345" role="img" aria-label="DorDorLand 小島插畫：沙灘上長出一朵珊瑚紅大花，旁邊有綠葉和水滴，四周是藍色海水">
+<defs>
+<path id="petal" d="M0 0 C-44 -16 -54 -62 -30 -84 C-14 -98 14 -98 30 -84 C54 -62 44 -16 0 0Z"/>
+<path id="leafp" d="M0 0 C-12 -14 -14 -38 0 -58 C14 -38 12 -14 0 0Z"/>
+<path id="tear" d="M0 -30 C10 -14 18 -2 18 8 a18 18 0 0 1 -36 0 C-18 -2 -10 -14 0 -30Z"/>
+</defs>
+<!-- water puddle -->
+<path d="M72 292 C62 274 92 264 124 264 C160 258 190 268 230 262 C280 256 330 262 372 258 C414 254 452 264 456 284 C460 300 444 308 424 310 C414 322 384 326 352 320 C322 328 282 324 250 328 C214 332 178 322 146 326 C112 330 84 320 88 308 C74 306 66 300 72 292Z" fill="#67bddb"/>
+<path d="M96 284 C120 272 170 276 210 272 C270 266 340 268 390 266 C420 266 440 272 444 282 C410 290 350 286 300 290 C240 294 150 296 96 284Z" fill="#92d5eb"/>
+<g stroke="#d4f0f8" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M104 300 q24 -8 52 -2"/><path d="M168 312 q16 -4 30 0"/><path d="M356 306 q22 4 46 -6"/><path d="M412 290 q12 -4 24 0"/>
 </g>
-<circle cx="452" cy="420" r="6" fill="#92d5eb"/>
-<path d="M118 352 C126 312 190 290 256 290 C330 290 384 312 390 352 C350 372 160 372 118 352Z" fill="#ffd876"/>
-<path d="M256 290 C330 290 384 312 390 352 C372 360 330 366 296 368 C318 340 300 304 256 290Z" fill="#f2c25c" opacity=".6"/>
-<g fill="#e9b850"><circle cx="170" cy="326" r="5"/><circle cx="186" cy="336" r="3"/><circle cx="322" cy="340" r="6"/><circle cx="300" cy="350" r="3"/></g>
-<!-- leaves -->
-<g transform="translate(172 300)">
-<path d="M0 0 C-10 -18 -18 -34 -30 -48" stroke="#88a84c" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M-16 -26 C-46 -30 -66 -50 -60 -66 C-36 -62 -20 -46 -16 -26Z" fill="#9fc05e"/>
-<path d="M-24 -38 C-18 -68 -2 -84 12 -80 C12 -58 -6 -44 -24 -38Z" fill="#9fc05e"/>
-<path d="M-8 -12 C-34 -6 -56 -16 -58 -30 C-38 -34 -18 -26 -8 -12Z" fill="#b2d077"/>
+<ellipse cx="402" cy="326" rx="7" ry="4" fill="#67bddb"/>
+<!-- sand island -->
+<path d="M128 272 C126 252 150 236 182 230 C214 222 246 216 282 214 C326 212 366 228 382 252 C392 266 384 278 362 282 C312 290 210 290 160 286 C138 284 128 280 128 272Z" fill="#ffd876"/>
+<path d="M160 286 C210 290 312 290 362 282 C374 280 382 276 384 270 C360 278 300 282 240 282 C200 282 160 280 136 276 C140 282 148 285 160 286Z" fill="#f2c25c" opacity=".7"/>
+<g fill="#e7a748"><circle cx="180" cy="250" r="5"/><circle cx="197" cy="259" r="3"/></g>
+<g fill="#c99a57"><ellipse cx="306" cy="252" rx="6" ry="4.5"/><circle cx="321" cy="262" r="3"/><circle cx="344" cy="250" r="2.5"/></g>
+<!-- leaf sprig -->
+<g>
+<path d="M200 236 C192 214 176 196 150 180" stroke="#86a84a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<use href="#leafp" fill="#9fc05e" transform="translate(184 210) rotate(14) scale(.78)"/>
+<use href="#leafp" fill="#9fc05e" transform="translate(166 192) rotate(-58) scale(.9)"/>
+<use href="#leafp" fill="#9fc05e" transform="translate(186 222) rotate(-96) scale(.78)"/>
 </g>
 <!-- trunk + flower -->
 <g class="sway">
-<path d="M262 312 C262 270 258 236 250 196" stroke="#7f5836" stroke-width="20" stroke-linecap="round" fill="none"/>
-<path d="M266 310 C266 272 262 240 256 204" stroke="#94693f" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/>
-<use href="#flower" transform="translate(244 152) scale(2.15)"/>
-<g fill="#fff" opacity=".35"><circle cx="216" cy="100" r="12"/><circle cx="196" cy="118" r="6"/></g>
+<path d="M262 258 C268 226 272 190 276 150 L292 152 C290 192 290 230 294 258 C284 264 270 264 262 258Z" fill="#7f5836"/>
+<path d="M286 182 C286 210 286 236 290 256" stroke="#966a42" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+<g transform="translate(270 110) rotate(-6) scale(.88)" fill="#fa7d6c">
+<use href="#petal" transform="rotate(0)"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+</g>
+<circle cx="272" cy="108" r="22" fill="#fefaf4"/>
 </g>
 <!-- drops -->
-<g class="drip"><use href="#drop" transform="translate(410 70) scale(1.7)"/></g>
-<use href="#drop" transform="translate(432 136) scale(1.3)"/>
-<use href="#drop" transform="translate(382 130) scale(.9)"/>
+<g class="drip"><use href="#tear" fill="#8cd1e8" transform="translate(392 46) rotate(22)"/></g>
+<use href="#tear" fill="#8cd1e8" transform="translate(416 90) rotate(22) scale(.72)"/>
 </svg>
 </div>
 <svg class="waves" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
