@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DorDorLand 朵嶼</title>
-<meta name="claude:search" content="一頁式個人品牌網站，介紹人類圖解讀與工作坊、精油手作蠟燭課、催眠引導療癒與孕產陪伴。首頁是一座圓潤可愛的插畫小島：沙灘上長著一朵珊瑚紅大花，旁邊有綠葉和水滴，周圍是藍色海水。配色是珊瑚紅、沙灘黃、海水藍與葉子綠，訪客可以閱讀自我介紹與故事、比較服務與價格，並透過 LINE、IG 或表單聯絡報名。">
+<meta name="claude:search" content="一頁式個人品牌網站，介紹人類圖解讀與工作坊、精油手作蠟燭課、催眠引導療癒與孕產陪伴。首頁是一座圓潤可愛的插畫小島：沙灘上長著一朵珊瑚紅大花，旁邊有綠葉和水滴，周圍是藍色海水。配色是珊瑚紅、沙灘黃、海水藍與葉子綠，訪客可以閱讀自我介紹與故事、比較服務與價格，瀏覽手作精油蠟燭品項，並透過 LINE、IG 或表單聯絡報名。">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,6 +122,14 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .price b{font-family:Fredoka,"LXGW WenKai TC",sans-serif;font-weight:600;font-size:24px;color:var(--coral-d);white-space:nowrap}
 .price small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--soft);font-weight:400}
 /* contact */
+.shop{background:var(--coral-l)}
+.shop .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.shop .lead{margin-bottom:22px}
+.jars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;text-decoration:none;border-radius:20px}
+.jars img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--card);display:block;transition:transform .3s}
+.jars img:nth-child(even){transform:translateY(18px)}
+.jars:hover img{transform:translateY(-4px)}
+.jars:hover img:nth-child(even){transform:translateY(12px)}
 .contact{background:var(--sea);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:center}
 .contact p{margin-top:14px;color:#e8f6fb}
@@ -139,7 +147,9 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .seatop{display:block;width:100%;height:40px;background:var(--bg)}
 footer{background:var(--sea);color:#d6eef6;font-size:14px;padding:0 max(5vw,16px) 28px}
 footer .wrap{border-top:1px solid rgba(255,255,255,.25);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-@media(max-width:900px){.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.about .wrap,.contact .wrap,.shop .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.jars{grid-template-columns:repeat(3,minmax(0,1fr))}.jars img:nth-child(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){.jars img{transition:none}}
 @media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.isle{max-width:340px;order:1}.hero .txt{display:contents}.hero .hd{order:0}.hero .rest{order:2}.grid,.path{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nav ul{font-size:14px;gap:0 14px}.facts ul{font-size:16px;justify-content:flex-start}}
 </style>
@@ -157,6 +167,7 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.25);padding-top:20px;display
 <ul>
 <li><a href="#about">關於我</a></li>
 <li><a href="#services">服務</a></li>
+<li><a href="candles.html">精油蠟燭</a></li>
 <li><a href="#contact">聯絡我</a></li>
 </ul>
 </nav>
@@ -261,6 +272,23 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.25);padding-top:20px;display
 <li><i>3</i><div><b>深入學習</b><span>9 週人類圖導航課</span></div></li>
 </ol>
 <div class="grid" id="cards"></div>
+</div>
+</section>
+
+<section id="candles" class="band shop" aria-labelledby="shop-h">
+<div class="wrap">
+<div>
+<h2 id="shop-h">SOULight Candles 蘊心燭</h2>
+<p class="lead">用天然純精油和熬煮過的草藥手作的能量蠟燭。五款香氣，對應不同的心情與狀態，也可以請朵朵為你量身調配。</p>
+<a class="btn main" href="candles.html">看蠟燭品項與價格</a>
+</div>
+<a class="jars" href="candles.html" aria-label="看五款精油蠟燭">
+<img src="img/candles/flow.jpg" alt="順流突破" loading="lazy">
+<img src="img/candles/ground.jpg" alt="落地紮根" loading="lazy">
+<img src="img/candles/forest.jpg" alt="漫步森林" loading="lazy">
+<img src="img/candles/night.jpg" alt="靜謐之夜" loading="lazy">
+<img src="img/candles/abundance.jpg" alt="顯化豐盛" loading="lazy">
+</a>
 </div>
 </section>
 

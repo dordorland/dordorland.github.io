@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蘊心燭品項介紹</title>
+<meta name="claude:search" content="SOULight Candles 蘊心燭的精油蠟燭品項介紹頁。列出五款手作精油蠟燭的功能、精油與草藥配方、製燭故事、燃燒肯定句和價格，以及客製蠟燭組合。抹茶綠、水藍、淡粉的森林調配色，像一張草本選品型錄。">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, tender and calm: a gift shop's herbal catalogue, warm and plain-spoken
+   IDEA a hand-labelled apothecary shelf: each candle gets its own label card with recipe, story and price
+   PICTURE the five real candle photos as round lids in one row across the top, each a link to its card
+   COLOUR matcha ground, deep forest ink, water-blue and pale-pink fields, one rosy accent for prices
+   TYPE LXGW WenKai TC (warm handwriting) for names + Noto Sans TC for text
+   LAYOUT title band, then the lid row full width; cards alternate photo left/right; phone stacks, lids scroll sideways */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2e3,#141d16);
+--ink:light-dark(#1e3124,#e6ede0);
+--soft:light-dark(#4d6352,#b3c2b0);
+--card:light-dark(#fbfcf6,#1c2a20);
+--line:light-dark(#d3dcc4,#2f4234);
+--matcha:light-dark(#7f9c5f,#9dbb7c);
+--blue:light-dark(#dcecf1,#1b2e35);
+--blueink:light-dark(#2f5f70,#a8d3e2);
+--pink:light-dark(#f6e1df,#3a2628);
+--rose:light-dark(#b0525f,#f0a8b1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+header.band{padding-bottom:12px}
+.brand{color:var(--soft);font-size:15px;margin:0 0 10px}
+.home{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-bottom:18px;color:var(--soft);text-decoration:none;font-size:15px}
+.home:hover{color:var(--ink)}
+.home:focus-visible{outline:3px solid var(--matcha);outline-offset:3px;border-radius:8px}
+h1{font-size:clamp(34px,5vw,50px)}
+.lead{max-width:40em;margin:14px 0 0;color:var(--soft)}
+.lids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);padding-top:28px;padding-bottom:8px}
+.lid{text-decoration:none;color:var(--ink);text-align:center}
+.lid img{aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--card);box-shadow:0 6px 0 var(--line);transition:transform .35s ease}
+.lid:hover img,.lid:focus-visible img{transform:translateY(-6px) rotate(-3deg)}
+.lid:focus-visible{outline:3px solid var(--matcha);outline-offset:6px;border-radius:12px}
+.lid b{display:block;font:700 clamp(17px,1.8vw,21px)/1.3 "LXGW WenKai TC",serif;margin-top:12px}
+.lid span{font-size:14px;color:var(--soft)}
+.prices{background:var(--card);border-block:1px solid var(--line)}
+.prices .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+h2{font-size:clamp(26px,3.2vw,34px)}
+.note{color:var(--soft);font-size:15px;margin:10px 0 0}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--soft);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td a{color:var(--ink);text-decoration:none;font-weight:700}
+td a:hover{color:var(--rose)}
+tr.set td{border-bottom:0;color:var(--blueink)}
+.cards{display:grid;gap:clamp(20px,3vw,36px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden}
+.card:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.card:nth-child(even) .ph{order:2}
+.ph img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.body{padding:clamp(22px,3vw,40px);display:grid;gap:16px;align-content:start}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.top h2{font-size:clamp(28px,3.4vw,38px)}
+.cost{display:flex;gap:8px;flex-wrap:wrap}
+.cost span{background:var(--pink);color:var(--rose);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{background:var(--blue);color:var(--blueink);border-radius:8px;padding:2px 10px;font-size:14px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+dt{color:var(--matcha);font-weight:700;white-space:nowrap}
+dd{margin:0}
+.story p{margin:0 0 8px}
+.story p:last-child{margin:0}
+blockquote{margin:0;background:var(--pink);border-radius:14px;padding:16px 18px;font:400 17px/1.8 "LXGW WenKai TC",serif}
+blockquote small{display:block;font:500 13px/1.5 "Noto Sans TC",sans-serif;color:var(--rose);margin-bottom:6px}
+.custom{background:var(--blue)}
+.custom .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.big{font:700 clamp(56px,9vw,96px)/1 "LXGW WenKai TC",serif;color:var(--blueink)}
+.custom .price{font-size:20px;font-weight:700;color:var(--rose);margin:10px 0 0}
+.kit{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.kit li{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.kit i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--rose);display:grid;place-items:center;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.two ul{padding-left:1.2em;margin:12px 0 0}
+.two li{margin-bottom:6px}
+footer{background:var(--ink);color:var(--bg);text-align:center}
+footer h2{color:var(--bg)}
+footer a{display:inline-block;margin-top:16px;background:var(--pink);color:#7a2f3a;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:99px;min-height:44px}
+footer a:focus-visible{outline:3px solid var(--bg);outline-offset:3px}
+footer p{margin:10px 0 0;opacity:.85}
+@media(max-width:860px){
+.card,.card:nth-child(even){grid-template-columns:minmax(0,1fr)}
+.card:nth-child(even) .ph{order:0}
+.ph img{aspect-ratio:4/3;min-height:0;height:auto}
+.prices .wrap,.custom .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.lids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:16px}
+.lid{flex:0 0 38%;scroll-snap-align:start}
+th,td{padding:9px 4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lid img{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<a class="home" href="./"><img src="logo-icon.png" alt="" width="34" height="34">回到 DorDorLand 朵嶼首頁</a>
+<p class="brand">SOULight Candles 蘊心燭</p>
+<h1>精油蠟燭品項介紹</h1>
+<p class="lead">每一顆蠟燭都用天然純精油和熬煮過的草藥，一顆一顆手作完成。挑一顆對應你現在狀態的蠟燭，點亮它，給自己一段安靜的時間。</p>
+</div>
+</header>
+<nav class="band" style="padding-top:0" aria-label="蠟燭款式">
+<div class="wrap lids" id="lids"></div>
+</nav>
+
+<section class="band prices" aria-labelledby="ph">
+<div class="wrap">
+<div>
+<h2 id="ph">規格與價格</h2>
+<p class="note">每款都有兩種大小：100ml 玻璃罐裝，以及 15ml 小茶燭。</p>
+</div>
+<table>
+<thead><tr><th>品項</th><th class="n">100ml 玻璃罐</th><th class="n">15ml 小茶燭</th></tr></thead>
+<tbody id="ptable"></tbody>
+</table>
+</div>
+</section>
+
+<main class="band">
+<div class="wrap cards" id="cards"></div>
+</main>
+
+<section class="band custom" id="custom" aria-labelledby="ch">
+<div class="wrap">
+<div>
+<p class="big">1111</p>
+<h2 id="ch">客製能量蠟燭組合</h2>
+<p>這組蠟燭不從上面五款裡挑。朵朵會依照你當下的狀態，感受你需要哪些精油和藥草，為你量身調配。</p>
+<p class="price">1,111 元</p>
+</div>
+<ul class="kit">
+<li><i>1</i><span>100ml 玻璃罐裝蠟燭</span></li>
+<li><i>2</i><span>15ml 小茶燭兩顆</span></li>
+<li><i>1</i><span>一則手寫的靈魂傳訊訊息</span></li>
+<li><i>1</i><span>一張共時牌卡</span></li>
+</ul>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>關於蘊心燭</h2>
+<ul>
+<li>全部使用天然純精油及藥草製作，不使用香精。</li>
+<li>精油採用 Florihana 有機認證純精油，保留植物天然的香氣與能量。</li>
+<li>每顆蠟燭的精油濃度皆為 7%。</li>
+<li>依製作當下的流動，結合擴大療癒及頌缽調頻。</li>
+</ul>
+</div>
+<div>
+<h2>使用小提醒</h2>
+<ul>
+<li>一次點燃約 2 小時，避免燃燒過久，睡覺時請熄滅。</li>
+<li>15ml 小茶燭請放在玻璃容器或小碟子上使用。</li>
+<li>100ml 玻璃罐蠟燭每次至少燃燒 1 小時，讓表面均勻融化，之後才不會出現凹洞。</li>
+<li>定期修剪燭芯，留約 0.5 公分，可以用得更久。</li>
+<li>避免放在易燃物旁，或在密閉空間中燃燒。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<h2>想訂購或詢問</h2>
+<p>歡迎到 IG 私訊朵朵，告訴我你想要的款式和大小。</p>
+<a href="https://www.instagram.com/dordor_soulight/">IG @dordor_soulight</a>
+</div>
+</footer>
+
+<script>
+{
+const C=[
+{id:'flow',name:'順流突破',short:'突破・放手',img:'img/candles/flow.jpg',big:580,small:150,
+tags:['突破','關卡','放手','臣服','回歸初心','校準內在'],
+oil:'醒目薰衣草、絲柏、雅麗菊、甜馬鬱蘭、大西洋雪松',
+herb:'雪松、薰衣草、快樂鼠尾草、菩提葉',
+story:['生活中難免遇到卡關的事。有時生命會透過事件告訴你：也許這個方案行不通，換個方式會順暢許多。這一切需要全然的信任，相信生命之流，順勢而行。','卡關時難免喪氣，醒目薰衣草幫助你提振精神、重新出發；絲柏象徵放手與順流，相信宇宙的安排；雅麗菊陪你一步步跨越，放鬆而踏實地前進；沒藥幫助你穩定想太多、浮躁的情緒，更踏實接地、更加清明；大西洋雪松協助淨化那些不再服務你的能量。'],
+aff:'我順著生命之流，突破生命關卡。放手讓宇宙引領我，放下過去的執著，靈活地覺察周遭一切帶來的靈感。'},
+{id:'ground',name:'落地紮根',short:'安全感・落地',img:'img/candles/ground.jpg',big:680,small:180,
+tags:['金錢安全感','人際安全感','物質安全感','關係安全感','想法落地執行'],
+oil:'岩蘭草、花梨木、佛手柑、玫瑰天竺葵、真正薰衣草',
+herb:'玫瑰、桂花、聖約翰草、岩蘭草粉、聖木塊',
+story:['這款蠟燭最初是送給親朋好友的入厝禮，希望他們能安心住在家中，落地生根、紮根大地母親，讓想法落地，擁有對環境和人際關係的安全感，讓生命中的渴望開花結果。朵朵自己也非常喜歡這款岩蘭草的味道，沉穩放鬆，思緒徜徉大地。','佛手柑放鬆焦慮、照亮黑暗，帶來金錢物質的安全感；玫瑰天竺葵帶來平衡與穩定；花梨木支持心輪，充滿被愛、被支持的感覺；岩蘭草療癒心靈、接地氣，讓你帶著安全感行走於天地之間。'],
+aff:'我可以穩穩紮根地球母親，連結海底輪及頂輪能量（頂天立地），擁有物質、心靈、人際上的安全感，開花結果並開創想要的一切。'},
+{id:'forest',name:'漫步森林',short:'淨化・冥想',img:'img/candles/forest.jpg',big:580,small:150,
+tags:['冥想','淨化','專注','木質','清理','平衡'],
+oil:'檸檬、尤加利、黑雲杉、日本檀木、雪松、聖木果',
+herb:'雪松、快樂鼠尾草、菩提葉、聖木塊',
+story:['常有客人告訴朵朵，覺得身體好疲憊，好像去到的環境不太乾淨，不知道該怎麼辦。朵朵總會說：先覺察自己正和什麼人事物共振，再用一些能量療法和呼吸，幫自己排除、淨化不再服務自己的能量。生活中也可以靠藥草和蠟燭的力量，淨化空間，平衡自身的能量。','這顆蠟燭走森林浴的風格，木質調中帶著清新，彷彿沐浴在檸檬清香的森林裡。檸檬與尤加利提香、帶來清新感；磁場混亂時，黑雲杉帶來穩定、扎根與向上提升，穩住身體的中軸；日本檀木、大西洋雪松、聖木果帶你回到該有的平靜，也帶來冥想、淨化、平衡的品質。'],
+aff:'我沐浴在森林中，感受森林的淨化與清新。深呼吸、慢下步調，品味生活。'},
+{id:'night',name:'靜謐之夜',short:'好眠・放鬆',img:'img/candles/night.jpg',big:680,small:180,
+tags:['睡眠','入睡','放鬆','紓壓','放慢步調'],
+oil:'2 種薰衣草、日本柚子、紅橘、苦橙葉、岩蘭草',
+herb:'岩蘭草粉、紫羅蘭、桂花、迷迭香、小茴香',
+story:['好的睡眠能讓身體細胞完整修復更新，帶來清晰的思緒與靈感。溫暖、被包覆的入眠感，是每個人都渴望的。','兩種薰衣草帶來輕盈放鬆、沉浸在地球母親懷抱裡的感覺；特別的日本柚子香氣帶來平和，讓你有記憶點地入夢，醒來時帶著靈感；紅橘輕盈又帶著寧靜，適合高壓生活的現代人，遇到一時解決不了的困難時，提醒你明天睡醒又是新的一天；苦橙葉充滿安神感；岩蘭草帶你進入深沉的夢鄉，享受地球母親的懷抱與充電。'],
+aff:'我連結海底輪能量，被賦予安全感紮根，享受地球母親愛的療癒與支持，充滿安全感地入眠，進入夢鄉，更新細胞，帶來嶄新的活力與靈感。'},
+{id:'abundance',name:'顯化豐盛',short:'豐盛・實現',img:'img/candles/abundance.jpg',big:580,small:150,
+tags:['金錢財富','理想','實現','內外平衡','增強口語行動能力'],
+oil:'薑、甜橙、杜松漿果、玫瑰草、絲柏、雅麗菊',
+herb:'玫瑰花、金盞花、快樂鼠尾草、流動金粉',
+story:['心想事成，大概是每個人都想達成的吧！朵朵一直覺得顯化是一件輕盈又甜蜜的事。有位房仲客人告訴我，她點完這顆蠟燭的隔天，久久沒成交的房子竟然賣出了，我也替她好開心。','清甜的甜橙和溫柔活潑的玫瑰草，代表輕盈的品質與快樂甜美的結果；絲柏幫你順流放下那些不再服務你、會阻礙顯化的信念；杜松漿果協助淨化恐懼，讓思路變清晰；雅麗菊幫你跨越層層關卡，順利達陣。朵朵很喜歡金盞花金黃散開的樣子，它在中國有豐盛、富貴之意，也希望把這樣的品質帶給你。','也別忘了，每個渴望都需要落地執行，去行動就是最好的顯化。薑精油會帶來接地、實踐的品質。'],
+aff:'我由心出發，說出內心真實的話語，心口合一，增強行動能力。顯化就在每個起心動念、話語和行動當中。'}
+];
+const $=id=>document.getElementById(id);
+$('lids').innerHTML=C.map(c=>`<a class="lid" href="#${c.id}"><img src="${c.img}" alt="${c.name}蠟燭"><b>${c.name}</b><span>${c.short}</span></a>`).join('');
+$('ptable').innerHTML=C.map(c=>`<tr><td><a href="#${c.id}">${c.name}</a></td><td class="n">${c.big} 元</td><td class="n">${c.small} 元</td></tr>`).join('')
++`<tr class="set"><td><a href="#custom">1111 客製組合</a></td><td class="n" colspan="2">1,111 元</td></tr>`;
+$('cards').innerHTML=C.map(c=>`<article class="card" id="${c.id}">
+<div class="ph"><img src="${c.img}" alt="${c.name}：100ml 玻璃罐蠟燭與 15ml 小茶燭" loading="lazy"></div>
+<div class="body">
+<div class="top"><h2>${c.name}</h2><div class="cost"><span>100ml ${c.big} 元</span><span>15ml ${c.small} 元</span></div></div>
+<ul class="tags">${c.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
+<dl><dt>精油</dt><dd>${c.oil}</dd><dt>草藥熬煮</dt><dd>${c.herb}</dd></dl>
+<div class="story">${c.story.map(p=>`<p>${p}</p>`).join('')}</div>
+<blockquote><small>燃燒時的肯定句：注視燭光，或閉眼以眉心對著燭光，許願或默念後熄滅</small>「${c.aff}」</blockquote>
+</div></article>`).join('');
+}
+</script>
+</body>
+</html>
