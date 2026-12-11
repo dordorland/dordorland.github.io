@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DorDorLand 朵嶼</title>
+<meta name="claude:search" content="一頁式個人品牌網站，介紹人類圖解讀與工作坊、精油手作蠟燭課、催眠引導療癒與孕產陪伴。首頁是一座圓潤可愛的插畫小島：沙灘上長著一朵珊瑚紅大花，旁邊有綠葉和水滴，周圍是藍色海水。配色是珊瑚紅、沙灘黃、海水藍與葉子綠，訪客可以閱讀自我介紹與故事、比較服務與價格，並透過 LINE、IG 或表單聯絡報名。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  溫柔、可愛、像朋友聊天；明亮但不吵
+   IDEA   Logo 裡那座小島：沙灘上長出一朵大花，有人在幫它澆水
+   PICTURE 開場右側放大的小島插畫，花朵會隨水滴輕輕搖，四周是一圈圈海水
+   COLOUR 奶油白底、珊瑚紅主色、海水藍色帶、沙灘黃點綴、葉子綠少量
+   TYPE   Fredoka（DorDorLand 字標，圓潤如 Logo）+ 霞鶩文楷（中文標題）+ Noto Sans TC（內文）
+   LAYOUT 開場：文字左、小島右，下方海水波浪鋪滿全寬；手機依序為標題、小島、介紹與按鈕 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fefaf4,#13232b);
+--ink:light-dark(#4a3324,#f6ece0);
+--soft:light-dark(#7a6252,#bfcfd4);
+--coral:#fa7d6c;
+--coral-d:light-dark(#c8452f,#ff9d8f);
+--coral-l:light-dark(#ffe6e1,#3a2a2e);
+--sand:#ffd876;
+--sand-l:light-dark(#fff4d6,#1c2e36);
+--water:#67bddb;
+--water-l:#92d5eb;
+--water-p:light-dark(#e4f4fa,#1a3340);
+--sea:light-dark(#23779c,#0e4a63);
+--leaf:#9fc05e;
+--trunk:#7f5836;
+--card:light-dark(#ffffff,#1b2f38);
+--line:light-dark(#f0e2cf,#2a4350)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:inherit}
+.wm{font-family:Fredoka,"Noto Sans TC",sans-serif;font-weight:600;color:var(--coral);letter-spacing:.01em}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(52px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{color:var(--soft);max-width:38em;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid currentColor;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#3b1f17}
+.btn.main:hover{background:#ff9384}
+.btn.out{color:var(--sea)}
+:root[data-theme=dark] .btn.out{color:var(--water-l)}
+.btn.out:hover{background:var(--water-p)}
+.btn.wh{color:#fff}
+.btn.wh:hover{background:rgba(255,255,255,.14)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:22px}
+.logo svg{width:38px;height:38px}
+.logo small{font-family:"LXGW WenKai TC",serif;font-size:15px;color:var(--soft);font-weight:400}
+.nav ul{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--soft);padding:8px 0;display:inline-block}
+.nav ul a:hover{color:var(--coral-d)}
+/* hero */
+.hero{position:relative;padding-bottom:0;background:linear-gradient(var(--bg) 0%,var(--water-p) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .brand{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
+.hero .brand .sub{font-family:"LXGW WenKai TC",serif;color:var(--soft);font-size:.7em;font-weight:400;margin-left:8px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2}
+.hero h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sand) 75%,transparent) 62%)}
+.hero .intro{margin:22px 0 28px;font-size:17px;max-width:30em}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.isle{width:100%;max-width:500px;aspect-ratio:1/0.92;justify-self:center;display:block}
+.sway{transform-origin:50% 100%;transform-box:fill-box;animation:sway 4s ease-in-out infinite}
+.drip{animation:drip 4s ease-in infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes drip{0%,60%{transform:translate(0,0);opacity:1}85%{opacity:1}100%{transform:translate(-26px,60px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sway,.drip{animation:none}html{scroll-behavior:auto}}
+.waves{display:block;width:calc(100% + 2 * max(5vw,16px));margin-left:calc(-1 * max(5vw,16px));height:clamp(40px,6vw,80px);margin-top:clamp(12px,2vw,24px)}
+.facts{background:var(--water);padding:16px max(5vw,16px)}
+.facts ul{max-width:1180px;margin:0 auto;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-family:"LXGW WenKai TC",serif;font-size:18px;color:#0f3a4c}
+.facts li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:10px;vertical-align:middle;box-shadow:0 0 0 3px #fefaf4}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about h2{margin-bottom:26px}
+.quote{font-family:"LXGW WenKai TC",serif;font-size:21px;line-height:1.65;color:var(--coral-d);background:var(--coral-l);border-radius:24px;padding:20px 24px;margin-top:8px}
+.side{display:flex;flex-direction:column;gap:18px}
+.panel{border-radius:24px;padding:24px 26px}
+.panel.s{background:var(--sand-l)}
+.panel.w{background:var(--water-p)}
+.panel h3{font-size:19px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{padding:5px 14px;border-radius:999px;background:var(--card);font-size:15px}
+/* services */
+.services{background:var(--sand-l)}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 36px;list-style:none;padding:0}
+.path li{background:var(--card);border-radius:22px;padding:18px 20px;display:flex;gap:14px;align-items:center}
+.path i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;color:#3b1f17}
+.path li:nth-child(1) i{background:var(--water-l)}
+.path li:nth-child(2) i{background:var(--sand)}
+.path li:nth-child(3) i{background:var(--coral)}
+.path b{display:block;font-family:"LXGW WenKai TC",serif;font-size:19px}
+.path span{font-size:15px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border-radius:28px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.card .top{display:flex;align-items:center;gap:14px}
+.card .ic{width:52px;height:52px;flex:none}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.card .meta span{font-size:14px;padding:2px 12px;border-radius:999px;background:var(--water-p);white-space:nowrap}
+.card dl{margin:0}
+.card dt{font-weight:700;font-size:14px;color:var(--coral-d);margin-top:6px}
+.card dd{margin:2px 0 0}
+.card ul{margin:4px 0 0;padding-left:1.2em}
+.card .note{font-size:15px;color:var(--soft);background:var(--sand-l);border-radius:16px;padding:12px 16px;margin:0}
+.price{margin-top:auto;padding-top:14px;border-top:2px dotted var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.price b{font-family:Fredoka,"LXGW WenKai TC",sans-serif;font-weight:600;font-size:24px;color:var(--coral-d);white-space:nowrap}
+.price small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--soft);font-weight:400}
+/* contact */
+.contact{background:var(--sea);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:center}
+.contact p{margin-top:14px;color:#e8f6fb}
+.listen{margin-top:26px}
+.listen b{display:block;font-size:15px;margin-bottom:10px;color:#e8f6fb}
+.listen .row{display:flex;flex-wrap:wrap;gap:10px}
+.ways{display:grid;gap:12px}
+.way{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.13);border-radius:22px;padding:16px 22px;text-decoration:none;color:#fff;min-height:66px}
+.way:hover{background:rgba(255,255,255,.22)}
+.way.hot{background:var(--sand);color:#3b2a10}
+.way.hot:hover{background:#ffe194}
+.way b{font-size:17px}
+.way span{font-size:14px;opacity:.85}
+.way em{font-style:normal;font-size:22px}
+.seatop{display:block;width:100%;height:40px;background:var(--bg)}
+footer{background:var(--sea);color:#d6eef6;font-size:14px;padding:0 max(5vw,16px) 28px}
+footer .wrap{border-top:1px solid rgba(255,255,255,.25);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:900px){.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.isle{max-width:340px;order:1}.hero .txt{display:contents}.hero .hd{order:0}.hero .rest{order:2}.grid,.path{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav ul{font-size:14px;gap:0 14px}.facts ul{font-size:16px;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="flower"><g fill="#fa7d6c"><circle cx="0" cy="-30" r="22"/><circle cx="28.5" cy="-9.3" r="22"/><circle cx="17.6" cy="24.3" r="22"/><circle cx="-17.6" cy="24.3" r="22"/><circle cx="-28.5" cy="-9.3" r="22"/></g><circle r="15" fill="#fefaf4"/></g>
+<g id="drop"><path d="M0 -14 C6 -5 9 0 9 4 a9 9 0 0 1 -18 0 C-9 0 -6 -5 0 -14Z" fill="#92d5eb"/></g>
+</defs>
+</svg>
+<header>
+<nav class="nav" aria-label="主選單">
+<a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="33" rx="18" ry="5" fill="#67bddb"/><ellipse cx="20" cy="31" rx="13" ry="5" fill="#ffd876"/><path d="M20 30 L21 18" stroke="#7f5836" stroke-width="3" stroke-linecap="round"/><use href="#flower" transform="translate(21 13) scale(.2)"/></svg><span class="wm">DorDorLand</span><small>朵嶼</small></a>
+<ul>
+<li><a href="#about">關於我</a></li>
+<li><a href="#services">服務</a></li>
+<li><a href="#contact">聯絡我</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="top">
+<section class="band hero" aria-label="開場自我介紹">
+<div class="wrap">
+<div class="txt">
+<div class="hd">
+<p class="brand"><span class="wm">DorDorLand</span><span class="sub">朵嶼｜柔育花園 x Inner Work</span></p>
+<h1>陪你當自己生命中的<em>小園丁</em>，溫柔孕育內在花園</h1>
+</div>
+<div class="rest">
+<p class="intro">嗨，我是前護理師，也是芳療師。現在用人類圖、精油蠟燭、催眠引導和孕產陪伴，陪你回到自己身上，好好照顧內在，看見屬於你的創造力。</p>
+<div class="row">
+<a class="btn main" data-link="line" href="#contact">加入 LINE 聊聊</a>
+<a class="btn out" href="#services">看看我的服務</a>
+</div>
+</div>
+</div>
+
+<svg class="isle" viewBox="0 0 500 460" role="img" aria-label="DorDorLand 小島插畫：沙灘上長出一朵珊瑚紅大花，旁邊有綠葉和水滴，四周是藍色海水">
+<ellipse cx="250" cy="372" rx="226" ry="56" fill="#92d5eb"/>
+<path d="M40 380 C60 352 150 344 250 344 C360 344 450 352 462 376 C470 398 400 418 250 420 C110 420 30 404 40 380Z" fill="#67bddb"/>
+<g stroke="#fefaf4" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75">
+<path d="M96 396 q20 -8 40 0"/><path d="M330 404 q22 -8 44 0"/><path d="M200 410 q14 -6 28 0"/>
+</g>
+<circle cx="452" cy="420" r="6" fill="#92d5eb"/>
+<path d="M118 352 C126 312 190 290 256 290 C330 290 384 312 390 352 C350 372 160 372 118 352Z" fill="#ffd876"/>
+<path d="M256 290 C330 290 384 312 390 352 C372 360 330 366 296 368 C318 340 300 304 256 290Z" fill="#f2c25c" opacity=".6"/>
+<g fill="#e9b850"><circle cx="170" cy="326" r="5"/><circle cx="186" cy="336" r="3"/><circle cx="322" cy="340" r="6"/><circle cx="300" cy="350" r="3"/></g>
+<!-- leaves -->
+<g transform="translate(172 300)">
+<path d="M0 0 C-10 -18 -18 -34 -30 -48" stroke="#88a84c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M-16 -26 C-46 -30 -66 -50 -60 -66 C-36 -62 -20 -46 -16 -26Z" fill="#9fc05e"/>
+<path d="M-24 -38 C-18 -68 -2 -84 12 -80 C12 -58 -6 -44 -24 -38Z" fill="#9fc05e"/>
+<path d="M-8 -12 C-34 -6 -56 -16 -58 -30 C-38 -34 -18 -26 -8 -12Z" fill="#b2d077"/>
+</g>
+<!-- trunk + flower -->
+<g class="sway">
+<path d="M262 312 C262 270 258 236 250 196" stroke="#7f5836" stroke-width="20" stroke-linecap="round" fill="none"/>
+<path d="M266 310 C266 272 262 240 256 204" stroke="#94693f" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/>
+<use href="#flower" transform="translate(244 152) scale(2.15)"/>
+<g fill="#fff" opacity=".35"><circle cx="216" cy="100" r="12"/><circle cx="196" cy="118" r="6"/></g>
+</g>
+<!-- drops -->
+<g class="drip"><use href="#drop" transform="translate(410 70) scale(1.7)"/></g>
+<use href="#drop" transform="translate(432 136) scale(1.3)"/>
+<use href="#drop" transform="translate(382 130) scale(.9)"/>
+</svg>
+</div>
+<svg class="waves" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 40 C100 10 200 10 300 40 S500 70 600 40 S800 10 900 40 S1100 70 1200 40 V80 H0Z" fill="#92d5eb"/>
+<path d="M0 56 C100 30 200 30 300 56 S500 82 600 56 S800 30 900 56 S1100 82 1200 56 V80 H0Z" fill="#67bddb"/>
+</svg>
+</section>
+
+<div class="facts" aria-label="服務一覽">
+<ul><li>人類圖解讀與工作坊</li><li>精油手作蠟燭</li><li>催眠引導療癒</li><li>孕產陪伴</li></ul>
+</div>
+
+<section id="about" class="band about">
+<div class="wrap">
+<div>
+<h2>在成為孩子的母親之前，我要先成為自己的母親</h2>
+<p>過去的我是一名護理師。我很喜歡護理裡那份關懷、照顧與付出，它也是大人眼中穩定又正當的工作。但後來我發現，我走在這條路上，很大一部分是為了讓身邊的人安心，一直在迎合外界的期待。</p>
+<p>2021 年，工作壓力讓身體開始喊停。我才意識到，是時候回到自己身上了。我開始接觸人類圖、希塔療癒等學習，慢慢和自己和解，也明白無論在工作或關係裡，我都是有選擇的。</p>
+<p>我原本以為自己已經探索得不錯，直到懷孕、成為母親，彷彿走進一場靈魂暗夜。新角色的巨大適應、和原生家庭的摩擦、產後憂鬱，讓我發現過去學的大多是「技能」，而當媽媽是一件非常落地的事。我把所學真正放回自己身上，重新學習照顧自己，好好滋養、灌溉自己這片土地，無論是身體還是心靈。</p>
+<p>也是在這段路上，我體會到「溫柔孕育」不只屬於媽媽和孩子，而是屬於每一個人。從孩子慢慢長成大人的我們，都值得被好好重視與灌溉。</p>
+<p class="quote">所以無論你是來做人類圖諮詢、做一顆蠟燭，還是度過孕期，我都想陪你練習：把自己當成那個孩子，每天照顧他、呵護他。</p>
+</div>
+<div class="side">
+<div class="panel s">
+<h3>我怎麼照顧自己的內在花園</h3>
+<ul class="tags"><li>自由書寫</li><li>泛唱</li><li>冥想</li><li>研讀《光的課程》</li><li>和好友聊天</li><li>閱讀</li><li>阿育吠陀保養</li><li>自然療法</li><li>人類圖</li><li>易經</li></ul>
+</div>
+<div class="panel w">
+<h3>背景</h3>
+<ul class="tags"><li>前護理師</li><li>芳療師</li><li>人類圖解讀</li><li>希塔療癒</li><li>催眠引導</li></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services" class="band services">
+<div class="wrap">
+<h2>我提供的服務</h2>
+<p class="lead">每一種服務，都是照顧自己的一種方式。人類圖可以一步一步來：先認識自己，再輕鬆入門，想更深入就一起走九週。</p>
+<ol class="path">
+<li><i>1</i><div><b>認識自己</b><span>人類圖一對一／雙人解讀</span></div></li>
+<li><i>2</i><div><b>輕鬆入門</b><span>2.5 小時主題工作坊</span></div></li>
+<li><i>3</i><div><b>深入學習</b><span>9 週人類圖導航課</span></div></li>
+</ol>
+<div class="grid" id="cards"></div>
+</div>
+</section>
+
+<section id="contact" class="band contact">
+<div class="wrap">
+<div>
+<h2>想聊聊，或不知道哪個適合自己？</h2>
+<p>歡迎直接來找我，我們慢慢聊。課程與工作坊目前用表單報名，也可以先私訊問問看。</p>
+<div class="listen">
+<b>也可以先聽聽我的 Podcast</b>
+<div class="row">
+<a class="btn wh" data-link="spotify" href="#contact">Spotify</a>
+<a class="btn wh" data-link="kkbox" href="#contact">KKBOX</a>
+<a class="btn wh" data-link="apple" href="#contact">Apple Podcasts</a>
+</div>
+</div>
+</div>
+<div class="ways">
+<a class="way hot" data-link="line" href="#contact"><div><b>LINE 官方帳號</b><br><span>最快找到我的地方</span></div><em aria-hidden="true">→</em></a>
+<a class="way" data-link="ig" href="#contact"><div><b>IG 私訊</b><br><span>看看日常，也可以直接私訊</span></div><em aria-hidden="true">→</em></a>
+<a class="way" data-link="fb" href="#contact"><div><b>Facebook 粉專</b><br><span>課程與工作坊消息</span></div><em aria-hidden="true">→</em></a>
+<a class="way" data-link="form" href="#contact"><div><b>報名表單</b><br><span>課程、工作坊報名</span></div><em aria-hidden="true">→</em></a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<span><span class="wm" style="color:#ffd876">DorDorLand</span> 朵嶼｜柔育花園 x Inner Work</span>
+<span>每個人心裡都有一座內在花園</span>
+</div>
+</footer>
+
+<script>
+{
+/* 連結填在這裡：把 '' 換成網址就會自動生效 */
+const LINKS = {
+  line: '',
+  ig: '',
+  fb: '',
+  form: '',
+  spotify: '',
+  kkbox: '',
+  apple: ''
+};
+
+const dot = (bg, inner) => `<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="${bg}"/>${inner}</svg>`;
+const icons = {
+  hd: dot('#e4f4fa', '<path d="M26 12 L37 20 L33 34 L19 34 L15 20Z" fill="none" stroke="#23779c" stroke-width="2.5" stroke-linejoin="round"/><g fill="#fa7d6c"><circle cx="26" cy="12" r="3.5"/><circle cx="33" cy="34" r="3.5"/></g><g fill="#67bddb"><circle cx="37" cy="20" r="3.5"/><circle cx="19" cy="34" r="3.5"/><circle cx="15" cy="20" r="3.5"/></g>'),
+  ws: dot('#fff4d6', '<circle cx="26" cy="26" r="6" fill="#fa7d6c"/><g fill="#ffd876" stroke="#e9b850"><circle cx="26" cy="13" r="5"/><circle cx="38" cy="22" r="5"/><circle cx="33" cy="36" r="5"/><circle cx="19" cy="36" r="5"/><circle cx="14" cy="22" r="5"/></g>'),
+  nav: dot('#e4f4fa', '<path d="M12 36 C18 32 20 24 26 23 C32 22 34 28 39 19" fill="none" stroke="#23779c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/><circle cx="12" cy="36" r="4" fill="#9fc05e"/><use href="#flower" transform="translate(40 14) scale(.16)"/>'),
+  cd: dot('#ffe6e1', '<rect x="19" y="23" width="14" height="17" rx="4" fill="#fefaf4" stroke="#f0d6c8"/><path d="M26 23 V19" stroke="#7f5836" stroke-width="2"/><path d="M26 9 C30 14 30 16 26 19 C22 16 22 14 26 9Z" fill="#fa7d6c"/><circle cx="23" cy="32" r="2" fill="#9fc05e"/>'),
+  hy: dot('#e4f4fa', '<path d="M31 14 A13 13 0 1 0 31 38 A10 10 0 1 1 31 14Z" fill="#67bddb"/><g fill="#ffd876"><circle cx="36" cy="18" r="2"/><circle cx="38" cy="28" r="1.6"/></g>'),
+  pg: dot('#ffe6e1', '<path d="M26 39 C16 33 12 25 16 20 C19 16 25 17 26 21 C27 17 33 16 36 20 C40 25 36 33 26 39Z" fill="#fa7d6c"/><circle cx="26" cy="28" r="4" fill="#fefaf4"/>')
+};
+
+const services = [
+  {ic:'hd', t:'人類圖解讀', meta:['一對一／雙人','線上・實體','3 小時'],
+   who:'剛出社會、在職涯中卡住或想轉職的人；想認識自己、在生命中迷失的人；有孩子的爸爸媽媽；在關係中有衝突的伴侶。',
+   items:['完整人類圖解讀','一起聊聊你在 13 月亮曆中的靈魂圖騰','附贈一份人類圖解讀報告書'],
+   price:'歡迎私訊詢問', link:'line', btn:'私訊預約'},
+  {ic:'ws', t:'人類圖主題工作坊', meta:['團體','約 2.5 小時'],
+   who:'想輕鬆認識人類圖、從一個生活主題開始的人。也歡迎企業合作。',
+   label:'舉辦過的主題',
+   items:['親子教養工作坊','人類圖育兒育己工作坊','個體人工作坊','人類圖職場工作坊','大學生職涯探索工作坊'],
+   price:'1,111 元', sub:'企業合作依合作方式報價', link:'form', btn:'報名'},
+  {ic:'nav', t:'人類圖導航課', meta:['9 週','9 + 1 堂','含一堂實體課'],
+   who:'想把人類圖真正用在生活裡，甚至長成助人志業的人。',
+   items:['能量類型、九大能量中心、通道閘門概論','內在權威、策略、人生角色','用 Ikigai（生之義）五大支柱，對焦靈魂真正想做的事','探索愛的閘門：怎麼愛自己、在關係裡怎麼相處'],
+   note:'實體課一起討論如何創造自己的品牌，並共同推出一場工作坊。另加贈兩堂職人講座：活出自身設計的講師分享人類圖實踐與志業故事，以及阿育吠陀呼吸課。',
+   price:'12,800 元', sub:'之後會調漲', link:'form', btn:'報名'},
+  {ic:'cd', t:'精油手作蠟燭課', meta:['6–8 人團體課','4 小時','含材料'],
+   who:'想做蠟燭支持自己、喜歡天然精油與藥草入燭、重視永續環保的人。',
+   items:['製作裸燭、酥油裸燭、大豆蠟燭，學會分辨蠟材、運用天然元素','製燭時的調頻與自主心法','結合芳療背景，認識 5 種植物精油的功效與心靈作用'],
+   note:'舊生福利：定期舉辦製燭派對，只要付場地費和材料費，就能回來複習、帶蠟燭回家。不少學員後來開始販售自己的蠟燭，用創作支持自己和身邊的人。',
+   price:'3,600 元', link:'form', btn:'報名'},
+  {ic:'hy', t:'催眠引導療癒', meta:['一對一','團體（工作坊中）'],
+   who:'帶著個人創傷議題的女性（例如強迫症、路怒症、生產創傷）；想做催眠生產、冥想放鬆、內在小孩療癒，或探索原生家庭、關係、職涯的人。',
+   items:['一對一催眠，陪你看見潛意識裡的課題','團體催眠在主題工作坊中進行，例如「蛻變女人圈」','過去「溫柔孕育工作坊」帶領胎內療癒團體催眠，回溯在母親子宮裡的孕育旅程，重新出生一次'],
+   price:'2,222 元', sub:'一對一', link:'line', btn:'私訊預約'},
+  {ic:'pg', t:'孕產陪伴', meta:['懷孕中的媽媽','準爸爸可參與'],
+   who:'正在懷孕，希望擁有穩定安心的孕期，建立正向、自信生產方式的女性。',
+   items:['孕期知識、生產準備、產後照顧、新生兒照護技巧','每堂課都有覺知孕育瑜伽、梵唱、視覺心像冥想引導','寶寶靈魂入駐 120 天祝福儀式（一堂）','產前教育課（兩堂）：準爸爸一起了解生產過程，學會在待產和生產時實際支持媽媽'],
+   price:'16,800 元', link:'line', btn:'私訊詢問'}
+];
+
+document.getElementById('cards').innerHTML = services.map(s => `
+<article class="card">
+<div class="top">${icons[s.ic]}<h3>${s.t}</h3></div>
+<div class="meta">${s.meta.map(m => `<span>${m}</span>`).join('')}</div>
+<dl><dt>適合你，如果你是</dt><dd>${s.who}</dd>
+<dt>${s.label || '內容'}</dt><dd><ul>${s.items.map(i => `<li>${i}</li>`).join('')}</ul></dd></dl>
+${s.note ? `<p class="note">${s.note}</p>` : ''}
+<div class="price"><b>${s.price}${s.sub ? `<small>${s.sub}</small>` : ''}</b>
+<a class="btn out" data-link="${s.link}" href="#contact">${s.btn}</a></div>
+</article>`).join('');
+
+for (const a of document.querySelectorAll('[data-link]')) {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+}
+}
+</script>
+</body>
+</html>
