@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/garden.css?v=20261212e">
+<link rel="stylesheet" href="css/garden.css?v=20261212f">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -126,13 +126,53 @@
 <h2 id="map-h">花園探索地圖</h2>
 <p class="lead">沿著小徑慢慢走，點一塊木牌，就能走進那個角落：看看介紹、帶走一個免費的 Inner Work 練習。</p>
 </div>
-<div class="map reveal" id="map-canvas">
-<svg viewBox="0 0 1600 900" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 <g id="m-flower"><g fill="#D9B6AE"><circle cy="-9" r="7"/><circle cx="8.5" cy="-3" r="7"/><circle cx="5.3" cy="7.3" r="7"/><circle cx="-5.3" cy="7.3" r="7"/><circle cx="-8.5" cy="-3" r="7"/></g><circle r="4.5" fill="#F5F0E5"/></g>
 <g id="m-sprout"><path d="M0 0 V-18" stroke="#778B65" stroke-width="2.5" stroke-linecap="round"/><path d="M0 -12 C-12 -14 -16 -22 -14 -28 C-4 -26 0 -20 0 -12Z" fill="#B5C1A4"/><path d="M0 -16 C10 -20 16 -28 14 -34 C4 -32 0 -24 0 -16Z" fill="#778B65"/></g>
 <g id="m-bush"><ellipse rx="46" ry="30" fill="#B5C1A4"/><ellipse cx="-22" cy="6" rx="26" ry="20" fill="#A3B190"/><ellipse cx="24" cy="8" rx="24" ry="18" fill="#9AAA88"/></g>
+<g id="m-cup"><path d="M-26 -10 H26 V8 A26 22 0 0 1 -26 8Z" fill="#F5F0E5" stroke="#AD9078" stroke-width="3"/><path d="M26 -2 C40 -2 40 14 24 14" fill="none" stroke="#AD9078" stroke-width="3"/><path d="M-8 -20 C-14 -30 -2 -34 -8 -44 M8 -20 C2 -30 14 -34 8 -44" stroke="#C4AE90" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g id="m-hut"><path d="M-80 0 L0 -70 L80 0Z" fill="#AD9078"/><rect x="-64" y="0" width="128" height="96" fill="#D8C2A8"/><rect x="-18" y="36" width="36" height="60" rx="18" fill="#8E6F53"/><rect x="-52" y="18" width="26" height="26" rx="4" fill="#F2DCA0"/><circle cx="-39" cy="31" r="20" fill="#E9CF8F" opacity=".35"/></g>
+<g id="m-candle"><rect x="-10" y="-30" width="20" height="30" rx="4" fill="#F5F0E5" stroke="#C4AE90" stroke-width="2"/><path d="M0 -48 C6 -40 6 -36 0 -32 C-6 -36 -6 -40 0 -48Z" fill="#E9B97A"/></g>
+<g id="m-bowl"><path d="M-34 0 A34 26 0 0 0 34 0Z" fill="#EDE9F0" stroke="#C4AE90" stroke-width="2"/><path d="M44 -14 C56 -6 56 6 44 14 M56 -24 C74 -10 74 10 56 24" fill="none" stroke="#B5C1A4" stroke-width="3" stroke-linecap="round"/></g>
+<g id="m-tree"><path d="M-14 120 V0 H14 V120" fill="#8E6F53"/><path d="M-14 120 C-40 140 -70 140 -90 160 M14 120 C40 136 70 140 96 156 M0 120 C0 140 -10 160 -6 180" stroke="#AD9078" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="0" cy="-20" r="92" fill="#778B65"/><circle cx="-58" cy="20" r="54" fill="#6B7E5A"/><circle cx="62" cy="16" r="56" fill="#839770"/></g>
+<g id="m-bud"><path d="M0 0 V-40" stroke="#778B65" stroke-width="3"/><path d="M0 -40 C-16 -52 -12 -74 0 -84 C12 -74 16 -52 0 -40Z" fill="#D9B6AE"/><path d="M0 -20 C-18 -22 -24 -32 -22 -40 C-8 -38 0 -30 0 -20Z" fill="#B5C1A4"/></g>
+<g id="m-fly"><path d="M0 0 C-20 -24 -38 -10 -26 6 C-36 14 -24 28 0 6Z" fill="#D9B6AE"/><path d="M0 0 C20 -24 38 -10 26 6 C36 14 24 28 0 6Z" fill="#E4C9C2"/><path d="M0 -8 V12" stroke="#455442" stroke-width="2.5" stroke-linecap="round"/></g>
 </defs>
+</svg>
+<div class="map reveal" id="map-canvas">
+<!-- 直式地圖（手機）：小徑從下方拱門入口，蜿蜒往上走過六個區域 -->
+<svg class="port" viewBox="0 0 600 1100" aria-hidden="true">
+<rect width="600" height="1100" fill="#ECE5D3"/>
+<path d="M0 560 C160 520 420 600 600 560 V1100 H0Z" fill="#E3DCC5"/>
+<circle cx="540" cy="60" r="40" fill="#E9CF8F" opacity=".55"/><circle cx="540" cy="60" r="25" fill="#E9CF8F"/>
+<path id="port-path" d="M330 1130 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 140" fill="none" stroke="#DCCDB2" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 1130 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 140" fill="none" stroke="#C4AE90" stroke-width="2" stroke-dasharray="3 14" stroke-linecap="round"/>
+<!-- 香草園 -->
+<use href="#m-bush" x="110" y="190"/><use href="#m-bush" x="490" y="190" transform="scale(1)"/><use href="#m-cup" x="300" y="210"/>
+<!-- 種子園 -->
+<g transform="translate(40 380)"><rect width="220" height="18" rx="9" fill="#C9AF94"/><rect y="40" width="220" height="18" rx="9" fill="#C9AF94"/>
+<use href="#m-sprout" x="30" y="6"/><use href="#m-sprout" x="90" y="6"/><use href="#m-sprout" x="150" y="6"/><use href="#m-sprout" x="200" y="6"/>
+<use href="#m-sprout" x="55" y="46"/><use href="#m-sprout" x="115" y="46"/><use href="#m-sprout" x="175" y="46"/></g>
+<!-- 燭光小屋 -->
+<use href="#m-hut" transform="translate(500 330) scale(.7)"/><use href="#m-candle" x="360" y="600"/><use href="#m-candle" x="390" y="610"/>
+<!-- 聲音花園 -->
+<ellipse cx="150" cy="770" rx="120" ry="34" fill="#C9D6CB"/>
+<ellipse cx="150" cy="770" rx="76" ry="20" fill="none" stroke="#F5F0E5" stroke-width="2" opacity=".7"/>
+<ellipse cx="150" cy="770" rx="38" ry="9" fill="none" stroke="#F5F0E5" stroke-width="2" opacity=".7"/>
+<use href="#m-bowl" transform="translate(300 760) scale(.8)"/>
+<!-- 根系森林 -->
+<use href="#m-tree" transform="translate(510 935) scale(.6)"/>
+<!-- 生命孕育園 -->
+<use href="#m-bud" x="70" y="1090"/><use href="#m-bud" transform="translate(120 1095) scale(.75)"/><use href="#m-flower" x="40" y="1060"/><use href="#m-flower" x="200" y="1080"/>
+<!-- 入口拱門 -->
+<path d="M270 1100 V1050 A60 60 0 0 1 390 1050 V1100" fill="none" stroke="#AD9078" stroke-width="10" stroke-linecap="round"/>
+<use href="#m-flower" x="272" y="1058"/><use href="#m-flower" x="388" y="1054"/><use href="#m-flower" x="330" y="992"/>
+<!-- 散落的花草 -->
+<use href="#m-flower" x="560" y="260"/><use href="#m-flower" x="40" y="520"/><use href="#m-flower" x="560" y="700"/><use href="#m-sprout" x="300" y="470"/><use href="#m-sprout" x="280" y="920"/>
+<use href="#m-fly" transform="translate(70 90) rotate(-12) scale(.8)"/>
+</svg>
+<svg class="land" viewBox="0 0 1600 900" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
 <rect width="1600" height="900" fill="#ECE5D3"/>
 <path d="M0 520 C300 470 520 560 800 520 S1300 470 1600 520 V900 H0Z" fill="#E3DCC5"/>
 <circle cx="1490" cy="96" r="54" fill="#E9CF8F" opacity=".55"/>
@@ -183,7 +223,6 @@
 </svg>
 <ul class="zones" id="zones"></ul>
 </div>
-<ul class="map-list" id="map-list" aria-label="花園區域"></ul>
 <div class="zone-panel" id="zone-panel" hidden tabindex="-1" aria-live="polite"></div>
 </div>
 </section>
@@ -359,12 +398,12 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data/links.js?v=20261212e"></script>
-<script src="js/data/states.js?v=20261212e"></script>
-<script src="js/data/zones.js?v=20261212e"></script>
-<script src="js/data/programs.js?v=20261212e"></script>
-<script src="js/data/passport.js?v=20261212e"></script>
-<script src="js/data/journal.js?v=20261212e"></script>
-<script src="js/garden.js?v=20261212e"></script>
+<script src="js/data/links.js?v=20261212f"></script>
+<script src="js/data/states.js?v=20261212f"></script>
+<script src="js/data/zones.js?v=20261212f"></script>
+<script src="js/data/programs.js?v=20261212f"></script>
+<script src="js/data/passport.js?v=20261212f"></script>
+<script src="js/data/journal.js?v=20261212f"></script>
+<script src="js/garden.js?v=20261212f"></script>
 </body>
 </html>
