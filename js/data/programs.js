@@ -59,13 +59,6 @@ GARDEN.programs = [
     link: 'line', btn: '私訊詢問'
   },
   {
-    id: 'chai-gathering', zone: 'herb', form: 'sow', status: 'soon',
-    name: '香料奶茶聚會',
-    intro: '一起煮一壺香料奶茶，聊聊季節、身體與生活。',
-    when: '', where: '', price: '',
-    link: 'line', btn: '私訊詢問'
-  },
-  {
     id: 'ayurveda-life', zone: 'herb', form: 'water', status: 'soon',
     name: '阿育吠陀生活課',
     intro: '認識身體與季節的節律，把簡單的自我照顧帶進每一天。',

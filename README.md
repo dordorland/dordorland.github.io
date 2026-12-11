@@ -41,7 +41,7 @@ line: 'https://lin.ee/xxxxxx',
 - `form`：參與形式（`sow` 播種體驗、`water` 灌溉練習、`deep` 深耕旅程）
 - `status`：`open` 是開放報名或預約，`soon` 是籌備中
 - `when`、`where`、`price`：還沒確定就留空 `''`，網站會顯示「籌備中」
-- `photo`：課程照片（選填），例如 `'img/programs/chai.jpg'`。沒有照片時會顯示該區的植物插畫
+- `photo`：課程照片（選填），例如 `'img/programs/candle.jpg'`。沒有照片時會顯示該區的植物插畫
 - `link`：報名按鈕要用 `links.js` 裡的哪個連結
 
 如果要讓課程出現在花園地圖某一區的「相關課程」裡，還要把它的 `id` 加進 `zones.js` 那一區的 `programs` 清單。

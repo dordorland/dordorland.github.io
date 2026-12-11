@@ -17,12 +17,12 @@ GARDEN.zones = [
   {
     id: 'herb', name: '香草園', en: 'Ayurveda & Self-care', icon: 'herb', x: 47, y: 18,
     themes: ['阿育吠陀', '身體覺察', '季節節律', '身心自我照顧'],
-    intro: '香草園裡有香料奶茶、芳香植物，還有跟著季節調整的生活照顧。在這裡，照顧身體就是照顧內在花園的土壤。',
+    intro: '香草園裡有芳香植物，還有跟著季節調整的生活照顧。在這裡，照顧身體就是照顧內在花園的土壤。',
     practice: {
       title: '一杯溫熱的飲品',
-      steps: ['為自己煮一杯溫熱的茶或香料奶茶。', '雙手捧著杯子，感受溫度慢慢傳到掌心。', '小口喝，留意身體此刻最想要的是什麼。']
+      steps: ['為自己泡一杯溫熱的茶。', '雙手捧著杯子，感受溫度慢慢傳到掌心。', '小口喝，留意身體此刻最想要的是什麼。']
     },
-    programs: ['ayurveda-life', 'chai-gathering'],
+    programs: ['ayurveda-life'],
     journal: 'herb'
   },
   {
