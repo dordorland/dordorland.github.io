@@ -1,0 +1,103 @@
+# DorDorLand 柔育花園 × Inner Work
+
+網址：https://dordorland.github.io/
+
+這個網站是靜態網頁，放在 GitHub Pages 上。不需要安裝任何工具，也不需要「建置」：檔案推上 `main` 分支，大約一分鐘後網站就會更新。
+
+## 檔案在哪裡
+
+```
+index.html            首頁的結構（各區塊的標題、固定文字）
+candles.html          蘊心燭品項頁
+css/garden.css        設計系統（色票、字體、間距、圓角）和所有樣式
+js/garden.js          互動邏輯（通常不用改）
+js/data/              ← 平常更新內容，只要改這裡
+  links.js            LINE、IG、FB、報名表單、Podcast 連結
+  states.js           內在花園 Check-in 的五種狀態
+  zones.js            花園地圖的六個區域
+  programs.js         灌溉計畫：課程與活動
+  passport.js         7 日灌溉護照的任務與祝福文字
+  journal.js          花園日誌的分類（文章第二階段加入）
+img/                  圖片
+```
+
+改完 `js/data/` 或 `css/` 裡的檔案後，請把 `index.html` 裡每個 `?v=` 後面的版本號改成新的（例如今天的日期加一個英文字母），訪客的瀏覽器才會抓到新版本。
+
+## 常見更新
+
+### 填上一個連結
+打開 `js/data/links.js`，把 `''` 換成網址，例如：
+
+```js
+line: 'https://lin.ee/xxxxxx',
+```
+
+網站上所有用到這個連結的按鈕都會一起生效。Podcast 的連結還沒填的時候，按鈕會自動隱藏。
+
+### 新增或更新一堂課程、活動
+打開 `js/data/programs.js`，複製一整段 `{ ... }` 貼在清單裡，再修改內容：
+
+- `zone`：屬於哪個花園區域（`seed` 種子園、`herb` 香草園、`candle` 燭光小屋、`sound` 聲音花園、`roots` 根系森林、`birth` 生命孕育園）
+- `form`：參與形式（`sow` 播種體驗、`water` 灌溉練習、`deep` 深耕旅程）
+- `status`：`open` 是開放報名或預約，`soon` 是籌備中
+- `when`、`where`、`price`：還沒確定就留空 `''`，網站會顯示「籌備中」
+- `photo`：課程照片（選填），例如 `'img/programs/chai.jpg'`。沒有照片時會顯示該區的植物插畫
+- `link`：報名按鈕要用 `links.js` 裡的哪個連結
+
+如果要讓課程出現在花園地圖某一區的「相關課程」裡，還要把它的 `id` 加進 `zones.js` 那一區的 `programs` 清單。
+
+### 新增一種內在花園狀態，或修改灌溉任務
+打開 `js/data/states.js`，複製一段再修改。`plant` 決定插圖，可以用 `seed`、`rest`、`season`、`sprout`、`bloom`。如果需要新的植物插畫，要在 `js/garden.js` 的 `PLANTS` 裡加一個畫法。
+
+### 修改 7 日護照的任務
+打開 `js/data/passport.js` 直接改文字。每天的 `id`（`d1`～`d7`）是用來記住訪客完成紀錄的，不要改；改了，訪客原本的紀錄就會對不上。
+
+### 新增花園日誌文章（第二階段）
+文章會放在 `js/data/journal.js` 的 `posts` 裡，一篇一段：
+
+```js
+{ id: 'first-post', title: '標題', date: '2026-12-20',
+  categories: ['diary', 'notes'], summary: '一兩句摘要', url: 'journal/first-post.html' }
+```
+
+`categories` 可以放多個分類 id。花園地圖每一區會自動顯示該分類最新的三篇文章。
+
+### 植物種類（第二階段「我的一株植物」）
+到時會新增 `js/data/plants.js`，每一種植物一段 `{ id, name, stages: [...] }`，做法和上面一樣。
+
+## 存在訪客瀏覽器裡的資料
+
+網站不會收集或上傳任何資料。7 日護照的完成紀錄和收藏的灌溉任務，只存在訪客自己的瀏覽器（localStorage）：
+
+- `dordorland.passport.v1`：7 日護照完成紀錄
+- `dordorland.savedTasks.v1`：收藏的灌溉任務
+
+如果瀏覽器不允許保存（例如無痕模式），網站一樣可以使用，只是關掉頁面後會重新開始，頁面上也會顯示提示。
+
+## 設計系統
+
+色票、字體、間距、圓角都寫在 `css/garden.css` 最上面的 `:root` 裡：
+
+| 名稱 | 色碼 | 變數 |
+|---|---|---|
+| 種子白 | #F5F0E5 | `--seed` |
+| 嫩芽綠 | #B5C1A4 | `--sprout` |
+| 花園綠 | #778B65 | `--garden` |
+| 土壤棕 | #AD9078 | `--soil` |
+| 花瓣粉 | #D9B6AE | `--petal` |
+| 深森林綠 | #455442 | `--forest` |
+
+內文使用較深的 `--ink`，確保文字對比清楚。動畫在系統開啟「減少動態效果」時會全部停止。
+
+## 本機預覽
+
+在網站資料夾開一個靜態伺服器（例如 VS Code 的 Live Server），再打開 `http://localhost:埠號/`。不建議直接雙擊打開 `index.html`，有些瀏覽器會限制本機檔案的儲存功能。
+
+## 版本與備份
+
+- 改版前的網站：git 標籤 `backup-before-garden-redesign`
+- 改版開發分支：`garden-redesign`
+
+## 第三階段預留
+
+會員、跨裝置同步、活動紀錄、社群等功能需要後端服務，目前不開發。資料都已經拆在 `js/data/` 裡，localStorage 的 key 也都帶有版本號（`.v1`），日後要搬到雲端時，可以照這些 key 轉移紀錄。
