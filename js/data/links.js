@@ -7,7 +7,7 @@ GARDEN.links = {
   fb: '',
   form: '',
   hdform: 'https://docs.google.com/forms/d/e/1FAIpQLSeL3IQziOcjxfNQYyVtWPKtX-0XoYrX4-aCvsnqWR2wmnHGiQ/viewform',
-  spotify: '',
-  kkbox: '',
-  apple: ''
+  spotify: 'https://open.spotify.com/show/0344yZedMQWYJpQaXMt4Wr',
+  kkbox: 'https://podcast.kkbox.com/tw/channel/CoBDtuc1-Y-cvGu0iT',
+  apple: 'https://podcasts.apple.com/tw/podcast/%E6%BC%AB%E6%AD%A5%E6%9C%B5%E8%AA%9E/id6799847586'
 };
