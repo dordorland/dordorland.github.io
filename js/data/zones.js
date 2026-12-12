@@ -4,7 +4,7 @@
 window.GARDEN = window.GARDEN || {};
 GARDEN.zones = [
   {
-    id: 'seed', name: '種子園', en: 'Human Design', icon: 'seed', x: 16, y: 30, mx: 26.7, my: 25.5,
+    id: 'seed', name: '種子園', en: 'Human Design', icon: 'seed', x: 18.1, y: 46.7, mx: 26.7, my: 30,
     themes: ['人類圖', '自我認識', '天賦', '決策', '生命節奏'],
     intro: '每一顆種子都帶著自己的樣子。在種子園，我們用人類圖慢慢認識自己的天賦、做決定的方式，和屬於你的生命節奏。',
     practice: {
@@ -15,7 +15,7 @@ GARDEN.zones = [
     journal: 'seedlab'
   },
   {
-    id: 'herb', name: '香草園', en: 'Ayurveda & Self-care', icon: 'herb', x: 47, y: 18, mx: 50, my: 8.2,
+    id: 'herb', name: '香草園', en: 'Ayurveda & Self-care', icon: 'herb', x: 43.8, y: 23.3, mx: 50, my: 10.9,
     themes: ['阿育吠陀', '身體覺察', '季節節律', '身心自我照顧'],
     intro: '香草園裡有芳香植物，還有跟著季節調整的生活照顧。在這裡，照顧身體就是照顧內在花園的土壤。',
     practice: {
@@ -26,7 +26,7 @@ GARDEN.zones = [
     journal: 'herb'
   },
   {
-    id: 'candle', name: '燭光小屋', en: 'Candle & Ritual', icon: 'candle', x: 80, y: 30, mx: 73.3, my: 40.9,
+    id: 'candle', name: '燭光小屋', en: 'Candle & Ritual', icon: 'candle', x: 73.8, y: 27.8, mx: 73.3, my: 45.5,
     themes: ['製燭', '香氣', '創作', '生活儀式'],
     intro: '木頭小屋裡有溫暖的燭光。用天然精油和草藥做一顆蠟燭，也為自己的日子留一個小小的儀式。',
     practice: {
@@ -38,7 +38,7 @@ GARDEN.zones = [
     journal: 'candle'
   },
   {
-    id: 'sound', name: '聲音花園', en: 'Sound & Mantra', icon: 'sound', x: 22, y: 72, mx: 26.7, my: 56.4,
+    id: 'sound', name: '聲音花園', en: 'Sound & Mantra', icon: 'sound', x: 25, y: 77.8, mx: 26.7, my: 60.9,
     themes: ['梵唱', '水晶缽', '呼吸', '冥想'],
     intro: '聲音花園裡有梵唱、水晶缽和呼吸。也有親子場、照顧者支持與社區共好的聲音聚會。',
     practice: {
@@ -49,7 +49,7 @@ GARDEN.zones = [
     journal: 'voice'
   },
   {
-    id: 'roots', name: '根系森林', en: 'Subconscious Exploration', icon: 'roots', x: 52, y: 66, mx: 71.7, my: 72.7,
+    id: 'roots', name: '根系森林', en: 'Subconscious Exploration', icon: 'roots', x: 50.3, y: 62.2, mx: 71.7, my: 77.3,
     themes: ['催眠', '潛意識', '自由書寫', '內在信念探索'],
     intro: '大樹的力量來自看不見的根。在根系森林，我們透過催眠陪伴和自由書寫，溫柔地看見潛意識裡的信念。',
     practice: {
@@ -60,7 +60,7 @@ GARDEN.zones = [
     journal: 'notes'
   },
   {
-    id: 'birth', name: '生命孕育園', en: 'Birth & Nurturing', icon: 'birth', x: 82, y: 72, mx: 28.3, my: 87.3,
+    id: 'birth', name: '生命孕育園', en: 'Birth & Nurturing', icon: 'birth', x: 82.5, y: 66.7, mx: 28.3, my: 91.8,
     themes: ['孕產陪伴', '產前教育', '育兒育己', '女性生命轉變'],
     intro: '花苞需要時間，新生命也是。在生命孕育園，陪伴懷孕中的媽媽與家人，也陪每一個正在育兒、育己的人。',
     practice: {

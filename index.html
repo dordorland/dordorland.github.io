@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/garden.css?v=20261213a">
+<link rel="stylesheet" href="css/garden.css?v=20261213b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -130,98 +130,118 @@
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
+<!-- 花園島的小零件：同一份畫法，電腦版和手機版共用 -->
 <g id="m-flower"><g fill="#D9B6AE"><circle cy="-9" r="7"/><circle cx="8.5" cy="-3" r="7"/><circle cx="5.3" cy="7.3" r="7"/><circle cx="-5.3" cy="7.3" r="7"/><circle cx="-8.5" cy="-3" r="7"/></g><circle r="4.5" fill="#F5F0E5"/></g>
-<g id="m-sprout"><path d="M0 0 V-18" stroke="#778B65" stroke-width="2.5" stroke-linecap="round"/><path d="M0 -12 C-12 -14 -16 -22 -14 -28 C-4 -26 0 -20 0 -12Z" fill="#B5C1A4"/><path d="M0 -16 C10 -20 16 -28 14 -34 C4 -32 0 -24 0 -16Z" fill="#778B65"/></g>
-<g id="m-bush"><ellipse rx="46" ry="30" fill="#B5C1A4"/><ellipse cx="-22" cy="6" rx="26" ry="20" fill="#A3B190"/><ellipse cx="24" cy="8" rx="24" ry="18" fill="#9AAA88"/></g>
-<g id="m-cup"><path d="M-26 -10 H26 V8 A26 22 0 0 1 -26 8Z" fill="#F5F0E5" stroke="#AD9078" stroke-width="3"/><path d="M26 -2 C40 -2 40 14 24 14" fill="none" stroke="#AD9078" stroke-width="3"/><path d="M-8 -20 C-14 -30 -2 -34 -8 -44 M8 -20 C2 -30 14 -34 8 -44" stroke="#C4AE90" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-<g id="m-hut"><path d="M-80 0 L0 -70 L80 0Z" fill="#AD9078"/><rect x="-64" y="0" width="128" height="96" fill="#D8C2A8"/><rect x="-18" y="36" width="36" height="60" rx="18" fill="#8E6F53"/><rect x="-52" y="18" width="26" height="26" rx="4" fill="#F2DCA0"/><circle cx="-39" cy="31" r="20" fill="#E9CF8F" opacity=".35"/></g>
-<g id="m-candle"><rect x="-10" y="-30" width="20" height="30" rx="4" fill="#F5F0E5" stroke="#C4AE90" stroke-width="2"/><path d="M0 -48 C6 -40 6 -36 0 -32 C-6 -36 -6 -40 0 -48Z" fill="#E9B97A"/></g>
-<g id="m-bowl"><path d="M-34 0 A34 26 0 0 0 34 0Z" fill="#EDE9F0" stroke="#C4AE90" stroke-width="2"/><path d="M44 -14 C56 -6 56 6 44 14 M56 -24 C74 -10 74 10 56 24" fill="none" stroke="#B5C1A4" stroke-width="3" stroke-linecap="round"/></g>
-<g id="m-tree"><path d="M-14 120 V0 H14 V120" fill="#8E6F53"/><path d="M-14 120 C-40 140 -70 140 -90 160 M14 120 C40 136 70 140 96 156 M0 120 C0 140 -10 160 -6 180" stroke="#AD9078" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="0" cy="-20" r="92" fill="#778B65"/><circle cx="-58" cy="20" r="54" fill="#6B7E5A"/><circle cx="62" cy="16" r="56" fill="#839770"/></g>
-<g id="m-bud"><path d="M0 0 V-40" stroke="#778B65" stroke-width="3"/><path d="M0 -40 C-16 -52 -12 -74 0 -84 C12 -74 16 -52 0 -40Z" fill="#D9B6AE"/><path d="M0 -20 C-18 -22 -24 -32 -22 -40 C-8 -38 0 -30 0 -20Z" fill="#B5C1A4"/></g>
+<g id="m-wflower"><path d="M0 0 V-22" stroke="#778B65" stroke-width="2"/><path d="M0 -8 C-8 -8 -12 -14 -11 -18 C-5 -17 0 -13 0 -8Z" fill="#8FA078"/><circle cy="-25" r="5" fill="#FBF8F1"/><circle cy="-25" r="2" fill="#E9CF8F"/></g>
+<g id="m-tuft"><path d="M-8 0 L-4 -10 M0 0 V-13 M8 0 L4 -10" stroke="#8E9C72" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g id="m-isle"><ellipse cy="7" rx="56" ry="15" fill="#B89F86"/><ellipse rx="56" ry="14" fill="#CDD2AC"/><use href="#m-tuft" x="-18" y="2"/><use href="#m-tuft" x="16" y="4"/></g>
+<g id="m-radish"><path d="M0 0 C-10 -8 -14 -22 -8 -32 C-2 -24 0 -12 0 0Z" fill="#778B65"/><path d="M0 0 C8 -10 16 -20 12 -32 C4 -24 0 -12 0 0Z" fill="#8FA078"/><path d="M0 0 C-2 -12 2 -26 0 -36" stroke="#6B7E5A" stroke-width="2" fill="none"/><ellipse cy="5" rx="8" ry="6" fill="#F3E5D8"/></g>
+<g id="m-clump"><path d="M0 0 C-30 -2 -42 -12 -46 -22 C-28 -20 -12 -12 0 0Z" fill="#A3B190"/><path d="M0 0 C-20 -6 -34 -24 -32 -44 C-16 -34 -6 -18 0 0Z" fill="#8FA078"/><path d="M0 0 C-6 -20 -4 -44 6 -58 C10 -40 6 -18 0 0Z" fill="#778B65"/><path d="M0 0 C16 -10 30 -26 30 -42 C14 -36 4 -18 0 0Z" fill="#6B7E5A"/><path d="M0 0 C26 -4 40 -14 44 -24 C26 -22 10 -12 0 0Z" fill="#A3B190"/></g>
+<g id="m-lav"><path d="M0 0 V-34" stroke="#778B65" stroke-width="2"/><g fill="#C9B6D9"><ellipse cx="-2" cy="-30" rx="3" ry="4"/><ellipse cx="2" cy="-36" rx="3" ry="4"/><ellipse cx="-2" cy="-42" rx="2.6" ry="3.6"/><ellipse cx="1" cy="-47" rx="2.2" ry="3"/></g></g>
+<g id="m-tulip"><path d="M0 0 V-30" stroke="#778B65" stroke-width="2.5"/><path d="M0 -10 C-10 -12 -14 -20 -12 -26 C-4 -22 0 -16 0 -10Z" fill="#8FA078"/><path d="M-8 -30 C-10 -40 -6 -46 -4 -48 L0 -42 L4 -48 C6 -46 10 -40 8 -30 C4 -26 -4 -26 -8 -30Z" fill="#D9B6AE"/></g>
+<g id="m-bud"><path d="M0 0 V-34" stroke="#778B65" stroke-width="2.5"/><path d="M0 -34 C-12 -42 -9 -58 0 -66 C9 -58 12 -42 0 -34Z" fill="#E4C9C2"/><path d="M0 -16 C-14 -18 -18 -26 -17 -32 C-6 -30 0 -24 0 -16Z" fill="#A3B190"/></g>
+<g id="m-cup"><path d="M-22 -8 H22 V6 A22 18 0 0 1 -22 6Z" fill="#FBF8F1" stroke="#AD9078" stroke-width="3"/><path d="M22 -2 C34 -2 34 12 20 12" fill="none" stroke="#AD9078" stroke-width="3"/><path d="M-7 -16 C-12 -24 -2 -28 -7 -36 M7 -16 C2 -24 12 -28 7 -36" stroke="#C4AE90" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g id="m-candle"><rect x="-9" y="-28" width="18" height="28" rx="4" fill="#FBF8F1" stroke="#C4AE90" stroke-width="2"/><path d="M0 -44 C6 -37 6 -33 0 -29 C-6 -33 -6 -37 0 -44Z" fill="#E9B97A"/><circle cy="-36" r="12" fill="#E9CF8F" opacity=".3"/></g>
+<g id="m-bowl"><path d="M-30 0 A30 22 0 0 0 30 0Z" fill="#EDE9F0" stroke="#C4AE90" stroke-width="2"/><path d="M-22 6 H22" stroke="#D9B6AE" stroke-width="2" stroke-linecap="round"/><path d="M40 -12 C50 -5 50 5 40 12 M50 -22 C66 -9 66 9 50 22" fill="none" stroke="#A3B190" stroke-width="3" stroke-linecap="round"/></g>
+<g id="m-tree"><path d="M0 60 C-14 70 -30 72 -44 80 M0 60 C14 70 30 72 44 80 M0 60 C0 72 -4 82 -2 92" stroke="#AD9078" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><rect x="-8" y="0" width="16" height="62" rx="4" fill="#8E6F53"/><circle cy="-20" r="50" fill="#778B65"/><circle cx="-32" cy="4" r="30" fill="#6B7E5A"/><circle cx="34" cy="0" r="32" fill="#839770"/><circle cx="-12" cy="-40" r="16" fill="#8FA078" opacity=".7"/></g>
+<g id="m-house"><circle cx="-40" cy="24" r="34" fill="#E9CF8F" opacity=".25"/><rect x="40" y="-62" width="16" height="30" fill="#A9705F"/><rect x="-66" y="-10" width="132" height="76" fill="#C99A86"/><path d="M-66 10 H66 M-66 30 H66 M-66 50 H66" stroke="#B8877380" stroke-width="2"/><path d="M-84 -4 L0 -78 L84 -4Z" fill="#B0705F"/><path d="M-60 -24 Q-50 -16 -40 -24 Q-30 -16 -20 -24 Q-10 -16 0 -24 Q10 -16 20 -24 Q30 -16 40 -24 Q50 -16 60 -24 M-36 -46 Q-26 -38 -16 -46 Q-6 -38 4 -46 Q14 -38 24 -46 Q34 -38 40 -44" fill="none" stroke="#9A5E50" stroke-width="2"/><path d="M-12 66 V40 A12 12 0 0 1 12 40 V66Z" fill="#8E5A4C"/><rect x="-52" y="8" width="26" height="22" rx="3" fill="#F2DCA0" stroke="#9A5E50" stroke-width="2"/><path d="M-39 8 V30 M-52 19 H-26" stroke="#9A5E50" stroke-width="2"/><rect x="26" y="8" width="26" height="22" rx="3" fill="#F2DCA0" stroke="#9A5E50" stroke-width="2"/><path d="M39 8 V30 M26 19 H52" stroke="#9A5E50" stroke-width="2"/></g>
+<g id="m-fence"><g fill="#C99A86" stroke="#9A5E50" stroke-width="1.5"><path d="M0 0 V-26 L5 -32 L10 -26 V0Z"/><path d="M14 0 V-26 L19 -32 L24 -26 V0Z"/><path d="M28 0 V-26 L33 -32 L38 -26 V0Z"/><path d="M42 0 V-26 L47 -32 L52 -26 V0Z"/></g><path d="M-2 -18 H54" stroke="#9A5E50" stroke-width="2"/></g>
+<g id="m-sign"><rect x="-6" y="-10" width="12" height="78" rx="3" fill="#9B7A5E"/><rect x="-84" y="-58" width="168" height="56" rx="8" fill="#B98B77" stroke="#8E6450" stroke-width="3"/><path d="M-76 -40 H76 M-76 -22 H76" stroke="#A97C68" stroke-width="1.5"/><text y="-21" text-anchor="middle" font-family="'LXGW WenKai TC',serif" font-weight="700" font-size="30" fill="#FBF0E6" letter-spacing="3">柔育花園</text></g>
 <g id="m-fly"><path d="M0 0 C-20 -24 -38 -10 -26 6 C-36 14 -24 28 0 6Z" fill="#D9B6AE"/><path d="M0 0 C20 -24 38 -10 26 6 C36 14 24 28 0 6Z" fill="#E4C9C2"/><path d="M0 -8 V12" stroke="#455442" stroke-width="2.5" stroke-linecap="round"/></g>
 </defs>
 </svg>
 <div class="map reveal" id="map-canvas">
-<!-- 直式地圖（手機）：小徑從下方拱門入口，蜿蜒往上走過六個區域 -->
+<!-- 直式地圖（手機）：一座直立的花園島，石子小徑從下方入口蜿蜒往上 -->
 <svg class="port" viewBox="0 0 600 1100" aria-hidden="true">
-<rect width="600" height="1100" fill="#ECE5D3"/>
-<path d="M0 560 C160 520 420 600 600 560 V1100 H0Z" fill="#E3DCC5"/>
-<circle cx="540" cy="60" r="40" fill="#E9CF8F" opacity=".55"/><circle cx="540" cy="60" r="25" fill="#E9CF8F"/>
-<path id="port-path" d="M330 1130 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 140" fill="none" stroke="#DCCDB2" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M330 1130 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 140" fill="none" stroke="#C4AE90" stroke-width="2" stroke-dasharray="3 14" stroke-linecap="round"/>
-<!-- 香草園 -->
-<use href="#m-bush" x="110" y="190"/><use href="#m-bush" x="490" y="190" transform="scale(1)"/><use href="#m-cup" x="300" y="210"/>
-<!-- 種子園 -->
-<g transform="translate(40 380)"><rect width="220" height="18" rx="9" fill="#C9AF94"/><rect y="40" width="220" height="18" rx="9" fill="#C9AF94"/>
-<use href="#m-sprout" x="30" y="6"/><use href="#m-sprout" x="90" y="6"/><use href="#m-sprout" x="150" y="6"/><use href="#m-sprout" x="200" y="6"/>
-<use href="#m-sprout" x="55" y="46"/><use href="#m-sprout" x="115" y="46"/><use href="#m-sprout" x="175" y="46"/></g>
+<rect width="600" height="1100" fill="#F3EDE2"/>
+<use href="#m-isle" transform="translate(70 50) scale(.7)"/><use href="#m-isle" transform="translate(560 1060) scale(.6)"/><use href="#m-isle" transform="translate(40 1070) scale(.45)"/><use href="#m-isle" transform="translate(575 420) scale(.4)"/>
+<path transform="translate(0 16)" d="M80 120 C140 40 320 60 440 56 S590 120 565 290 S600 500 560 640 S600 880 540 990 S420 1086 300 1074 S70 1090 50 950 S20 720 60 570 S10 290 80 120Z" fill="#B89F86"/>
+<path d="M80 120 C140 40 320 60 440 56 S590 120 565 290 S600 500 560 640 S600 880 540 990 S420 1086 300 1074 S70 1090 50 950 S20 720 60 570 S10 290 80 120Z" fill="#D3D6B4"/>
+<!-- 各區的小田地 -->
+<path d="M300 262 C340 236 500 236 530 262 S530 360 480 368 S320 372 300 340 S280 280 300 262Z" fill="#C2C9A2"/>
+<path d="M70 90 C110 70 200 80 210 110 S190 190 140 196 S60 170 70 90Z" fill="#ADB78F"/>
+<path d="M400 90 C440 70 540 90 545 130 S520 220 470 222 S380 160 400 90Z" fill="#ADB78F"/>
+<path d="M60 430 C90 400 200 404 214 440 S200 560 150 566 S50 520 60 430Z" fill="#C2C9A2"/>
+<path d="M330 640 C360 610 540 610 548 650 S530 724 450 728 S320 690 330 640Z" fill="#C2C9A2"/>
+<path d="M60 770 C90 740 210 744 220 790 S190 880 130 884 S40 830 60 770Z" fill="#ADB78F"/>
+<path d="M330 950 C360 920 500 924 520 960 S500 1050 430 1054 S310 1000 330 950Z" fill="#C2C9A2"/>
+<!-- 石子小徑 -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="pp" d="M320 1088 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 130" stroke="#F1ECE3" stroke-width="40"/>
+<path d="M320 1088 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 130" stroke="#DCCFC2" stroke-width="8" stroke-dasharray="0.1 17"/>
+<path transform="translate(-9 0)" d="M320 1088 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 130" stroke="#E4DACE" stroke-width="5" stroke-dasharray="0.1 21" stroke-dashoffset="9"/>
+<path transform="translate(9 0)" d="M320 1088 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 130" stroke="#E4DACE" stroke-width="5" stroke-dasharray="0.1 23" stroke-dashoffset="4"/>
+</g>
+<!-- 香草園：香草叢、薰衣草、熱茶 -->
+<use href="#m-clump" x="110" y="160"/><use href="#m-clump" transform="translate(170 185) scale(.7)"/><use href="#m-lav" x="90" y="190"/><use href="#m-lav" x="100" y="196"/>
+<use href="#m-clump" x="450" y="150"/><use href="#m-clump" transform="translate(510 190) scale(.75)"/><use href="#m-cup" x="470" y="210"/>
+<!-- 種子園：一排排冒芽的種子 -->
+<use href="#m-radish" x="330" y="290"/><use href="#m-radish" x="372" y="290"/><use href="#m-radish" x="414" y="290"/><use href="#m-radish" x="456" y="290"/><use href="#m-radish" x="498" y="290"/>
+<use href="#m-radish" x="351" y="342"/><use href="#m-radish" x="393" y="342"/><use href="#m-radish" x="435" y="342"/><use href="#m-radish" x="477" y="342"/>
 <!-- 燭光小屋 -->
-<use href="#m-hut" transform="translate(500 330) scale(.7)"/><use href="#m-candle" x="360" y="600"/><use href="#m-candle" x="390" y="610"/>
-<!-- 聲音花園 -->
-<ellipse cx="150" cy="770" rx="120" ry="34" fill="#C9D6CB"/>
-<ellipse cx="150" cy="770" rx="76" ry="20" fill="none" stroke="#F5F0E5" stroke-width="2" opacity=".7"/>
-<ellipse cx="150" cy="770" rx="38" ry="9" fill="none" stroke="#F5F0E5" stroke-width="2" opacity=".7"/>
-<use href="#m-bowl" transform="translate(300 760) scale(.8)"/>
+<use href="#m-house" transform="translate(130 500) scale(.62)"/><use href="#m-fence" x="190" y="552"/><use href="#m-candle" x="80" y="562"/><use href="#m-candle" x="104" y="568"/>
+<!-- 聲音花園：池塘、水晶缽 -->
+<ellipse cx="438" cy="668" rx="86" ry="30" fill="#C9D6CB"/><ellipse cx="438" cy="668" rx="54" ry="17" fill="none" stroke="#F5F0E5" stroke-width="2" opacity=".7"/><ellipse cx="470" cy="660" rx="12" ry="6" fill="#A3B190"/>
+<use href="#m-bowl" transform="translate(410 728) scale(.75)"/>
 <!-- 根系森林 -->
-<use href="#m-tree" transform="translate(510 935) scale(.6)"/>
-<!-- 生命孕育園 -->
-<use href="#m-bud" x="70" y="1090"/><use href="#m-bud" transform="translate(120 1095) scale(.75)"/><use href="#m-flower" x="40" y="1060"/><use href="#m-flower" x="200" y="1080"/>
-<!-- 入口拱門 -->
-<path d="M270 1100 V1050 A60 60 0 0 1 390 1050 V1100" fill="none" stroke="#AD9078" stroke-width="10" stroke-linecap="round"/>
-<use href="#m-flower" x="272" y="1058"/><use href="#m-flower" x="388" y="1054"/><use href="#m-flower" x="330" y="992"/>
-<!-- 散落的花草 -->
-<use href="#m-flower" x="560" y="260"/><use href="#m-flower" x="40" y="520"/><use href="#m-flower" x="560" y="700"/><use href="#m-sprout" x="300" y="470"/><use href="#m-sprout" x="280" y="920"/>
-<use href="#m-fly" transform="translate(70 90) rotate(-12) scale(.8)"/>
+<use href="#m-tree" transform="translate(120 790) scale(.6)"/><use href="#m-tree" transform="translate(196 830) scale(.4)"/>
+<!-- 生命孕育園：鬱金香與花苞 -->
+<use href="#m-tulip" x="360" y="990"/><use href="#m-tulip" x="392" y="1006"/><use href="#m-tulip" x="426" y="988"/><use href="#m-bud" x="460" y="1010"/><use href="#m-tulip" x="490" y="992"/><use href="#m-flower" x="400" y="1040"/><use href="#m-flower" transform="translate(470 1040) scale(.7)"/>
+<!-- 散落的小花與草 -->
+<use href="#m-wflower" x="250" y="420"/><use href="#m-wflower" x="270" y="430"/><use href="#m-wflower" x="530" y="540"/><use href="#m-wflower" x="300" y="790"/><use href="#m-wflower" x="90" y="980"/><use href="#m-wflower" x="530" y="860"/>
+<use href="#m-tuft" x="250" y="230"/><use href="#m-tuft" x="540" y="420"/><use href="#m-tuft" x="90" y="640"/><use href="#m-tuft" x="320" y="560"/><use href="#m-tuft" x="510" y="790"/><use href="#m-tuft" x="250" y="940"/><use href="#m-tuft" x="120" y="1050"/><use href="#m-tuft" x="380" y="160"/>
+<use href="#m-flower" transform="translate(540 330) scale(.6)"/><use href="#m-flower" transform="translate(70 660) scale(.6)"/><use href="#m-flower" transform="translate(300 900) scale(.6)"/>
+<use href="#m-fly" transform="translate(150 40) rotate(-12) scale(.6)"/>
+<!-- 木牌 -->
+<use href="#m-sign" transform="translate(486 58) scale(.6)"/>
 </svg>
+<!-- 橫式地圖（電腦）：一座浮在紙上的花園島，石子小徑繞一圈，中間有一條小路通往根系森林 -->
 <svg class="land" viewBox="0 0 1600 900" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-<rect width="1600" height="900" fill="#ECE5D3"/>
-<path d="M0 520 C300 470 520 560 800 520 S1300 470 1600 520 V900 H0Z" fill="#E3DCC5"/>
-<circle cx="1490" cy="96" r="54" fill="#E9CF8F" opacity=".55"/>
-<circle cx="1490" cy="96" r="34" fill="#E9CF8F"/>
-<!-- 小徑 -->
-<path d="M800 930 C820 820 880 720 830 650 S560 720 400 712 S150 560 230 400 S420 230 600 236 S900 240 1010 250 S1270 330 1320 360 S1420 560 1320 720" fill="none" stroke="#DCCDB2" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M800 930 C820 820 880 720 830 650 S560 720 400 712 S150 560 230 400 S420 230 600 236 S900 240 1010 250 S1270 330 1320 360 S1420 560 1320 720" fill="none" stroke="#C4AE90" stroke-width="2" stroke-dasharray="3 16" stroke-linecap="round"/>
-<!-- 花園入口拱門 -->
-<path d="M720 900 V820 A80 80 0 0 1 880 820 V900" fill="none" stroke="#AD9078" stroke-width="12" stroke-linecap="round"/>
-<use href="#m-flower" x="722" y="832"/><use href="#m-flower" x="878" y="826"/><use href="#m-flower" x="800" y="744" transform="scale(1)"/>
-<!-- 種子園：一排排嫩芽 -->
-<g transform="translate(120 400)">
-<rect x="0" y="0" width="260" height="22" rx="11" fill="#C9AF94"/><rect x="0" y="46" width="260" height="22" rx="11" fill="#C9AF94"/>
-<use href="#m-sprout" x="30" y="8"/><use href="#m-sprout" x="90" y="8"/><use href="#m-sprout" x="150" y="8"/><use href="#m-sprout" x="210" y="8"/>
-<use href="#m-sprout" x="60" y="54"/><use href="#m-sprout" x="120" y="54"/><use href="#m-sprout" x="180" y="54"/><use href="#m-sprout" x="240" y="54"/>
+<rect width="1600" height="900" fill="#F3EDE2"/>
+<use href="#m-isle" x="90" y="850"/><use href="#m-isle" transform="translate(1530 150) scale(.8)"/><use href="#m-isle" transform="translate(1520 840) scale(.9)"/><use href="#m-isle" transform="translate(60 150) scale(.6)"/><use href="#m-isle" transform="translate(220 870) scale(.45)"/>
+<path transform="translate(0 18)" d="M180 160 C300 70 560 110 720 90 S1100 60 1300 110 S1560 200 1540 380 S1500 600 1530 720 S1420 880 1180 850 S900 890 800 875 S500 880 360 850 S80 860 90 700 S40 480 110 360 S90 220 180 160Z" fill="#B89F86"/>
+<path d="M180 160 C300 70 560 110 720 90 S1100 60 1300 110 S1560 200 1540 380 S1500 600 1530 720 S1420 880 1180 850 S900 890 800 875 S500 880 360 850 S80 860 90 700 S40 480 110 360 S90 220 180 160Z" fill="#D3D6B4"/>
+<!-- 各區的小田地 -->
+<path d="M130 220 C160 176 340 168 390 206 S410 320 340 344 S140 356 128 300Z" fill="#C2C9A2"/>
+<path d="M820 118 C890 84 1080 92 1100 132 S1060 194 950 196 S800 164 820 118Z" fill="#ADB78F"/>
+<path d="M480 300 C540 266 690 276 704 318 S666 400 586 402 S450 352 480 300Z" fill="#ADB78F"/>
+<path d="M1280 156 C1350 116 1500 150 1506 236 S1450 346 1356 336 S1250 228 1280 156Z" fill="#C2C9A2"/>
+<path d="M600 430 C660 384 1010 384 1040 444 S990 628 880 644 S596 604 600 520Z" fill="#ADB78F"/>
+<path d="M1380 520 C1440 498 1524 560 1514 642 S1452 762 1400 744 S1350 560 1380 520Z" fill="#C2C9A2"/>
+<path d="M1050 520 C1110 486 1222 516 1214 580 S1140 664 1076 644 S1010 560 1050 520Z" fill="#C2C9A2"/>
+<path d="M120 640 C160 604 330 610 344 660 S300 800 210 806 S96 740 120 640Z" fill="#C2C9A2"/>
+<!-- 石子小徑 -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M800 885 C700 800 520 760 400 700 S220 560 290 420 S500 240 700 210 S1000 180 1180 250 S1400 420 1320 600 S1000 800 800 885" stroke="#F1ECE3" stroke-width="46"/>
+<path d="M800 880 C812 780 790 680 805 560" stroke="#F1ECE3" stroke-width="38"/>
+<path d="M800 885 C700 800 520 760 400 700 S220 560 290 420 S500 240 700 210 S1000 180 1180 250 S1400 420 1320 600 S1000 800 800 885 M800 880 C812 780 790 680 805 560" stroke="#DCCFC2" stroke-width="9" stroke-dasharray="0.1 19"/>
+<path transform="translate(0 -11)" d="M800 885 C700 800 520 760 400 700 S220 560 290 420 S500 240 700 210 S1000 180 1180 250 S1400 420 1320 600 S1000 800 800 885" stroke="#E4DACE" stroke-width="6" stroke-dasharray="0.1 23" stroke-dashoffset="10"/>
+<path transform="translate(0 11)" d="M800 885 C700 800 520 760 400 700 S220 560 290 420 S500 240 700 210 S1000 180 1180 250 S1400 420 1320 600 S1000 800 800 885" stroke="#E4DACE" stroke-width="6" stroke-dasharray="0.1 25" stroke-dashoffset="4"/>
 </g>
-<!-- 香草園：草叢與茶杯 -->
-<use href="#m-bush" x="560" y="330"/><use href="#m-bush" x="690" y="322"/><use href="#m-bush" x="950" y="330"/>
-<g transform="translate(830 300)"><path d="M-26 -10 H26 V8 A26 22 0 0 1 -26 8Z" fill="#F5F0E5" stroke="#AD9078" stroke-width="3"/><path d="M26 -2 C40 -2 40 14 24 14" fill="none" stroke="#AD9078" stroke-width="3"/><path d="M-8 -20 C-14 -30 -2 -34 -8 -44 M8 -20 C2 -30 14 -34 8 -44" stroke="#C4AE90" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<!-- 種子園：一排排冒芽的種子 -->
+<use href="#m-radish" x="170" y="240"/><use href="#m-radish" x="215" y="240"/><use href="#m-radish" x="260" y="240"/><use href="#m-radish" x="305" y="240"/><use href="#m-radish" x="350" y="240"/>
+<use href="#m-radish" x="192" y="286"/><use href="#m-radish" x="237" y="286"/><use href="#m-radish" x="282" y="286"/><use href="#m-radish" x="327" y="286"/>
+<use href="#m-radish" x="170" y="330"/><use href="#m-radish" x="215" y="330"/><use href="#m-radish" x="260" y="330"/>
+<!-- 香草園：香草叢、薰衣草、熱茶 -->
+<use href="#m-clump" x="870" y="170"/><use href="#m-clump" transform="translate(945 160) scale(.8)"/><use href="#m-clump" x="1020" y="172"/><use href="#m-cup" x="1080" y="150"/>
+<use href="#m-clump" transform="translate(530 360) scale(.8)"/><use href="#m-lav" x="580" y="350"/><use href="#m-lav" x="594" y="356"/><use href="#m-lav" x="608" y="348"/><use href="#m-clump" transform="translate(655 372) scale(.7)"/>
 <!-- 燭光小屋 -->
-<g transform="translate(1440 250)">
-<path d="M-80 0 L0 -70 L80 0Z" fill="#AD9078"/><rect x="-64" y="0" width="128" height="96" fill="#D8C2A8"/>
-<rect x="-18" y="36" width="36" height="60" rx="18" fill="#8E6F53"/>
-<rect x="-52" y="18" width="26" height="26" rx="4" fill="#F2DCA0"/><circle cx="-39" cy="31" r="20" fill="#E9CF8F" opacity=".35"/>
-</g>
-<g transform="translate(1440 400)"><rect x="-10" y="-30" width="20" height="30" rx="4" fill="#F5F0E5" stroke="#C4AE90" stroke-width="2"/><path d="M0 -48 C6 -40 6 -36 0 -32 C-6 -36 -6 -40 0 -48Z" fill="#E9B97A"/></g>
-<!-- 聲音花園：池塘與水晶缽 -->
-<ellipse cx="250" cy="790" rx="170" ry="52" fill="#C9D6CB"/>
-<ellipse cx="250" cy="790" rx="110" ry="30" fill="none" stroke="#F5F0E5" stroke-width="2" opacity=".7"/>
-<ellipse cx="250" cy="790" rx="60" ry="15" fill="none" stroke="#F5F0E5" stroke-width="2" opacity=".7"/>
-<g transform="translate(480 770)"><path d="M-34 0 A34 26 0 0 0 34 0Z" fill="#EDE9F0" stroke="#C4AE90" stroke-width="2"/><path d="M44 -14 C56 -6 56 6 44 14 M56 -24 C74 -10 74 10 56 24" fill="none" stroke="#B5C1A4" stroke-width="3" stroke-linecap="round"/></g>
-<!-- 根系森林：大樹 -->
-<g transform="translate(1040 560)">
-<path d="M-14 120 V0 H14 V120" fill="#8E6F53"/>
-<path d="M-14 120 C-40 140 -70 140 -90 160 M14 120 C40 136 70 140 96 156 M0 120 C0 140 -10 160 -6 180" stroke="#AD9078" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>
-<circle cx="0" cy="-20" r="92" fill="#778B65"/><circle cx="-58" cy="20" r="54" fill="#6B7E5A"/><circle cx="62" cy="16" r="56" fill="#839770"/>
-</g>
-<!-- 生命孕育園：花苞 -->
-<g transform="translate(1160 790)">
-<use href="#m-flower" x="0" y="0"/><use href="#m-flower" x="60" y="20"/><use href="#m-flower" x="300" y="-6"/>
-<g transform="translate(180 10)"><path d="M0 0 V-40" stroke="#778B65" stroke-width="3"/><path d="M0 -40 C-16 -52 -12 -74 0 -84 C12 -74 16 -52 0 -40Z" fill="#D9B6AE"/><path d="M0 -20 C-18 -22 -24 -32 -22 -40 C-8 -38 0 -30 0 -20Z" fill="#B5C1A4"/></g>
-<g transform="translate(240 24)"><path d="M0 0 V-30" stroke="#778B65" stroke-width="3"/><path d="M0 -30 C-12 -40 -9 -56 0 -64 C9 -56 12 -40 0 -30Z" fill="#E4C9C2"/></g>
-</g>
-<!-- 散落的花草與蝴蝶 -->
-<use href="#m-flower" x="520" y="520"/><use href="#m-flower" x="640" y="860"/><use href="#m-flower" x="1220" y="470"/><use href="#m-flower" x="80" y="230"/>
-<use href="#m-sprout" x="440" y="460"/><use href="#m-sprout" x="1120" y="200"/><use href="#m-sprout" x="980" y="860"/>
-<g transform="translate(400 150) rotate(-12)"><path d="M0 0 C-20 -24 -38 -10 -26 6 C-36 14 -24 28 0 6Z" fill="#D9B6AE"/><path d="M0 0 C20 -24 38 -10 26 6 C36 14 24 28 0 6Z" fill="#E4C9C2"/><path d="M0 -8 V12" stroke="#455442" stroke-width="2.5" stroke-linecap="round"/></g>
+<use href="#m-house" transform="translate(1400 238)"/><use href="#m-fence" x="1300" y="316"/><use href="#m-candle" x="1470" y="330"/><use href="#m-candle" x="1494" y="336"/>
+<!-- 根系森林 -->
+<use href="#m-tree" transform="translate(670 470) scale(.95)"/><use href="#m-tree" transform="translate(960 456) scale(.9)"/><use href="#m-tree" transform="translate(1000 590) scale(.5)"/>
+<!-- 生命孕育園：鬱金香與花苞 -->
+<use href="#m-tulip" x="1410" y="600"/><use href="#m-tulip" x="1446" y="620"/><use href="#m-tulip" x="1478" y="598"/><use href="#m-bud" x="1430" y="690"/><use href="#m-tulip" x="1466" y="700"/>
+<use href="#m-flower" x="1090" y="560"/><use href="#m-flower" transform="translate(1140 600) scale(.8)"/><use href="#m-bud" x="1180" y="590"/><use href="#m-flower" transform="translate(1110 620) scale(.6)"/>
+<!-- 聲音花園：池塘、水晶缽 -->
+<ellipse cx="214" cy="720" rx="100" ry="36" fill="#C9D6CB"/><ellipse cx="214" cy="720" rx="64" ry="20" fill="none" stroke="#F5F0E5" stroke-width="2" opacity=".7"/><ellipse cx="250" cy="712" rx="14" ry="7" fill="#A3B190"/><ellipse cx="176" cy="728" rx="10" ry="5" fill="#A3B190"/>
+<use href="#m-bowl" transform="translate(250 810) scale(.9)"/><use href="#m-lav" x="120" y="690"/><use href="#m-lav" x="132" y="696"/>
+<!-- 入口木牌 -->
+<use href="#m-sign" x="930" y="770"/>
+<!-- 散落的小花與草 -->
+<use href="#m-wflower" x="470" y="560"/><use href="#m-wflower" x="490" y="572"/><use href="#m-wflower" x="1240" y="440"/><use href="#m-wflower" x="640" y="840"/><use href="#m-wflower" x="1100" y="380"/><use href="#m-wflower" x="160" y="470"/>
+<use href="#m-tuft" x="440" y="160"/><use href="#m-tuft" x="760" y="140"/><use href="#m-tuft" x="1220" y="160"/><use href="#m-tuft" x="1480" y="460"/><use href="#m-tuft" x="1240" y="800"/><use href="#m-tuft" x="560" y="640"/><use href="#m-tuft" x="1060" y="760"/><use href="#m-tuft" x="130" y="560"/><use href="#m-tuft" x="420" y="820"/><use href="#m-tuft" x="1160" y="470"/>
+<use href="#m-flower" transform="translate(420 470) scale(.7)"/><use href="#m-flower" transform="translate(1180 420) scale(.6)"/><use href="#m-flower" transform="translate(560 160) scale(.6)"/><use href="#m-flower" transform="translate(1340 800) scale(.7)"/>
+<use href="#m-fly" transform="translate(470 110) rotate(-12) scale(.8)"/>
 </svg>
 <ul class="zones" id="zones"></ul>
 </div>
@@ -451,13 +471,13 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data/links.js?v=20261213a"></script>
-<script src="js/data/states.js?v=20261213a"></script>
-<script src="js/data/zones.js?v=20261213a"></script>
-<script src="js/data/programs.js?v=20261213a"></script>
-<script src="js/data/passport.js?v=20261213a"></script>
-<script src="js/data/journal.js?v=20261213a"></script>
-<script src="js/data/plants.js?v=20261213a"></script>
-<script src="js/garden.js?v=20261213a"></script>
+<script src="js/data/links.js?v=20261213b"></script>
+<script src="js/data/states.js?v=20261213b"></script>
+<script src="js/data/zones.js?v=20261213b"></script>
+<script src="js/data/programs.js?v=20261213b"></script>
+<script src="js/data/passport.js?v=20261213b"></script>
+<script src="js/data/journal.js?v=20261213b"></script>
+<script src="js/data/plants.js?v=20261213b"></script>
+<script src="js/garden.js?v=20261213b"></script>
 </body>
 </html>
