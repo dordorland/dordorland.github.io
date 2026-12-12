@@ -11,7 +11,7 @@ GARDEN.zones = [
       title: '觀察一個「說好」的瞬間',
       steps: ['回想今天你答應的一件事。', '那一刻，身體是放鬆、緊縮，還是沒什麼感覺？', '不用評價，只要記下來。這是認識自己決策方式的第一步。']
     },
-    programs: ['hd-reading', 'hd-workshop', 'hd-nav'],
+    programs: ['hd-reading', 'hd-boardgame', 'hd-parenting', 'hd-workshop', 'hd-nav'],
     journal: 'seedlab'
   },
   {
@@ -67,7 +67,7 @@ GARDEN.zones = [
       title: '把手放在身上',
       steps: ['把一隻手放在胸口，一隻手放在腹部。', '感受手心的溫度和呼吸的起伏。', '在心裡對自己說：「我在這裡，我陪著你。」']
     },
-    programs: ['birth-care'],
+    programs: ['birth-trial', 'birth-blessing', 'birth-care', 'hd-parenting'],
     journal: 'birth'
   }
 ];
