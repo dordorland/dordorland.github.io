@@ -32,6 +32,7 @@ GARDEN.forms = {
 GARDEN.programs = [
   {
     id: 'hd-reading', zone: 'seed', form: 'sow', status: 'open',
+    photo: 'img/programs/hd-reading.jpg',
     name: '人類圖綻光解讀',
     intro: '一對一、雙人或親子解讀，約 3 小時、十個主題。朵朵會準備專屬你的人類圖圖檔和彩色解讀講義，陪你深入覺察自己的生命運作，愛上你的設計。',
     when: '填表後約時間（09:30、14:00、18:30 三個時段）', where: '線上 Zoom（附錄影檔）・實體限台南', price: '3,333 元', priceNote: '雙人或親子解讀 5,800 元',
@@ -44,6 +45,7 @@ GARDEN.programs = [
   },
   {
     id: 'hd-boardgame', zone: 'seed', form: 'sow', status: 'soon',
+    photo: 'img/programs/hd-boardgame.jpg',
     name: '人類圖桌遊課',
     intro: '用世界上第一款人類圖桌遊「未來導航」，邊玩邊認識四大能量類型、內在權威與策略，也從遊戲裡明白怎麼和不同類型的人相處。當天會幫每個人做一張人體圖小立牌。',
     when: '', where: '台南・高雄（依場次）', price: '1,111 元', priceNote: '雙人 2,000 元；純桌遊場 800 元',
@@ -57,6 +59,7 @@ GARDEN.programs = [
   },
   {
     id: 'hd-parenting', zone: 'seed', form: 'sow', status: 'soon',
+    photo: 'img/programs/hd-parenting.jpg',
     name: '人類圖育兒育己工作坊',
     intro: '透過人類圖理解孩子的獨特性，也重新認識自己、回顧自己的成長歷程。育兒也是育己，孩子從 0 歲成長，父母也從 0 歲開始學習當父母。',
     when: '', where: '', price: '1,111 元', priceNote: '雙人 1,980 元',
@@ -82,7 +85,7 @@ GARDEN.programs = [
   },
   {
     id: 'candle-class', zone: 'candle', form: 'sow', status: 'open',
-    name: '朵嶼 x 製燭工作坊', photo: 'img/candles/forest.jpg',
+    name: '朵嶼 x 製燭工作坊', photo: 'img/programs/candle-class.jpg',
     intro: '煮燭就像一道料理：融蠟、搗花草、調精油，用家裡的鍋具和瓦斯爐「煮」一顆屬於你的蠟燭。芳療師帶你認識 5 種植物精油，課堂使用法國有機認證的芳療級純精油。',
     when: '新一期日期籌備中', where: '台南安南區', price: '3,600 元', priceNote: '雙人 6,800 元；舊學員複訓另有優惠',
     link: 'candleform', btn: '填表報名',
@@ -101,6 +104,7 @@ GARDEN.programs = [
   },
   {
     id: 'birth-trial', zone: 'birth', form: 'sow', status: 'open',
+    photo: 'img/programs/birth-trial.jpg',
     name: '單堂孕產教練體驗課',
     intro: '想先感受看看孕產陪伴是什麼樣子？一堂 1.5 小時的體驗課，可以私訊討論想聊的主題。',
     when: '填表後約時間', where: '私訊討論', price: '1,200 元', priceNote: '每人限一次',
@@ -108,6 +112,7 @@ GARDEN.programs = [
   },
   {
     id: 'birth-blessing', zone: 'birth', form: 'sow', status: 'open',
+    photo: 'img/programs/birth-blessing.jpg',
     name: '產前祝福儀式',
     intro: '到宅舉行的產前祝福儀式，約 2 小時，可以邀請親友一起，為媽媽和寶寶獻上祝福。',
     when: '填表後約時間', where: '到宅', price: '3,333 元',
@@ -129,6 +134,7 @@ GARDEN.programs = [
   },
   {
     id: 'hd-nav', zone: 'seed', form: 'deep', status: 'open',
+    photo: 'img/programs/hd-nav.jpg',
     name: '人類圖 9 週導航課',
     intro: '9 + 1 週的線上深度課程，一週一堂，把人類圖真正用在日常的實驗裡。講師有醫護與催眠背景，會多解釋生理、心理與潛意識的關聯。',
     when: '每週一堂・平日 13:00–15:30（可討論）', where: 'Zoom 線上（附影音回放）', price: '12,800 元', priceNote: '2026 推廣價，2027 年調整為 19,800 元',
@@ -152,6 +158,7 @@ GARDEN.programs = [
   },
   {
     id: 'birth-care', zone: 'birth', form: 'deep', status: 'open',
+    photo: 'img/programs/birth-care.jpg',
     name: '孕產陪伴教練課',
     intro: '從懷孕陪伴到產後的實戰陪伴學習。每兩週一堂、每堂 2 小時，線上課加上實體產前教育課和產前祝福儀式，陪你擁有穩定安心的孕期，正向迎接生產。',
     when: '填表後討論上課時間', where: 'Zoom 線上（附錄影）＋實體課', price: '16,800 元', priceNote: '2026 年限定優惠；另有到宅生產教育課 1,200 元／2 小時',
