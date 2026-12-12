@@ -196,9 +196,11 @@ const zonesEl = $('#zones');
 const panel = $('#zone-panel');
 let openId = null;
 zonesEl.innerHTML = zones.map(z => `<li><button class="sign sway-host" type="button" data-zone="${esc(z.id)}" aria-expanded="false" aria-controls="zone-panel" style="--x:${z.x}%;--y:${z.y}%;--mx:${z.mx ?? z.x}%;--my:${z.my ?? z.y}%">
-  <span class="board">${esc(z.name)}<small>${esc(z.en)}</small></span><span class="post"></span></button></li>`).join('');
+  <span class="board">${esc(z.name)}<small>${esc(z.en)}</small></span><span class="post"></span><span class="pin">${iconSVG(z.icon)}<span class="pin-name">${esc(z.name)}</span></span></button></li>`).join('');
+const listEl = $('#map-list');
+if (listEl) listEl.innerHTML = zones.map(z => `<li><button type="button" data-zone="${esc(z.id)}" aria-expanded="false" aria-controls="zone-panel">${iconSVG(z.icon)}<span><b>${esc(z.name)}</b><small>${esc(z.en)}・${esc(z.themes.slice(0, 3).join('、'))}</small></span></button></li>`).join('');
 
-zonesEl.addEventListener('click', e => {
+for (const el of [zonesEl, listEl]) el?.addEventListener('click', e => {
   const b = e.target.closest('[data-zone]');
   if (b) openZone(b.dataset.zone, true);
 });
@@ -210,7 +212,7 @@ function openZone(id, scroll) {
   const z = zones.find(x => x.id === id);
   if (!z) return;
   openId = id;
-  for (const b of document.querySelectorAll('.sign[data-zone]')) b.setAttribute('aria-expanded', String(b.dataset.zone === id));
+  for (const b of document.querySelectorAll('.sign[data-zone], .map-list [data-zone]')) b.setAttribute('aria-expanded', String(b.dataset.zone === id));
   const related = programs.filter(p => z.programs.includes(p.id));
   const cat = (G.journal?.categories || []).find(c => c.id === z.journal);
   const posts = (G.journal?.posts || []).filter(p => (p.categories || []).includes(z.journal)).slice(0, 3);
