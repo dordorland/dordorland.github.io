@@ -20,7 +20,7 @@ const store = {
   },
   remove(key) { if (this.ok) try { localStorage.removeItem(key); } catch {} }
 };
-const KEYS = { passport: 'dordorland.passport.v1', saved: 'dordorland.savedTasks.v1' };
+const KEYS = { passport: 'dordorland.passport.v1', saved: 'dordorland.savedTasks.v1', plant: 'dordorland.myPlant.v1' };
 
 const toastEl = $('#toast');
 let toastTimer;
@@ -132,6 +132,7 @@ function showState(id) {
       <div class="actions">
         <button class="btn small" type="button" data-act="save" aria-pressed="${isSaved}">${isSaved ? '已收藏' : '收藏這個練習'}</button>
         <button class="btn small" type="button" data-act="copy">複製練習</button>
+        <button class="btn small" type="button" data-act="water">做完了，為我的植物澆水</button>
         <button class="btn small soft" type="button" data-act="again">重新選擇</button>
       </div>
       <div class="explore"><b>想多走一點，可以去看看</b><div class="chips">
@@ -162,6 +163,8 @@ resultEl.addEventListener('click', async e => {
     b.textContent = has ? '收藏這個練習' : '已收藏';
     toast(has ? '已取消收藏' : '已收藏到「我收藏的灌溉任務」');
     renderSaved();
+  } else if (act === 'water') {
+    waterPlant(`今日灌溉練習：${current.task}`);
   } else if (act === 'again') {
     resultEl.hidden = true;
     for (const x of statesEl.querySelectorAll('[data-state]')) x.setAttribute('aria-pressed', 'false');
@@ -221,7 +224,8 @@ function openZone(id, scroll) {
     <ul class="themes">${z.themes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <p>${esc(z.intro)}</p>
     <div class="zone-grid">
-      <div class="zone-box"><h4>免費 Inner Work 練習｜${esc(z.practice.title)}</h4><ol>${z.practice.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+      <div class="zone-box"><h4>免費 Inner Work 練習｜${esc(z.practice.title)}</h4><ol>${z.practice.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        <div class="actions" style="margin-top:14px"><button class="btn small" type="button" data-water>完成練習，為我的植物澆水</button></div></div>
       <div class="zone-box"><h4>相關課程與服務</h4><ul class="links">
         ${related.map(p => `<li><a href="#program-${esc(p.id)}" data-goto="${esc(p.id)}"><span>${esc(p.name)}</span><small>${p.status === 'open' ? esc(priceText(p)) : '籌備中'}</small></a></li>`).join('')}
         ${z.shop ? `<li><a href="candles.html"><span>SOULight Candles 蘊心燭</span><small>花園選物</small></a></li>` : ''}
@@ -232,7 +236,7 @@ function openZone(id, scroll) {
         : `<p class="note-s" style="margin:0">「${esc(cat ? cat.name : '花園日誌')}」的文章正在發芽中。</p>`}
       </div>
     </div>
-    <div class="back"><button class="btn small" type="button" data-back>← 返回花園地圖</button></div>`;
+    <div class="back actions"><button class="btn small" type="button" data-back>← 返回花園地圖</button><button class="btn small soft" type="button" data-share>複製這個角落的連結</button></div>`;
   panel.hidden = false;
   try { history.replaceState(null, '', `#zone-${id}`); } catch {}
   if (scroll) { panel.focus({ preventScroll: true }); panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
@@ -246,6 +250,17 @@ panel.addEventListener('click', e => {
     $('#map').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     const visible = [...document.querySelectorAll(`[data-zone="${id}"]`)].find(b => b.offsetParent);
     visible?.focus({ preventScroll: true });
+    return;
+  }
+  if (e.target.closest('[data-water]')) {
+    const z = zones.find(x => x.id === openId);
+    if (z) waterPlant(`${z.name}：${z.practice.title}`);
+    return;
+  }
+  if (e.target.closest('[data-share]')) {
+    // 給 IG 限動、貼文或個人簡介用：打開網站就直接走進這個角落
+    const url = `${location.origin}${location.pathname}#zone-${openId}`;
+    copyText(url).then(ok => toast(ok ? '已複製連結，可以貼到 IG 或傳給朋友' : url));
     return;
   }
   const g = e.target.closest('[data-goto]');
@@ -292,7 +307,20 @@ for (const p of programs.filter(x => x.status !== 'open' || !links[x.link])) {
   }
 }
 
+// 手機上課程先收起一部分（CSS 只在窄螢幕生效），按「看更多」或篩選時全部展開
+const moreBtn = $('#prog-more');
+const FOLD_AT = 4;
+moreBtn.textContent = `看更多課程與活動（還有 ${Math.max(programs.length - FOLD_AT, 0)} 個）`;
+moreBtn.hidden = programs.length <= FOLD_AT;
+function unfold() { progEl.classList.remove('fold'); moreBtn.hidden = true; }
+moreBtn.addEventListener('click', () => {
+  unfold();
+  const h = progEl.children[FOLD_AT]?.querySelector('h3');
+  if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+});
+
 function filterForm(id) {
+  if (id) unfold();
   for (const b of formsEl.querySelectorAll('[data-form]')) b.setAttribute('aria-pressed', String(b.dataset.form === id));
   for (const c of progEl.children) c.hidden = id ? c.dataset.form !== id : false;
   allBtn.hidden = !id;
@@ -306,6 +334,7 @@ allBtn.addEventListener('click', () => { filterForm(null); formsEl.querySelector
 
 function goToProgram(id) {
   filterForm(null);
+  unfold();
   const card = document.getElementById(`program-${id}`);
   if (!card) return;
   card.classList.add('in');
@@ -372,7 +401,9 @@ dayPanel.addEventListener('click', e => {
   const saved = store.set(KEYS.passport, ppData);
   if (!wasDone) {
     const next = pp.days.find(d => !ppData.done[d.id]);
-    toast(next ? '種子發芽了 🌱' : '七朵花都開了，祝福卡在下面 🌸');
+    const n = pp.days.findIndex(d => d.id === id) + 1;
+    waterPlant(`7 日灌溉護照 Day ${n}｜${pp.days[n - 1]?.name || ''}`, { quiet: true });
+    toast(next ? '種子發芽了 🌱 你的植物也喝到一次水' : '七朵花都開了，祝福卡在下面 🌸');
   }
   if (!saved && store.ok === false) toast('這個瀏覽器無法保存紀錄，關掉頁面後會重新開始');
   renderPassport();
@@ -466,7 +497,175 @@ $('#b-share').addEventListener('click', async () => {
   toast(ok ? '已複製祝福文字，可以貼給想分享的人' : '可以用「儲存成圖片」再分享');
 });
 
-/* ── 5. 日誌分類 ── */
+/* ── 5. 我的一株植物 ──
+   澆水次數決定生長階段；植物永遠不會枯萎，也沒有懲罰機制。
+   名字、紀錄、日記都只存在這個瀏覽器（localStorage），不上傳。 */
+const PL = G.plants || { species: [], stages: [{ min: 0, name: '種子' }], directions: [], welcome: '' };
+const potArt = $('#pot-art');
+const speciesOf = id => PL.species.find(s => s.id === id) || PL.species[0] || { id: 'daisy', name: '植物', shape: 'daisy', petal: C.petal, center: C.sun };
+let plant = store.get(KEYS.plant, null);
+if (!plant || typeof plant !== 'object' || typeof plant.count !== 'number') plant = null;
+const plantFresh = () => ({ name: '', species: PL.species[0]?.id || 'daisy', dir: 0, count: 0, log: [], diary: [], lastVisit: today() });
+const pData = () => plant || (plant = plantFresh());
+const stageIndex = n => PL.stages.reduce((idx, s, i) => (n >= s.min ? i : idx), 0);
+const plantLabel = () => (plant?.name ? `「${plant.name}」` : '你的植物');
+const savePlant = () => store.set(KEYS.plant, plant);
+
+function bloomSVG(sp, cx, cy, k = 1) {
+  if (sp.shape === 'lavender') {
+    let s = `<path d="M${cx} ${cy + 14 * k} V${cy - 30 * k}" stroke="${C.garden}" stroke-width="${2 * k}"/>`;
+    for (let i = 0; i < 8; i++) s += `<ellipse cx="${cx + (i % 2 ? 3.5 : -3.5) * k}" cy="${cy + 8 * k - i * 5.2 * k}" rx="${(4.6 - i * .3) * k}" ry="${(5.4 - i * .3) * k}" fill="${i % 3 ? sp.petal : sp.center}"/>`;
+    return s;
+  }
+  if (sp.shape === 'rose') {
+    let s = '';
+    for (let i = 0; i < 5; i++) { const t = (i * 72 - 90) * Math.PI / 180; s += `<circle cx="${(cx + Math.cos(t) * 8 * k).toFixed(1)}" cy="${(cy + Math.sin(t) * 8 * k).toFixed(1)}" r="${9 * k}" fill="${sp.petal}"/>`; }
+    return s + `<circle cx="${cx}" cy="${cy}" r="${8.5 * k}" fill="${sp.center}"/><path d="M${cx - 4 * k} ${cy} a${4 * k} ${4 * k} 0 1 1 ${5 * k} ${4 * k} a${2.6 * k} ${2.6 * k} 0 1 1 ${-2 * k} ${-5 * k}" fill="none" stroke="${sp.petal}" stroke-width="${1.6 * k}" stroke-linecap="round"/>`;
+  }
+  let s = '';
+  for (let i = 0; i < 12; i++) s += `<ellipse cx="${cx}" cy="${cy - 11 * k}" rx="${4 * k}" ry="${10 * k}" fill="${sp.petal}" stroke="#DCD3C1" stroke-width="1" transform="rotate(${i * 30} ${cx} ${cy})"/>`;
+  return s + `<circle cx="${cx}" cy="${cy}" r="${6.5 * k}" fill="${sp.center}"/>`;
+}
+function budSVG(sp, cx, cy) {
+  const col = sp.shape === 'daisy' ? C.sprout : sp.petal;
+  return `<path d="M${cx} ${cy + 8} C${cx - 9} ${cy} ${cx - 7} ${cy - 12} ${cx} ${cy - 17} C${cx + 7} ${cy - 12} ${cx + 9} ${cy} ${cx} ${cy + 8}Z" fill="${col}"/>
+    <path d="M${cx} ${cy - 2} C${cx - 3} ${cy - 7} ${cx - 2} ${cy - 12} ${cx} ${cy - 15} C${cx + 2} ${cy - 12} ${cx + 3} ${cy - 7} ${cx} ${cy - 2}Z" fill="${sp.center}" opacity=".8"/>`;
+}
+const leaf = (y, side, s = 1) => side < 0
+  ? `<path d="M100 ${y} C${100 - 16 * s} ${y - 2} ${100 - 26 * s} ${y - 14} ${100 - 24 * s} ${y - 24 * s} C${100 - 10 * s} ${y - 22 * s} 100 ${y - 12} 100 ${y}Z" fill="${C.sprout}"/>`
+  : `<path d="M100 ${y} C${100 + 16 * s} ${y - 2} ${100 + 26 * s} ${y - 14} ${100 + 24 * s} ${y - 24 * s} C${100 + 10 * s} ${y - 22 * s} 100 ${y - 12} 100 ${y}Z" fill="${C.garden}"/>`;
+function plantArt(sp, st) {
+  const tops = [200, 166, 140, 112, 88, 78];
+  const top = tops[Math.min(st, 5)];
+  let s = `<ellipse cx="100" cy="208" rx="74" ry="12" fill="${C.soil}" opacity=".45"/><path d="M36 208 C56 186 144 186 164 208Z" fill="${C.soil}"/>`;
+  if (st === 0) return s + `<g class="p-grow"><ellipse cx="100" cy="194" rx="11" ry="8" fill="#8E6F53"/><path d="M97 189 C100 193 103 193 105 190" stroke="${C.seed}" stroke-width="1.5" fill="none"/></g>`;
+  s += `<g class="p-grow"><path d="M100 202 C97 ${(202 + top) / 2 + 10} 104 ${(202 + top) / 2 - 10} 100 ${top}" stroke="${C.garden}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  if (st === 1) s += leaf(top + 2, -1, .7) + leaf(top + 2, 1, .7);
+  else {
+    const ys = st === 2 ? [180, 160] : st === 3 ? [184, 164, 142] : [186, 166, 146, 124];
+    ys.forEach((y, i) => { s += leaf(y, i % 2 ? 1 : -1, 1 - i * .06); });
+  }
+  if (st >= 5) {
+    s += `<path d="M100 150 C88 140 78 128 70 112" stroke="${C.garden}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M100 136 C112 126 122 114 132 102" stroke="${C.garden}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  }
+  s += '</g><g class="p-flower">';
+  if (st === 3) s += budSVG(sp, 100, top);
+  if (st >= 4) s += bloomSVG(sp, 100, top, 1.15);
+  if (st >= 5) s += bloomSVG(sp, 70, 108, .8) + bloomSVG(sp, 132, 98, .85);
+  return s + '</g>';
+}
+const canSVG = `<g class="can" aria-hidden="true"><path d="M150 40 h30 v24 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6Z" fill="${C.sprout}" stroke="${C.garden}" stroke-width="2"/><path d="M150 48 L124 34" stroke="${C.garden}" stroke-width="5" stroke-linecap="round"/><path d="M180 46 c10 0 10 16 0 16" fill="none" stroke="${C.garden}" stroke-width="2.5"/>
+  <g class="drops" fill="#A9C3C9"><ellipse cx="120" cy="50" rx="2.4" ry="4"/><ellipse cx="112" cy="58" rx="2.4" ry="4"/><ellipse cx="124" cy="66" rx="2.4" ry="4"/></g></g>`;
+
+function renderPlant() {
+  const p = plant || plantFresh();
+  const sp = speciesOf(p.species);
+  const st = stageIndex(p.count);
+  potArt.innerHTML = `<svg viewBox="0 0 200 230" role="img" aria-label="${esc(`${sp.name}，${PL.stages[st]?.name || ''}`)}">${plantArt(sp, st)}${canSVG}</svg>`;
+  $('#plant-title').textContent = p.name ? `${p.name}` : `我的${sp.name}`;
+  $('#plant-stage').textContent = PL.stages[st]?.name || '';
+  $('#plant-count').textContent = `已灌溉 ${p.count} 次`;
+  for (const r of document.querySelectorAll('#plant-species input')) r.checked = r.value === sp.id;
+  for (const r of document.querySelectorAll('#plant-dirs input')) r.checked = Number(r.value) === (p.dir || 0);
+  $('#plant-log-n').textContent = p.count;
+  $('#plant-log-list').innerHTML = p.log.length
+    ? p.log.map(l => `<li><time>${esc(l.at)}</time>${esc(l.what)}</li>`).join('') + (p.count > p.log.length ? `<li class="more">（只顯示最近 ${p.log.length} 次）</li>` : '')
+    : '<li class="more">還沒有灌溉紀錄。完成一個小練習，就來澆第一次水吧。</li>';
+  $('#diary-list').innerHTML = p.diary.map((d, i) => `<li><time>${esc(d.at)}</time><p>${esc(d.text)}</p><button class="x" type="button" data-del="${i}">刪除</button></li>`).join('');
+}
+$('#plant-species').innerHTML = PL.species.map(s => `<label class="opt"><input type="radio" name="plant-species" value="${esc(s.id)}"><span>${esc(s.name)}<small>${esc(s.note || '')}</small></span></label>`).join('');
+$('#plant-dirs').innerHTML = PL.directions.map((d, i) => `<label class="opt"><input type="radio" name="plant-dir" value="${i}"><span>${esc(d)}</span></label>`).join('');
+$('#plant-name').value = plant?.name || '';
+
+function waterPlant(what, { quiet = false } = {}) {
+  const p = pData();
+  const before = stageIndex(p.count);
+  p.count += 1;
+  p.log.unshift({ at: today(), what });
+  p.log = p.log.slice(0, 60);
+  p.lastVisit = today();
+  const ok = savePlant();
+  renderPlant();
+  const after = stageIndex(p.count);
+  if (!reduced) {
+    const pot = $('#pot');
+    pot.classList.remove('watering'); void pot.offsetWidth; pot.classList.add('watering');
+    setTimeout(() => pot.classList.remove('watering'), 1900);
+  }
+  const msg = after > before ? `${plantLabel()}${PL.stages[after].name} 🌱` : `為${plantLabel()}澆了一次水 💧`;
+  if (!quiet) toast(ok ? msg : `${msg}（這個瀏覽器無法保存紀錄）`);
+  return { msg, grew: after > before };
+}
+$('#plant-water').addEventListener('click', () => {
+  const p = pData();
+  waterPlant(PL.directions[p.dir || 0] || '照顧自己');
+});
+$('#plant-name').addEventListener('input', e => {
+  pData().name = e.target.value.trim().slice(0, 12);
+  savePlant();
+  $('#plant-title').textContent = plant.name || `我的${speciesOf(plant.species).name}`;
+});
+$('#plant-species').addEventListener('change', e => { pData().species = e.target.value; savePlant(); renderPlant(); });
+$('#plant-dirs').addEventListener('change', e => { pData().dir = Number(e.target.value) || 0; savePlant(); });
+const diaryText = $('#diary-text');
+diaryText.addEventListener('input', () => { $('#diary-left').textContent = `還可以寫 ${300 - diaryText.value.length} 字`; });
+$('#diary-save').addEventListener('click', () => {
+  const text = diaryText.value.trim();
+  if (!text) { toast('先寫下一兩句話吧'); diaryText.focus(); return; }
+  pData().diary.unshift({ at: today(), text: text.slice(0, 300) });
+  const ok = savePlant();
+  diaryText.value = ''; diaryText.dispatchEvent(new Event('input'));
+  renderPlant();
+  toast(ok ? '收進園丁日記了' : '這個瀏覽器無法保存日記，可以先複製下來');
+});
+$('#diary-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]');
+  if (!b || !plant) return;
+  plant.diary.splice(Number(b.dataset.del), 1);
+  savePlant(); renderPlant();
+  toast('已刪除這則日記');
+  diaryText.focus();
+});
+$('#plant-export').addEventListener('click', () => {
+  const p = plant || plantFresh();
+  const sp = speciesOf(p.species);
+  const lines = [
+    'DorDorLand 柔育花園｜我的一株植物', '',
+    `名字：${p.name || '（還沒取名）'}`, `植物：${sp.name}`, `生長：${PL.stages[stageIndex(p.count)]?.name || ''}`, `已灌溉：${p.count} 次`, `匯出日期：${today()}`, '',
+    '— 灌溉紀錄 —', ...(p.log.length ? p.log.map(l => `${l.at}　${l.what}`) : ['（還沒有）']), '',
+    '— 園丁日記 —', ...(p.diary.length ? p.diary.flatMap(d => [`${d.at}`, d.text, '']) : ['（還沒有）'])
+  ];
+  const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = '我的植物紀錄.txt';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('已匯出成文字檔');
+});
+const plantConfirm = $('#plant-confirm');
+$('#plant-reset').addEventListener('click', () => { plantConfirm.hidden = false; $('#plant-reset').hidden = true; $('#plant-no').focus(); });
+$('#plant-no').addEventListener('click', () => { plantConfirm.hidden = true; $('#plant-reset').hidden = false; $('#plant-reset').focus(); });
+$('#plant-yes').addEventListener('click', () => {
+  plant = null; store.remove(KEYS.plant);
+  $('#plant-name').value = '';
+  plantConfirm.hidden = true; $('#plant-reset').hidden = false;
+  $('#plant-welcome').hidden = true;
+  renderPlant();
+  toast('重新播下一顆種子 🌰');
+  $('#plant-name').focus();
+});
+if (!store.ok) $('#plant-store').textContent = '這個瀏覽器目前無法保存（可能是無痕模式），關掉頁面後植物會回到種子。';
+// 歡迎回來：不管離開多久，植物都還在
+if (plant) {
+  if (plant.lastVisit && plant.lastVisit !== today() && PL.welcome) {
+    const w = $('#plant-welcome');
+    w.textContent = PL.welcome; w.hidden = false;
+  }
+  plant.lastVisit = today(); savePlant();
+}
+renderPlant();
+
+/* ── 6. 日誌分類 ── */
 $('#cats').innerHTML = (G.journal?.categories || []).map(c => `<li><b>${esc(c.name)}</b><span>${esc(c.desc)}</span></li>`).join('');
 
 /* ── 導覽列 ── */
@@ -499,6 +698,18 @@ if ('IntersectionObserver' in window && !reduced) {
 /* ── 啟動 ── */
 applyLinks();
 renderPassport();
-const m = location.hash.match(/^#zone-([\w-]+)$/);
-if (m) openZone(m[1], true);
+/* 從 IG 或其他地方帶連結進來：
+   #zone-seed    直接打開花園地圖的種子園（其他區：herb / candle / sound / roots / birth）
+   #checkin-rest 直接選好 Check-in 的某個狀態（seed / rest / season / sprout / bloom） */
+function followHash() {
+  const z = location.hash.match(/^#zone-([\w-]+)$/);
+  if (z) { openZone(z[1], true); return; }
+  const c = location.hash.match(/^#checkin-([\w-]+)$/);
+  if (c && states.some(s => s.id === c[1])) {
+    showState(c[1]);
+    $('#checkin').scrollIntoView({ behavior: 'auto' });
+  }
+}
+followHash();
+addEventListener('hashchange', followHash);
 })();

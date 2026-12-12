@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/garden.css?v=20261212h">
+<link rel="stylesheet" href="css/garden.css?v=20261213a">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -41,6 +41,7 @@
 <ul class="sub">
 <li><a href="#plan">課程與活動<small>播種・灌溉・深耕</small></a></li>
 <li><a href="#passport">7 日灌溉護照<small>免費的生活練習</small></a></li>
+<li><a href="#my-plant">我的一株植物<small>每次照顧自己，都是一次灌溉</small></a></li>
 </ul></details></li>
 <li><details><summary>花園日常</summary>
 <ul class="sub">
@@ -104,7 +105,7 @@
 </section>
 
 <!-- 2 我的內在花園 -->
-<section class="band" id="checkin" aria-labelledby="checkin-h">
+<section class="band doodle" id="checkin" aria-labelledby="checkin-h">
 <div class="wrap">
 <div class="sec-head center reveal">
 <p class="eyebrow">Inner Garden Check-in</p>
@@ -115,6 +116,7 @@
 <div class="result" id="result" hidden aria-live="polite" tabindex="-1"></div>
 <p class="note-s" style="text-align:center">這不是心理測驗，也不是診斷，只是一個陪你停下來看看自己的小練習。選擇不會被記錄或上傳。</p>
 <details class="saved" id="saved" hidden><summary>我收藏的灌溉任務（<span id="saved-n">0</span>）</summary><ul id="saved-list"></ul></details>
+<p class="next"><a href="#map"><span>探索花園的下一個角落</span><b>花園探索地圖</b></a></p>
 </div>
 </section>
 
@@ -225,11 +227,12 @@
 </div>
 <ul class="map-list" id="map-list" aria-label="花園六個區域"></ul>
 <div class="zone-panel" id="zone-panel" hidden tabindex="-1" aria-live="polite"></div>
+<p class="next"><a href="#plan"><span>想有人陪你一起走一段</span><b>小園丁灌溉計畫</b></a></p>
 </div>
 </section>
 
 <!-- 4 灌溉計畫 -->
-<section class="band" id="plan" aria-labelledby="plan-h">
+<section class="band doodle" id="plan" aria-labelledby="plan-h">
 <div class="wrap">
 <div class="sec-head reveal">
 <p class="eyebrow">Inner Work Programs</p>
@@ -238,7 +241,9 @@
 </div>
 <div class="forms reveal" id="forms" role="group" aria-label="依參與形式篩選"></div>
 <button class="btn small soft filter-all" type="button" id="filter-all" hidden>顯示全部課程與活動</button>
-<div class="programs" id="programs"></div>
+<div class="programs fold" id="programs"></div>
+<button class="btn soft prog-more" type="button" id="prog-more">看更多課程與活動</button>
+<p class="next"><a href="#passport"><span>還不想報名也沒關係，先從自己開始</span><b>7 日灌溉護照</b></a></p>
 </div>
 </section>
 
@@ -278,11 +283,58 @@
 </div>
 </div>
 </div>
+<p class="next"><a href="#my-plant"><span>每完成一次練習，也會為它澆水</span><b>我的一株植物</b></a></p>
+</div>
+</section>
+
+<!-- 5-2 我的一株植物 -->
+<section class="band doodle myplant" id="my-plant" aria-labelledby="plant-h">
+<div class="wrap">
+<div class="sec-head center reveal">
+<p class="eyebrow">My Little Inner Garden</p>
+<h2 id="plant-h">小園丁的專屬植物</h2>
+<p class="lead">每一次照顧自己，都是一次灌溉。為你的植物取個名字，完成一個小練習，就為它澆一次水，看它慢慢長出葉子、開出花。它不會因為你很久沒來而枯萎。</p>
+</div>
+<p class="welcome" id="plant-welcome" hidden role="status"></p>
+<div class="plant-box reveal">
+<figure class="pot" id="pot">
+<div class="pot-art" id="pot-art"></div>
+<figcaption><b id="plant-title">我的植物</b><span id="plant-stage">等待發芽的種子</span><span id="plant-count">已灌溉 0 次</span></figcaption>
+</figure>
+<div class="plant-form">
+<label class="field" for="plant-name"><span>為自己的植物取個名字</span>
+<input id="plant-name" type="text" maxlength="12" autocomplete="off" placeholder="例如：小芽、安安"></label>
+<fieldset class="pick"><legend>選擇你的植物</legend><div id="plant-species"></div></fieldset>
+<fieldset class="pick"><legend>今天，我想如何灌溉自己？</legend><div id="plant-dirs"></div></fieldset>
+<button class="btn main water-btn" type="button" id="plant-water">完成練習，為自己澆水</button>
+<p class="note-s" id="plant-store">植物和紀錄只存在你自己的瀏覽器裡，不會上傳。</p>
+</div>
+</div>
+<div class="plant-more reveal">
+<details class="log" id="plant-log"><summary>我的灌溉紀錄（<span id="plant-log-n">0</span>）</summary><ol id="plant-log-list"></ol></details>
+<details class="diary" id="plant-diary"><summary>園丁日記</summary>
+<p class="note-s" style="margin-top:6px">寫下今天的一兩句話。只存在這個裝置上，可以隨時刪除或匯出。</p>
+<label class="sr" for="diary-text">今天的園丁日記</label>
+<textarea id="diary-text" rows="3" maxlength="300" placeholder="今天，我為自己做了……"></textarea>
+<div class="actions"><button class="btn small" type="button" id="diary-save">收進日記</button><span class="note-s" id="diary-left" style="margin:0">還可以寫 300 字</span></div>
+<ul id="diary-list"></ul>
+</details>
+<div class="plant-tools">
+<button class="link-btn" type="button" id="plant-export">匯出我的紀錄</button>
+<button class="link-btn" type="button" id="plant-reset">重新播種</button>
+<div class="confirm" id="plant-confirm" hidden role="alertdialog" aria-labelledby="plant-confirm-t">
+<span id="plant-confirm-t">重新播種會清除名字、灌溉紀錄和日記，確定嗎？</span>
+<button class="btn small" type="button" id="plant-yes">確定重新播種</button>
+<button class="btn small soft" type="button" id="plant-no">先不要</button>
+</div>
+</div>
+</div>
+<p class="next"><a href="#journal"><span>看看別的園丁怎麼照顧花園</span><b>花園日誌</b></a></p>
 </div>
 </section>
 
 <!-- 6 花園日誌 -->
-<section class="band" id="journal" aria-labelledby="journal-h">
+<section class="band linen doodle" id="journal" aria-labelledby="journal-h">
 <div class="wrap">
 <div class="sec-head reveal">
 <p class="eyebrow">Garden Journal</p>
@@ -342,7 +394,7 @@
 </section>
 
 <!-- 9 花園引路人 -->
-<section class="band guide" id="guide" aria-labelledby="guide-h">
+<section class="band doodle guide" id="guide" aria-labelledby="guide-h">
 <div class="wrap">
 <div class="reveal">
 <p class="eyebrow">花園引路人</p>
@@ -399,12 +451,13 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data/links.js?v=20261212h"></script>
-<script src="js/data/states.js?v=20261212h"></script>
-<script src="js/data/zones.js?v=20261212h"></script>
-<script src="js/data/programs.js?v=20261212h"></script>
-<script src="js/data/passport.js?v=20261212h"></script>
-<script src="js/data/journal.js?v=20261212h"></script>
-<script src="js/garden.js?v=20261212h"></script>
+<script src="js/data/links.js?v=20261213a"></script>
+<script src="js/data/states.js?v=20261213a"></script>
+<script src="js/data/zones.js?v=20261213a"></script>
+<script src="js/data/programs.js?v=20261213a"></script>
+<script src="js/data/passport.js?v=20261213a"></script>
+<script src="js/data/journal.js?v=20261213a"></script>
+<script src="js/data/plants.js?v=20261213a"></script>
+<script src="js/garden.js?v=20261213a"></script>
 </body>
 </html>

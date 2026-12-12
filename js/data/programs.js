@@ -8,7 +8,18 @@
      photo   照片路徑（選填，沒有就顯示該區的植物插畫）
      when / where / price  日期時間、地點、費用；空字串會顯示「籌備中」
      link    報名按鈕要連到 links.js 的哪一個；btn 是按鈕文字
-     more    「了解更多」展開後的內容（選填） */
+     more    「了解更多」展開後的內容（選填）
+
+   ── 新增活動的範本：複製下面這一段，貼到清單裡（任何兩段之間），再把內容換掉 ──
+  {
+    id: 'candle-2027-01', zone: 'candle', form: 'sow', status: 'open',
+    name: '活動名稱',
+    intro: '一兩句話介紹這個活動。',
+    when: '2027/1/18（六）14:00–16:30', where: '地點', price: '1,200 元',
+    photo: 'img/programs/candle-2027-01.jpg',
+    link: 'form', btn: '填表報名'
+  },
+   照片放進 img/programs/ 資料夾；報名連結如果是新的表單，先加進 links.js 再把 link 改成那個名字。 */
 window.GARDEN = window.GARDEN || {};
 GARDEN.forms = {
   sow:   { name: '播種體驗', desc: '適合第一次走進花園的小園丁' },

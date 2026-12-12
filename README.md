@@ -62,8 +62,36 @@ line: 'https://lin.ee/xxxxxx',
 
 `categories` 可以放多個分類 id。花園地圖每一區會自動顯示該分類最新的三篇文章。
 
-### 植物種類（第二階段「我的一株植物」）
-到時會新增 `js/data/plants.js`，每一種植物一段 `{ id, name, stages: [...] }`，做法和上面一樣。
+### 只要給四樣東西，就能加一個新活動
+活動名稱、日期、價格、照片、報名連結。`js/data/programs.js` 最上面有一段可以直接複製的範本，照著填就好，版面不用動。照片放進 `img/programs/`（寬 1200px 以內、200KB 左右最剛好）。
+
+### 我的一株植物：植物種類、生長階段、灌溉方向
+打開 `js/data/plants.js`：
+
+- `species`：植物種類。新增一種就複製一段，`shape` 可以用 `daisy`（雛菊）、`lavender`（薰衣草穗）、`rose`（小玫瑰），再改顏色
+- `stages`：生長階段，`min` 是澆水幾次後進到這一階段。植物不會枯萎，也沒有懲罰
+- `directions`：「今天，我想如何灌溉自己？」的選項
+- `welcome`：小園丁隔天以後再回來時看到的歡迎文字
+
+Check-in 的練習、花園地圖每一區的免費練習、7 日護照的每一天，完成後都會幫植物澆一次水。
+
+### 給 IG 用的連結
+在 IG 分享某個主題時，可以直接把讀者帶到花園裡對應的角落：
+
+| 想帶去哪裡 | 連結 |
+|---|---|
+| 種子園（人類圖） | `https://dordorland.github.io/#zone-seed` |
+| 香草園（阿育吠陀） | `https://dordorland.github.io/#zone-herb` |
+| 燭光小屋（製燭） | `https://dordorland.github.io/#zone-candle` |
+| 聲音花園（梵唱、水晶缽） | `https://dordorland.github.io/#zone-sound` |
+| 根系森林（催眠、自由書寫） | `https://dordorland.github.io/#zone-roots` |
+| 生命孕育園（孕產陪伴） | `https://dordorland.github.io/#zone-birth` |
+| 今天的內在花園 Check-in | `https://dordorland.github.io/#checkin` |
+| 直接選好某個狀態 | `#checkin-seed`、`#checkin-rest`、`#checkin-season`、`#checkin-sprout`、`#checkin-bloom` |
+| 7 日灌溉護照 | `https://dordorland.github.io/#passport` |
+| 我的一株植物 | `https://dordorland.github.io/#my-plant` |
+
+花園地圖每一區打開後，也有「複製這個角落的連結」按鈕。
 
 ## 存在訪客瀏覽器裡的資料
 
@@ -71,6 +99,7 @@ line: 'https://lin.ee/xxxxxx',
 
 - `dordorland.passport.v1`：7 日護照完成紀錄
 - `dordorland.savedTasks.v1`：收藏的灌溉任務
+- `dordorland.myPlant.v1`：我的一株植物（名字、種類、灌溉紀錄、園丁日記）。小園丁可以自己匯出成文字檔，或按「重新播種」清除
 
 如果瀏覽器不允許保存（例如無痕模式），網站一樣可以使用，只是關掉頁面後會重新開始，頁面上也會顯示提示。
 
@@ -97,6 +126,7 @@ line: 'https://lin.ee/xxxxxx',
 
 - 改版前的網站：git 標籤 `backup-before-garden-redesign`
 - 改版開發分支：`garden-redesign`
+- 手帳感視覺、我的一株植物：分支 `garden-polish`
 
 ## 第三階段預留
 

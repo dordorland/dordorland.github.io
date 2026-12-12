@@ -37,7 +37,16 @@
   --r-s:10px;--r-m:18px;--r-l:28px;--r-pill:999px;
   /* 陰影 */
   --shadow:0 1px 0 rgba(69,84,66,.06),0 8px 24px -12px rgba(69,84,66,.25);
+  --shadow-soft:0 1px 2px rgba(69,84,66,.05),0 10px 30px -18px rgba(69,84,66,.35);
+  /* 有機形狀：像手剪下來的紙片，四個角不一樣圓 */
+  --r-org:34px 24px 38px 26px / 28px 36px 24px 34px;
+  --r-org2:26px 36px 28px 38px / 36px 26px 34px 24px;
   --ease:cubic-bezier(.33,.0,.2,1);
+  /* 手繪小圖：葉片標記、波浪邊、壓花 */
+  --leaf-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Cpath d='M2 24C14 22 28 14 42 4' stroke='%23000' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 21C12 14 16 9 21 8C22 14 19 19 14 21ZM26 15C25 8 30 4 35 4C35 10 31 14 26 15ZM20 19C26 20 30 24 30 27C25 27 21 24 20 19Z'/%3E%3C/svg%3E");
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C150 6 300 2 450 14S750 38 900 22S1100 4 1200 16V40Z'/%3E%3C/svg%3E");
+  --doodle-fern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cg fill='none' stroke='%23778B65' stroke-width='2.2' stroke-linecap='round' opacity='.32'%3E%3Cpath d='M60 196C58 150 62 100 78 30'/%3E%3Cpath d='M60 170C44 166 32 156 26 140M61 150C76 146 88 136 94 120M62 128C48 122 38 110 34 94M65 108C80 102 90 90 94 74M68 86C56 80 50 68 48 54M72 66C84 60 90 48 90 36'/%3E%3C/g%3E%3C/svg%3E");
+  --doodle-bloom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'%3E%3Cg opacity='.4'%3E%3Cpath d='M60 156C60 120 56 96 62 64' stroke='%23778B65' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M58 120C40 118 30 104 32 92C48 94 58 106 58 120Z' fill='%23B5C1A4'/%3E%3Cg fill='%23D9B6AE'%3E%3Ccircle cx='62' cy='40' r='13'/%3E%3Ccircle cx='80' cy='52' r='13'/%3E%3Ccircle cx='74' cy='72' r='13'/%3E%3Ccircle cx='50' cy='72' r='13'/%3E%3Ccircle cx='44' cy='52' r='13'/%3E%3C/g%3E%3Ccircle cx='62' cy='57' r='9' fill='%23F5F0E5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box;min-width:0}
@@ -57,12 +66,25 @@ a{color:var(--garden-d)}
 img{max-width:100%}
 .wm{font-family:Fredoka,var(--font-body);font-weight:600;letter-spacing:.01em}
 .wrap{max-width:1160px;margin:0 auto}
-.band{padding:var(--section) var(--gutter)}
-.band.linen{background:var(--linen)}
-.band.sprout{background:var(--sprout-l)}
-.band.petal{background:var(--petal-l)}
+.band{--bg:var(--seed);position:relative;padding:var(--section) var(--gutter)}
+.band.linen{--bg:var(--linen);background-color:var(--linen)}
+.band.sprout{--bg:var(--sprout-l);background-color:var(--sprout-l)}
+.band.petal{--bg:var(--petal-l);background-color:var(--petal-l)}
+/* 每個區塊的上緣是一道柔軟的波浪，像翻開手帳的下一頁 */
+.band::before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:var(--bg);-webkit-mask:var(--wave) 0 0/100% 100% no-repeat;mask:var(--wave) 0 0/100% 100% no-repeat;pointer-events:none;z-index:1}
+.band:nth-of-type(even)::before{transform:scaleX(-1)}
+/* 頁邊的壓花小插圖 */
+.band.doodle{background-image:var(--doodle-fern),var(--doodle-bloom);background-repeat:no-repeat;background-size:clamp(60px,8vw,110px) auto,clamp(50px,6vw,84px) auto;background-position:right max(2vw,8px) top clamp(40px,6vw,80px),left max(2vw,6px) bottom clamp(28px,4vw,56px)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.12em;color:var(--garden-d);margin-bottom:var(--s3)}
-.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.eyebrow::before{content:"";width:26px;height:17px;background:currentColor;-webkit-mask:var(--leaf-mark) center/contain no-repeat;mask:var(--leaf-mark) center/contain no-repeat;opacity:.85}
+/* 每一區最後：探索花園的下一個角落 */
+.next{margin:clamp(36px,5vw,56px) 0 0;text-align:center}
+.next a{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 10px;color:var(--forest);text-decoration:none;padding:10px 20px;border-radius:var(--r-pill);font-size:15px}
+.next a span{color:var(--ink-soft)}
+.next a b{font-family:var(--font-head);font-size:18px;border-bottom:1.5px dashed var(--soil);transition:border-color .3s}
+.next a:hover b{border-bottom-color:var(--garden)}
+.next a::after{content:"→";color:var(--garden);transition:transform .4s var(--ease)}
+.next a:hover::after{transform:translateX(4px)}
 .lead{color:var(--ink-soft);max-width:36em;margin-top:var(--s4);font-size:17px}
 .sec-head{margin-bottom:clamp(28px,4vw,48px)}
 .sec-head.center{text-align:center}
@@ -153,18 +175,18 @@ img{max-width:100%}
 
 /* ───────── 內在花園 Check-in ───────── */
 .states{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
-.state{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px 20px;border-radius:var(--r-l);border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font:inherit;color:inherit;text-align:center;transition:border-color .3s,transform .4s var(--ease),background .3s}
+.state{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px 20px;border-radius:var(--r-org);border:1.5px solid transparent;background:var(--paper);box-shadow:var(--shadow-soft);cursor:pointer;font:inherit;color:inherit;text-align:center;transition:border-color .3s,transform .4s var(--ease),background .3s}
 .state:hover{transform:translateY(-3px);border-color:var(--sprout)}
 .state[aria-pressed=true]{border-color:var(--garden);background:var(--sprout-l)}
 .state svg{width:96px;height:96px}
 .state b{font-family:var(--font-head);font-size:18px;color:var(--forest);line-height:1.4}
 .state span{font-size:14px;color:var(--ink-soft);line-height:1.6}
-.result{margin-top:var(--s6);display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--paper);border-radius:var(--r-l);padding:clamp(24px,4vw,44px);box-shadow:var(--shadow);border:1px solid var(--line)}
+.result{margin-top:var(--s6);display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--paper);border-radius:var(--r-org);padding:clamp(24px,4vw,44px);box-shadow:var(--shadow)}
 .result[hidden]{display:none}
 .result .art svg{width:100%;height:auto}
 .result h3{margin-bottom:var(--s3)}
 .result .words{font-family:var(--font-head);font-size:clamp(18px,2vw,21px);line-height:1.8;color:var(--forest)}
-.task{background:var(--sprout-l);border-radius:var(--r-m);padding:16px 20px;margin:var(--s4) 0}
+.task{background:var(--sprout-l);border-radius:var(--r-org2);padding:16px 20px;margin:var(--s4) 0}
 .task b{display:block;font-size:14px;color:var(--garden-d);letter-spacing:.06em}
 .task p{margin:4px 0 0;font-size:17px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -190,7 +212,7 @@ img{max-width:100%}
 @keyframes rise{from{transform:scale(.2) translateY(20%);opacity:0}to{transform:none;opacity:1}}
 
 /* ───────── 花園探索地圖 ───────── */
-.map{position:relative;aspect-ratio:16/9;border-radius:var(--r-l);overflow:hidden;background:#EDE7D6;box-shadow:var(--shadow);border:10px solid var(--paper)}
+.map{position:relative;aspect-ratio:16/9;border-radius:var(--r-org);overflow:hidden;background:#EDE7D6;box-shadow:var(--shadow);border:10px solid var(--paper)}
 .map>svg{position:absolute;inset:0;width:100%;height:100%}
 .map>svg.port{display:none}
 .zones{list-style:none;margin:0;padding:0}
@@ -205,14 +227,14 @@ img{max-width:100%}
 .map-list::before{content:"";position:absolute;left:44px;top:24px;bottom:24px;border-left:3px dashed var(--soil);opacity:.6}
 .map-list li{position:relative;margin-bottom:16px}
 .map-list li:nth-child(even){padding-left:44px}
-.map-list button{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-m);padding:16px 22px 16px 14px;font:inherit;color:inherit;cursor:pointer;position:relative;transition:border-color .3s,background .3s,transform .4s var(--ease)}
+.map-list button{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:var(--paper);border:1.5px solid transparent;box-shadow:var(--shadow-soft);border-radius:var(--r-org2);padding:16px 22px 16px 14px;font:inherit;color:inherit;cursor:pointer;position:relative;transition:border-color .3s,background .3s,transform .4s var(--ease)}
 .map-list button:hover{border-color:var(--sprout);transform:translateX(4px)}
 .map-list button[aria-expanded=true]{border-color:var(--garden);background:var(--sprout-l)}
 .map-list button:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
 .map-list svg{width:62px;height:62px;flex:none;background:var(--seed);border-radius:50%}
 .map-list b{font-family:var(--font-head);font-size:20px;color:var(--forest);display:block;line-height:1.4}
 .map-list small{color:var(--ink-soft);font-size:15px;line-height:1.6;display:block}
-.zone-panel{margin-top:var(--s6);background:var(--paper);border-radius:var(--r-l);padding:clamp(24px,4vw,44px);border:1px solid var(--line);box-shadow:var(--shadow)}
+.zone-panel{margin-top:var(--s6);background:var(--paper);border-radius:var(--r-org);padding:clamp(24px,4vw,44px);box-shadow:var(--shadow)}
 .zone-panel[hidden]{display:none}
 .zone-panel .head{display:flex;gap:18px;align-items:center;margin-bottom:var(--s4)}
 .zone-panel .head svg{width:72px;height:72px;flex:none}
@@ -220,7 +242,7 @@ img{max-width:100%}
 .zone-panel .themes{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 var(--s4)}
 .zone-panel .themes li{font-size:14px;padding:2px 12px;border-radius:var(--r-pill);background:var(--sprout-l)}
 .zone-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);margin-top:var(--s5)}
-.zone-box{background:var(--seed);border-radius:var(--r-m);padding:20px 22px}
+.zone-box{background:var(--seed);border-radius:var(--r-org2);padding:20px 22px}
 .zone-box h4{font-size:18px;margin-bottom:10px}
 .zone-box ol{margin:0;padding-left:1.3em}
 .zone-box ol li{margin-bottom:4px}
@@ -250,13 +272,14 @@ img{max-width:100%}
 
 /* ───────── 灌溉計畫 ───────── */
 .forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:var(--s5)}
-.form-tab{text-align:left;padding:16px 20px;border-radius:var(--r-m);border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font:inherit;color:inherit;transition:border-color .3s,background .3s}
+.form-tab{text-align:left;padding:16px 20px;border-radius:var(--r-org2);border:1.5px solid transparent;background:var(--paper);box-shadow:var(--shadow-soft);cursor:pointer;font:inherit;color:inherit;transition:border-color .3s,background .3s}
 .form-tab b{display:block;font-family:var(--font-head);font-size:19px;color:var(--forest)}
 .form-tab span{font-size:14px;color:var(--ink-soft)}
 .form-tab[aria-pressed=true]{border-color:var(--garden);background:var(--sprout-l)}
 .filter-all{margin-bottom:var(--s5)}
 .programs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.program{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line)}
+.program{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-org);overflow:hidden;box-shadow:var(--shadow-soft)}
+.program:nth-child(3n+2){border-radius:var(--r-org2)}
 .program[hidden]{display:none}
 .program .ph{aspect-ratio:4/3;background:var(--sprout-l);display:grid;place-items:center;overflow:hidden}
 .program .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -279,9 +302,10 @@ img{max-width:100%}
 .program details .n{background:var(--seed);border-radius:var(--r-s);padding:10px 12px;margin:8px 0 0}
 .program .go{margin-top:auto;padding-top:10px}
 .program .go .btn{width:100%}
+.prog-more{display:none;margin:20px auto 0}
 
 /* ───────── 7 日灌溉護照 ───────── */
-.passport{background:var(--paper);border-radius:var(--r-l);padding:clamp(22px,4vw,44px);border:1px solid var(--line);box-shadow:var(--shadow);
+.passport{background:var(--paper);border-radius:var(--r-org);padding:clamp(22px,4vw,44px);box-shadow:var(--shadow);
   background-image:repeating-linear-gradient(transparent 0 31px,rgba(173,144,120,.13) 31px 32px)}
 .progress{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:var(--s5)}
 .progress b{font-family:var(--font-head);font-size:20px;color:var(--forest)}
@@ -300,7 +324,7 @@ img{max-width:100%}
 .day.done .stage-seed{opacity:0}
 .day.done .stage-grow{transform:scale(1)}
 .day.done .stage-flower{transform:scale(1) rotate(0)}
-.day-panel{margin-top:var(--s5);background:var(--seed);border-radius:var(--r-m);padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.day-panel{margin-top:var(--s5);background:var(--seed);border-radius:var(--r-org2);padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .day-panel h3{font-size:20px}
 .day-panel p{margin:4px 0 0;font-size:17px}
 .day-panel .txt{flex:1 1 280px}
@@ -310,16 +334,72 @@ img{max-width:100%}
 .link-btn{border:0;background:none;color:var(--ink-soft);text-decoration:underline;cursor:pointer;font:inherit;padding:8px 4px}
 .blessing{margin-top:var(--s6);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:center}
 .blessing[hidden]{display:none}
-.bcard{position:relative;background:var(--seed);border:1px solid var(--line);border-radius:var(--r-l);padding:32px 34px;text-align:center;overflow:hidden}
+.bcard{position:relative;background:var(--seed);border-radius:var(--r-org);padding:32px 34px;text-align:center;overflow:hidden}
 .bcard h3{font-size:24px;margin:10px 0 12px}
 .bcard p{font-family:var(--font-head);font-size:18px;line-height:1.9;color:var(--forest);max-width:24em;margin:0 auto}
 .bcard .from{font-size:14px;color:var(--ink-soft);margin-top:14px;font-family:var(--font-body)}
 .bcard svg{width:180px;height:auto}
 .blessing .actions{flex-direction:column;align-items:stretch}
 
+/* ───────── 我的一株植物 ───────── */
+.welcome{max-width:640px;margin:0 auto var(--s5);text-align:center;font-family:var(--font-head);font-size:clamp(17px,1.9vw,20px);color:var(--forest);background:var(--petal-l);border-radius:var(--r-org2);padding:14px 22px}
+.plant-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pot{margin:0;background:var(--paper);border-radius:var(--r-org);box-shadow:var(--shadow);padding:clamp(18px,3vw,32px) clamp(18px,3vw,32px) 24px;text-align:center;position:relative;
+  background-image:radial-gradient(70% 50% at 50% 30%,rgba(233,207,143,.22),transparent 70%)}
+.pot-art svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;overflow:visible}
+.pot figcaption{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:6px}
+.pot figcaption b{font-family:var(--font-head);font-size:clamp(22px,2.4vw,26px);color:var(--forest)}
+.pot figcaption span{font-size:15px;color:var(--ink-soft)}
+.pot #plant-stage{font-family:var(--font-head);font-size:17px;color:var(--garden-d)}
+.p-grow{transform-box:fill-box;transform-origin:50% 100%}
+.p-flower{transform-box:fill-box;transform-origin:50% 50%}
+.pot .can{opacity:0;transform-box:view-box;transform-origin:165px 55px;transform:translate(14px,-10px) rotate(0)}
+.pot .drops{opacity:0}
+.pot.watering .can{animation:can 1.8s var(--ease)}
+.pot.watering .drops{animation:drops 1.8s linear}
+.pot.watering .p-grow{animation:perk 1.8s var(--ease)}
+.pot.watering .p-flower{animation:bloomin 1.8s var(--ease)}
+@keyframes can{0%{opacity:0;transform:translate(14px,-10px)}15%,75%{opacity:1;transform:translate(-14px,24px) rotate(-22deg)}100%{opacity:0;transform:translate(14px,-10px)}}
+@keyframes drops{0%,22%{opacity:0;transform:translateY(0)}30%{opacity:1}75%{opacity:1;transform:translateY(70px)}80%,100%{opacity:0;transform:translateY(80px)}}
+@keyframes perk{0%,55%{transform:none}70%{transform:scaleY(1.05)}100%{transform:none}}
+@keyframes bloomin{0%,55%{transform:none}75%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+.plant-form{display:flex;flex-direction:column;gap:var(--s5)}
+.field span,.pick legend{display:block;font-family:var(--font-head);font-size:18px;color:var(--forest);margin-bottom:8px;padding:0}
+.field input,.diary textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px 16px;box-shadow:inset 0 1px 2px rgba(69,84,66,.06)}
+.field input:focus,.diary textarea:focus{outline:none;border-color:var(--garden);box-shadow:0 0 0 3px var(--sprout-l)}
+.pick{border:0;margin:0;padding:0}
+.pick>div{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:block;padding:8px 16px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--shadow-soft);font-size:15px;line-height:1.5;border:1.5px solid transparent;transition:background .3s,border-color .3s}
+.opt span small{display:block;font-size:12.5px;color:var(--ink-soft)}
+#plant-species .opt span{border-radius:var(--r-org2);padding:10px 18px;text-align:center}
+.opt:hover span{background:var(--sprout-l)}
+.opt input:checked+span{background:var(--sprout-l);border-color:var(--garden)}
+.opt input:focus-visible+span{outline:3px solid var(--soil);outline-offset:2px}
+.water-btn{align-self:flex-start}
+.plant-more{margin-top:var(--s6);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.log,.diary{background:var(--paper);border-radius:var(--r-org2);padding:16px 22px;box-shadow:var(--shadow-soft)}
+.log summary,.diary summary{cursor:pointer;font-family:var(--font-head);font-size:18px;color:var(--forest)}
+.log ol{list-style:none;margin:10px 0 0;padding:0;max-height:260px;overflow:auto}
+.log li{display:flex;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.log li.more{color:var(--ink-soft);border:0}
+.log time,.diary time{flex:none;color:var(--garden-d);font-size:13.5px;padding-top:2px}
+.diary textarea{resize:vertical;margin:6px 0 10px;min-height:88px}
+.diary ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.diary li{background:var(--seed);border-radius:var(--r-m);padding:10px 14px;background-image:repeating-linear-gradient(transparent 0 27px,rgba(173,144,120,.15) 27px 28px)}
+.diary li p{margin:2px 0 0;white-space:pre-wrap;font-family:var(--font-head);font-size:17px;line-height:28px}
+.diary .x,.saved .x{border:0;background:none;color:var(--ink-soft);cursor:pointer;font-size:13px;text-decoration:underline;padding:4px 0}
+.plant-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
+
 /* ───────── 日誌、聲音、選物 ───────── */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.cats li{background:var(--paper);border-radius:var(--r-m);padding:16px 18px;border:1px solid var(--line)}
+.cats li{position:relative;background:var(--paper);border-radius:6px 6px var(--r-m) var(--r-m);padding:22px 18px 16px;box-shadow:var(--shadow-soft);transform:rotate(-.6deg)}
+.cats li:nth-child(even){transform:rotate(.7deg)}
+/* 紙膠帶 */
+.cats li::before{content:"";position:absolute;top:-9px;left:50%;width:72px;height:20px;margin-left:-36px;background:var(--petal);opacity:.55;transform:rotate(-3deg);border-radius:2px}
+.cats li:nth-child(3n+2)::before{background:var(--sprout);transform:rotate(2deg)}
+.cats li:nth-child(3n)::before{background:var(--sun);opacity:.6;transform:rotate(-1deg)}
 .cats b{display:block;font-family:var(--font-head);font-size:18px;color:var(--forest)}
 .cats span{font-size:14px;color:var(--ink-soft)}
 .soon-note{margin-top:var(--s5);display:inline-flex;align-items:center;gap:10px;background:var(--petal-l);padding:8px 18px;border-radius:var(--r-pill);font-size:15px}
@@ -337,18 +417,18 @@ img{max-width:100%}
 .guide .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .guide h3.story-h{font-size:clamp(22px,2.6vw,28px);margin:var(--s5) 0 var(--s4)}
 .creed{font-family:var(--font-head);font-size:clamp(19px,2vw,22px);line-height:1.75;color:var(--forest);border-left:3px solid var(--petal);padding:4px 0 4px 18px;margin:var(--s5) 0}
-.quote{font-family:var(--font-head);font-size:19px;line-height:1.75;color:var(--forest);background:var(--petal-l);border-radius:var(--r-l);padding:20px 24px;margin-top:8px}
+.quote{font-family:var(--font-head);font-size:19px;line-height:1.75;color:var(--forest);background:var(--petal-l);border-radius:var(--r-org2);padding:20px 24px;margin-top:8px}
 .side{display:flex;flex-direction:column;gap:16px}
-.panel{border-radius:var(--r-l);padding:22px 24px;background:var(--paper);border:1px solid var(--line)}
-.panel.s{background:var(--sprout-l);border-color:transparent}
-.panel.p{background:var(--petal-l);border-color:transparent}
+.panel{border-radius:var(--r-org);padding:22px 24px;background:var(--paper);box-shadow:var(--shadow-soft)}
+.panel.s{background:var(--sprout-l);box-shadow:none;border-radius:var(--r-org2)}
+.panel.p{background:var(--petal-l);box-shadow:none}
 .panel h3{font-size:18px;margin-bottom:12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .tags li{padding:4px 14px;border-radius:var(--r-pill);background:var(--paper);font-size:15px}
 .panel:not(.s):not(.p) .tags li{background:var(--seed)}
 
 /* ───────── 花園來信 ───────── */
-.contact{background:var(--forest);color:var(--seed)}
+.contact{--bg:var(--forest);background:var(--forest);color:var(--seed)}
 .contact h2{color:var(--seed)}
 .contact .lead{color:#DDE3D5}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:center}
@@ -371,7 +451,9 @@ footer .wrap{border-top:1px solid rgba(245,240,229,.2);padding-top:20px;display:
   .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
-  .guide .wrap,.voice .wrap,.shop .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .guide .wrap,.voice .wrap,.shop .wrap,.contact .wrap,.plant-box,.plant-more{grid-template-columns:minmax(0,1fr)}
+  .pot{max-width:420px;width:100%;margin-inline:auto}
+  .water-btn{align-self:stretch}
   .seeds{grid-template-columns:repeat(4,minmax(0,1fr))}
   .blessing{grid-template-columns:minmax(0,1fr)}
   .blessing .actions{flex-direction:row}
@@ -390,6 +472,16 @@ footer .wrap{border-top:1px solid rgba(245,240,229,.2);padding-top:20px;display:
   .programs{grid-template-columns:minmax(0,1fr)}
   .jars{grid-template-columns:repeat(3,minmax(0,1fr))}
   .jars img:nth-child(n+4){display:none}
+  /* 手機：課程先顯示 4 個，其餘按「看更多」再展開，避免一路滑不完 */
+  .programs.fold>.program:nth-child(n+5){display:none}
+  .prog-more:not([hidden]){display:flex}
+  .program .ph.ill{aspect-ratio:16/6}
+  .program .ph.ill svg{width:24%}
+  .program .tags span{font-size:13.5px}
+  .chip{min-height:40px;padding:8px 16px}
+  .pot-art svg{max-width:220px}
+  .band.doodle{background-size:52px auto,44px auto;background-position:right 8px top 36px,left 6px bottom 24px}
+  .band::before{height:26px;top:-25px}
 }
 @media (max-width:480px){
   .logo img{width:38px;height:38px}
