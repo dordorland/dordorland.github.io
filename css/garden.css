@@ -411,7 +411,7 @@ img{max-width:100%}
 .pod-cover a:hover{transform:translateY(-4px)}
 /* 紙膠帶 */
 .pod-cover::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:28px;margin-left:-55px;background:var(--sprout);opacity:.7;transform:rotate(-4deg);border-radius:2px;z-index:1}
-.pod-sprig{position:absolute;right:-26px;bottom:24px;width:62px;height:auto;z-index:1}
+.pod-sprig{position:absolute;right:clamp(-26px,-2vw,-4px);bottom:24px;width:62px;height:auto;z-index:1}
 .pod-cover figcaption{margin-top:14px;font-family:var(--font-head);color:var(--ink-soft);font-size:16px}
 .shop .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .jars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;text-decoration:none;border-radius:var(--r-m)}
@@ -479,6 +479,8 @@ footer .wrap{border-top:1px solid rgba(245,240,229,.2);padding-top:20px;display:
   .programs{grid-template-columns:minmax(0,1fr)}
   .jars{grid-template-columns:repeat(3,minmax(0,1fr))}
   .jars img:nth-child(n+4){display:none}
+  .pod-cover{max-width:320px}
+  .pod-sprig{right:-2px;width:50px}
   /* 手機：課程先顯示 4 個，其餘按「看更多」再展開，避免一路滑不完 */
   .programs.fold>.program:nth-child(n+5){display:none}
   .prog-more:not([hidden]){display:flex}
