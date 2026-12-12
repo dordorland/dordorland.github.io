@@ -7,9 +7,9 @@
 window.GARDEN = window.GARDEN || {};
 GARDEN.plants = {
   species: [
-    { id: 'daisy',    name: '雛菊',   shape: 'daisy',    petal: '#FBF8F1', center: '#E9CF8F', note: '自在、單純的喜悅' },
+    { id: 'daisy',    name: '雛菊',   shape: 'daisy',    petal: '#FFFEFA', center: '#F6D57B', note: '自在、單純的喜悅' },
     { id: 'lavender', name: '薰衣草', shape: 'lavender', petal: '#C9B6D9', center: '#A893BF', note: '安定、好好休息' },
-    { id: 'rose',     name: '小玫瑰', shape: 'rose',     petal: '#D9B6AE', center: '#C4958B', note: '溫柔地愛自己' }
+    { id: 'rose',     name: '小玫瑰', shape: 'rose',     petal: '#F28B7B', center: '#C4958B', note: '溫柔地愛自己' }
   ],
   stages: [
     { min: 0,  name: '等待發芽的種子' },

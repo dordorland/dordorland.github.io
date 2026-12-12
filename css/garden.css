@@ -1,33 +1,36 @@
 /* DorDorLand 柔育花園 × Inner Work｜設計系統
    VOICE   溫柔、平等、像朋友陪伴；不催促、不推銷
-   IDEA    一本植物觀察手帳：紙張質感、手繪植物、慢慢生長
-   COLOUR  種子白底、深森林綠文字、花園綠主色、花瓣粉與土壤棕點綴
-   TYPE    霞鶩文楷（標題，手寫溫度）＋ Noto Sans TC（內文）
+   IDEA    依品牌 LOGO：一座漂在水上的小島，島上開著一朵珊瑚紅的花；紙張質感、手繪植物、慢慢生長
+   COLOUR  取自 LOGO：沙灘白底、深海藍標題、海水藍、珊瑚花紅、沙灘黃、嫩葉綠、樹幹棕
+   TYPE    Fredoka（英文，和 LOGO 字一樣圓潤）＋霞鶩文楷（中文標題）＋ Noto Sans TC（內文）
    MOTION  緩慢、自然；prefers-reduced-motion 時全部靜止 */
 
 :root{
   color-scheme:light;
   /* 品牌色票 */
-  --seed:#F5F0E5;      /* 種子白 */
-  --sprout:#B5C1A4;    /* 嫩芽綠 */
-  --garden:#778B65;    /* 花園綠 */
-  --soil:#AD9078;      /* 土壤棕 */
-  --petal:#D9B6AE;     /* 花瓣粉 */
-  --forest:#455442;    /* 深森林綠 */
+  --seed:#FFFBF2;      /* 沙灘白 */
+  --sprout:#A9D07A;    /* 嫩葉綠（LOGO 葉子） */
+  --garden:#6FA33F;    /* 花園綠 */
+  --soil:#D9A441;      /* 沙灘黃（LOGO 小島） */
+  --petal:#F28B7B;     /* 珊瑚花紅（LOGO 花朵） */
+  --forest:#24617F;    /* 深海藍（標題、深色區塊） */
+  --sea:#5DB6E3;       /* 海水藍（LOGO 水滴） */
+  --sea-l:#E2F3FB;
+  --coral:#EE6F5C;     /* LOGO 字的珊瑚紅 */
   /* 衍生色 */
-  --paper:#FBF8F1;
-  --linen:#EEE7D8;
-  --sprout-l:#E4E9DB;
-  --petal-l:#F3E5E1;
-  --soil-l:#EFE6DC;
-  --ink:#3A4637;
-  --ink-soft:#5B6656;
-  --garden-d:#5E7150;
-  --soil-d:#7E654F;
-  --line:#DCD3C1;
-  --sun:#E9CF8F;
+  --paper:#FFFEFA;
+  --linen:#FFF5E3;
+  --sprout-l:#EAF5DD;
+  --petal-l:#FFE7E2;
+  --soil-l:#FFF4DC;
+  --ink:#2E4250;
+  --ink-soft:#566873;
+  --garden-d:#457A22;
+  --soil-d:#8A5A33;
+  --line:#F0E1C2;
+  --sun:#F6D57B;
   /* 字體 */
-  --font-head:"LXGW WenKai TC","Noto Sans TC",serif;
+  --font-head:Fredoka,"LXGW WenKai TC","Noto Sans TC",serif;
   --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   /* 間距 */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
@@ -36,8 +39,8 @@
   /* 圓角 */
   --r-s:10px;--r-m:18px;--r-l:28px;--r-pill:999px;
   /* 陰影 */
-  --shadow:0 1px 0 rgba(69,84,66,.06),0 8px 24px -12px rgba(69,84,66,.25);
-  --shadow-soft:0 1px 2px rgba(69,84,66,.05),0 10px 30px -18px rgba(69,84,66,.35);
+  --shadow:0 1px 0 rgba(46,66,80,.06),0 8px 24px -12px rgba(46,66,80,.25);
+  --shadow-soft:0 1px 2px rgba(46,66,80,.05),0 10px 30px -18px rgba(46,66,80,.35);
   /* 有機形狀：像手剪下來的紙片，四個角不一樣圓 */
   --r-org:34px 24px 38px 26px / 28px 36px 24px 34px;
   --r-org2:26px 36px 28px 38px / 36px 26px 34px 24px;
@@ -45,8 +48,8 @@
   /* 手繪小圖：葉片標記、波浪邊、壓花 */
   --leaf-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Cpath d='M2 24C14 22 28 14 42 4' stroke='%23000' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 21C12 14 16 9 21 8C22 14 19 19 14 21ZM26 15C25 8 30 4 35 4C35 10 31 14 26 15ZM20 19C26 20 30 24 30 27C25 27 21 24 20 19Z'/%3E%3C/svg%3E");
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C150 6 300 2 450 14S750 38 900 22S1100 4 1200 16V40Z'/%3E%3C/svg%3E");
-  --doodle-fern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cg fill='none' stroke='%23778B65' stroke-width='2.2' stroke-linecap='round' opacity='.32'%3E%3Cpath d='M60 196C58 150 62 100 78 30'/%3E%3Cpath d='M60 170C44 166 32 156 26 140M61 150C76 146 88 136 94 120M62 128C48 122 38 110 34 94M65 108C80 102 90 90 94 74M68 86C56 80 50 68 48 54M72 66C84 60 90 48 90 36'/%3E%3C/g%3E%3C/svg%3E");
-  --doodle-bloom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'%3E%3Cg opacity='.4'%3E%3Cpath d='M60 156C60 120 56 96 62 64' stroke='%23778B65' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M58 120C40 118 30 104 32 92C48 94 58 106 58 120Z' fill='%23B5C1A4'/%3E%3Cg fill='%23D9B6AE'%3E%3Ccircle cx='62' cy='40' r='13'/%3E%3Ccircle cx='80' cy='52' r='13'/%3E%3Ccircle cx='74' cy='72' r='13'/%3E%3Ccircle cx='50' cy='72' r='13'/%3E%3Ccircle cx='44' cy='52' r='13'/%3E%3C/g%3E%3Ccircle cx='62' cy='57' r='9' fill='%23F5F0E5'/%3E%3C/g%3E%3C/svg%3E");
+  --doodle-fern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cg fill='none' stroke='%236FA33F' stroke-width='2.2' stroke-linecap='round' opacity='.32'%3E%3Cpath d='M60 196C58 150 62 100 78 30'/%3E%3Cpath d='M60 170C44 166 32 156 26 140M61 150C76 146 88 136 94 120M62 128C48 122 38 110 34 94M65 108C80 102 90 90 94 74M68 86C56 80 50 68 48 54M72 66C84 60 90 48 90 36'/%3E%3C/g%3E%3C/svg%3E");
+  --doodle-bloom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'%3E%3Cg opacity='.4'%3E%3Cpath d='M60 156C60 120 56 96 62 64' stroke='%236FA33F' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M58 120C40 118 30 104 32 92C48 94 58 106 58 120Z' fill='%23A9D07A'/%3E%3Cg fill='%23F28B7B'%3E%3Ccircle cx='62' cy='40' r='13'/%3E%3Ccircle cx='80' cy='52' r='13'/%3E%3Ccircle cx='74' cy='72' r='13'/%3E%3Ccircle cx='50' cy='72' r='13'/%3E%3Ccircle cx='44' cy='52' r='13'/%3E%3C/g%3E%3Ccircle cx='62' cy='57' r='9' fill='%23FFFBF2'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box;min-width:0}
@@ -64,7 +67,7 @@ h3{font-size:clamp(20px,2.2vw,23px)}
 p{margin:0 0 1em}
 a{color:var(--garden-d)}
 img{max-width:100%}
-.wm{font-family:Fredoka,var(--font-body);font-weight:600;letter-spacing:.01em}
+.wm{font-family:Fredoka,var(--font-body);font-weight:600;letter-spacing:.01em;color:var(--coral)}
 .wrap{max-width:1160px;margin:0 auto}
 .band{--bg:var(--seed);position:relative;padding:var(--section) var(--gutter)}
 .band.linen{--bg:var(--linen);background-color:var(--linen)}
@@ -110,7 +113,7 @@ img{max-width:100%}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;padding:10px var(--gutter);min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest)}
 .logo img{width:44px;height:44px;display:block}
-.logo b{font-family:var(--font-head);font-size:19px;line-height:1.1;display:block}
+.logo b{font-family:var(--font-head);font-size:19px;line-height:1.1;display:block;color:var(--coral)}
 .logo small{display:block;font-size:12px;color:var(--ink-soft);letter-spacing:.06em}
 .menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
 .menu>li{position:relative}
@@ -139,11 +142,11 @@ img{max-width:100%}
 
 /* ───────── 花園入口 ───────── */
 .hero{position:relative;padding:clamp(48px,7vw,96px) var(--gutter) clamp(56px,8vw,110px);overflow:hidden;
-  background:radial-gradient(60% 55% at 85% 10%,rgba(233,207,143,.35),transparent 70%),linear-gradient(var(--seed),var(--sprout-l))}
+  background:radial-gradient(60% 55% at 85% 10%,rgba(246,213,123,.45),transparent 70%),linear-gradient(var(--seed) 30%,var(--sea-l))}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:1}
-.hero .brandline{font-size:14px;letter-spacing:.14em;color:var(--garden-d);margin-bottom:var(--s4)}
+.hero .brandline{font-size:14px;letter-spacing:.14em;color:#C9503E;font-family:Fredoka,var(--font-body);font-weight:500;margin-bottom:var(--s4)}
 .hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.25}
-.hero h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 64%,rgba(217,182,174,.7) 64%)}
+.hero h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 64%,rgba(242,139,123,.38) 64%)}
 .hero .poem{font-family:var(--font-head);font-size:clamp(17px,1.8vw,20px);line-height:2;color:var(--ink-soft);margin:var(--s5) 0 var(--s6)}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px}
 .gate{position:relative;margin:0;justify-self:center;width:100%;max-width:480px}
@@ -212,13 +215,13 @@ img{max-width:100%}
 @keyframes rise{from{transform:scale(.2) translateY(20%);opacity:0}to{transform:none;opacity:1}}
 
 /* ───────── 花園探索地圖 ───────── */
-.map{position:relative;aspect-ratio:16/9;border-radius:var(--r-org);overflow:hidden;background:#F3EDE2;box-shadow:var(--shadow-soft)}
+.map{position:relative;aspect-ratio:16/9;border-radius:var(--r-org);overflow:hidden;background:#DDF1FA;box-shadow:var(--shadow-soft)}
 .map>svg{position:absolute;inset:0;width:100%;height:100%}
 .map>svg.port{display:none}
 .zones{list-style:none;margin:0;padding:0}
 .sign{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
 .sign .pin{display:flex;flex-direction:column;align-items:center;gap:6px}
-.sign .pin svg{width:clamp(56px,6vw,78px);height:clamp(56px,6vw,78px);background:var(--paper);border-radius:50%;border:2px solid var(--line);box-shadow:0 4px 14px rgba(69,84,66,.2);transition:transform .4s var(--ease),border-color .3s}
+.sign .pin svg{width:clamp(56px,6vw,78px);height:clamp(56px,6vw,78px);background:var(--paper);border-radius:50%;border:2px solid var(--line);box-shadow:0 4px 14px rgba(46,66,80,.2);transition:transform .4s var(--ease),border-color .3s}
 .sign .pin-name{font-family:var(--font-head);font-weight:700;font-size:clamp(14px,1.4vw,17px);color:var(--forest);background:rgba(251,248,241,.92);padding:2px 12px;border-radius:999px;white-space:nowrap}
 .sign:hover .pin svg,.sign[aria-expanded=true] .pin svg{transform:translateY(-4px);border-color:var(--garden)}
 .sign:focus-visible{outline:none}
@@ -289,7 +292,7 @@ img{max-width:100%}
 .program .tags{display:flex;flex-wrap:wrap;gap:6px}
 .program .tags span{font-size:13px;padding:2px 10px;border-radius:var(--r-pill);background:var(--soil-l);color:var(--soil-d)}
 .program .tags .st{background:var(--sprout-l);color:var(--garden-d)}
-.program .tags .st.soon{background:var(--petal-l);color:#8A5A50}
+.program .tags .st.soon{background:var(--petal-l);color:#B4493A}
 .program h3{font-size:21px}
 .program p{margin:0;font-size:15.5px;color:var(--ink-soft)}
 .program dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:4px 0 0;font-size:15px}
@@ -365,7 +368,7 @@ img{max-width:100%}
 @keyframes bloomin{0%,55%{transform:none}75%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
 .plant-form{display:flex;flex-direction:column;gap:var(--s5)}
 .field span,.pick legend{display:block;font-family:var(--font-head);font-size:18px;color:var(--forest);margin-bottom:8px;padding:0}
-.field input,.diary textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px 16px;box-shadow:inset 0 1px 2px rgba(69,84,66,.06)}
+.field input,.diary textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px 16px;box-shadow:inset 0 1px 2px rgba(46,66,80,.06)}
 .field input:focus,.diary textarea:focus{outline:none;border-color:var(--garden);box-shadow:0 0 0 3px var(--sprout-l)}
 .pick{border:0;margin:0;padding:0}
 .pick>div{display:flex;flex-wrap:wrap;gap:8px}
@@ -441,7 +444,7 @@ img{max-width:100%}
 /* ───────── 花園來信 ───────── */
 .contact{--bg:var(--forest);background:var(--forest);color:var(--seed)}
 .contact h2{color:var(--seed)}
-.contact .lead{color:#DDE3D5}
+.contact .lead{color:#D6EAF3}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:center}
 .ways{display:grid;gap:12px}
 .way{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(245,240,229,.1);border-radius:var(--r-m);padding:16px 22px;text-decoration:none;color:var(--seed);min-height:66px;transition:background .3s}
@@ -452,7 +455,7 @@ img{max-width:100%}
 .way span{font-size:14px;opacity:.85}
 .way em{font-style:normal;font-size:20px}
 .contact :focus-visible{outline-color:var(--sun)}
-footer{background:var(--forest);color:#C9D2C0;font-size:14px;padding:0 var(--gutter) 28px}
+footer{background:var(--forest);color:#BFDCEA;font-size:14px;padding:0 var(--gutter) 28px}
 footer .wrap{border-top:1px solid rgba(245,240,229,.2);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 /* ───────── 響應式 ───────── */

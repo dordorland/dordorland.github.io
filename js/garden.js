@@ -59,7 +59,7 @@ function applyLinks(root = document) {
 }
 
 /* ── 手繪植物 SVG ── */
-const C = { seed: '#F5F0E5', sprout: '#B5C1A4', garden: '#778B65', soil: '#AD9078', petal: '#D9B6AE', forest: '#455442', sun: '#E9CF8F', petal2: '#E4C9C2' };
+const C = { seed: '#FFFBF2', sprout: '#A9D07A', garden: '#6FA33F', soil: '#D9A441', petal: '#F28B7B', forest: '#24617F', sun: '#F6D57B', petal2: '#F9C3B8' };
 const flower = (cx, cy, r, fill = C.petal, center = C.seed) => {
   const p = [0, 72, 144, 216, 288].map(a => {
     const t = (a - 90) * Math.PI / 180;
@@ -69,7 +69,7 @@ const flower = (cx, cy, r, fill = C.petal, center = C.seed) => {
 };
 const soil = `<ellipse cx="60" cy="104" rx="44" ry="10" fill="${C.soil}" opacity=".55"/><path d="M20 104 C30 92 90 92 100 104Z" fill="${C.soil}"/>`;
 const PLANTS = {
-  seed: () => `${soil}<g class="grow-in"><ellipse cx="60" cy="92" rx="12" ry="9" fill="#8E6F53"/><path d="M58 85 C60 89 62 89 63 86" stroke="${C.seed}" stroke-width="1.5" fill="none"/></g>
+  seed: () => `${soil}<g class="grow-in"><ellipse cx="60" cy="92" rx="12" ry="9" fill="#7A5236"/><path d="M58 85 C60 89 62 89 63 86" stroke="${C.seed}" stroke-width="1.5" fill="none"/></g>
     <g class="grow-in d2"><path d="M60 84 C60 76 64 72 68 70" stroke="${C.garden}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M67 71 C70 62 78 60 82 62 C80 70 74 73 67 71Z" fill="${C.sprout}"/></g>`,
   rest: () => `${soil}<g class="grow-in"><path d="M60 100 C60 70 64 52 80 46" stroke="${C.garden}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
     <path d="M60 80 C44 78 36 66 38 56 C52 58 60 68 60 80Z" fill="${C.sprout}"/></g>
@@ -90,11 +90,11 @@ const PLANTS = {
 const plantSVG = kind => `<svg viewBox="0 0 120 120" aria-hidden="true">${(PLANTS[kind] || PLANTS.seed)()}</svg>`;
 
 const ICONS = {
-  seed: `<ellipse cx="36" cy="54" rx="22" ry="6" fill="${C.soil}" opacity=".5"/><ellipse cx="36" cy="50" rx="9" ry="7" fill="#8E6F53"/><path d="M36 44 C36 34 38 28 42 24" stroke="${C.garden}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 25 C42 16 50 14 54 16 C52 24 46 27 41 25Z" fill="${C.sprout}"/><path d="M38 32 C30 28 26 22 28 18 C34 20 38 26 38 32Z" fill="${C.garden}"/>`,
+  seed: `<ellipse cx="36" cy="54" rx="22" ry="6" fill="${C.soil}" opacity=".5"/><ellipse cx="36" cy="50" rx="9" ry="7" fill="#7A5236"/><path d="M36 44 C36 34 38 28 42 24" stroke="${C.garden}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 25 C42 16 50 14 54 16 C52 24 46 27 41 25Z" fill="${C.sprout}"/><path d="M38 32 C30 28 26 22 28 18 C34 20 38 26 38 32Z" fill="${C.garden}"/>`,
   herb: `<path d="M20 36 H50 V44 A15 13 0 0 1 20 44Z" fill="${C.seed}" stroke="${C.soil}" stroke-width="2.5"/><path d="M50 40 C58 40 58 50 49 50" stroke="${C.soil}" stroke-width="2.5" fill="none"/><path d="M30 28 C26 22 34 20 30 14 M40 28 C36 22 44 20 40 14" stroke="${C.sprout}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M50 30 C56 22 64 22 66 26 C60 32 54 32 50 30Z" fill="${C.garden}"/>`,
   candle: `<rect x="26" y="32" width="20" height="26" rx="5" fill="${C.seed}" stroke="${C.soil}" stroke-width="2.5"/><path d="M36 32 V26" stroke="${C.forest}" stroke-width="2"/><path d="M36 12 C42 19 42 23 36 27 C30 23 30 19 36 12Z" fill="#E9B97A"/><circle cx="36" cy="22" r="13" fill="${C.sun}" opacity=".3"/><path d="M48 54 C54 48 60 48 62 50 C58 56 52 58 48 54Z" fill="${C.sprout}"/>`,
   sound: `<path d="M14 38 A22 16 0 0 0 58 38Z" fill="${C.seed}" stroke="${C.soil}" stroke-width="2.5"/><path d="M22 46 H50" stroke="${C.petal}" stroke-width="2.5" stroke-linecap="round"/><path d="M28 28 C24 22 24 16 28 10 M36 26 V10 M44 28 C48 22 48 16 44 10" stroke="${C.garden}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
-  roots: `<path d="M33 46 V30 H39 V46" fill="#8E6F53"/><path d="M33 46 C26 52 20 52 14 58 M39 46 C46 52 52 52 58 58 M36 46 V62" stroke="${C.soil}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="36" cy="22" r="16" fill="${C.garden}"/><circle cx="24" cy="28" r="9" fill="#6B7E5A"/><circle cx="48" cy="28" r="9" fill="#839770"/>`,
+  roots: `<path d="M33 46 V30 H39 V46" fill="#7A5236"/><path d="M33 46 C26 52 20 52 14 58 M39 46 C46 52 52 52 58 58 M36 46 V62" stroke="${C.soil}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="36" cy="22" r="16" fill="${C.garden}"/><circle cx="24" cy="28" r="9" fill="#5E8F33"/><circle cx="48" cy="28" r="9" fill="#74A845"/>`,
   birth: `<path d="M36 62 V36" stroke="${C.garden}" stroke-width="3" stroke-linecap="round"/><path d="M36 36 C24 28 26 12 36 6 C46 12 48 28 36 36Z" fill="${C.petal}"/><path d="M36 34 C30 28 31 18 36 14 C41 18 42 28 36 34Z" fill="${C.petal2}"/><path d="M36 52 C24 52 18 44 18 38 C28 38 36 44 36 52Z" fill="${C.sprout}"/><path d="M36 48 C46 46 52 40 52 34 C44 34 36 40 36 48Z" fill="${C.garden}"/>`
 };
 const iconSVG = (kind, label = '') => `<svg viewBox="0 0 72 72" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${ICONS[kind] || ICONS.seed}</svg>`;
@@ -347,14 +347,14 @@ function goToProgram(id) {
 const pp = G.passport || { days: [], blessing: '' };
 const seedsEl = $('#seeds');
 const dayPanel = $('#day-panel');
-const petals = ['#D9B6AE', '#E9CF8F', '#E4C9C2', '#C9B6D9', '#D9B6AE', '#F0D9A8', '#E4C9C2'];
+const petals = ['#F28B7B', '#F6D57B', '#F9C3B8', '#C9B6D9', '#F28B7B', '#F0D9A8', '#F9C3B8'];
 let ppData = store.get(KEYS.passport, { done: {} });
 if (!ppData || typeof ppData !== 'object' || typeof ppData.done !== 'object' || ppData.done === null) ppData = { done: {} };
 let activeDay = pp.days.find(d => !ppData.done[d.id])?.id || pp.days[0]?.id;
 
 const daySVG = i => `<svg viewBox="0 0 80 100" aria-hidden="true">
   <ellipse cx="40" cy="90" rx="30" ry="7" fill="${C.soil}" opacity=".45"/><path d="M12 90 C20 80 60 80 68 90Z" fill="${C.soil}"/>
-  <g class="stage-seed"><ellipse cx="40" cy="82" rx="8" ry="6" fill="#8E6F53"/><path d="M38 78 C40 81 42 81 43 79" stroke="${C.seed}" stroke-width="1.2" fill="none"/></g>
+  <g class="stage-seed"><ellipse cx="40" cy="82" rx="8" ry="6" fill="#7A5236"/><path d="M38 78 C40 81 42 81 43 79" stroke="${C.seed}" stroke-width="1.2" fill="none"/></g>
   <g class="stage-grow"><path d="M40 84 V40" stroke="${C.garden}" stroke-width="3" stroke-linecap="round"/>
     <path d="M40 70 C26 70 18 58 20 48 C32 50 40 58 40 70Z" fill="${C.sprout}"/><path d="M40 60 C54 58 62 46 60 36 C48 38 40 48 40 60Z" fill="${C.garden}"/></g>
   <g class="stage-flower">${flower(40, 30, 9, petals[i % petals.length])}</g></svg>`;
@@ -440,9 +440,9 @@ async function blessingBlob() {
   const x = cv.getContext('2d');
   try { await Promise.all([document.fonts.load('700 56px "LXGW WenKai TC"'), document.fonts.load('400 40px "LXGW WenKai TC"')]); } catch {}
   x.fillStyle = C.seed; x.fillRect(0, 0, W, H);
-  x.fillStyle = '#FBF8F1';
+  x.fillStyle = '#FFFEFA';
   roundRect(x, 70, 70, W - 140, H - 140, 48); x.fill();
-  x.strokeStyle = '#DCD3C1'; x.lineWidth = 3; x.stroke();
+  x.strokeStyle = '#F0E1C2'; x.lineWidth = 3; x.stroke();
   // 七朵花
   pp.days.forEach((_, i) => {
     const cx = 200 + i * 113, cy = 330 + (i % 2 ? 26 : -10);
@@ -460,7 +460,7 @@ async function blessingBlob() {
   x.fillText('小園丁祝福卡', W / 2, 650);
   x.font = '400 42px "LXGW WenKai TC", serif';
   wrap(x, pp.blessing, W / 2, 760, W - 300, 74);
-  x.fillStyle = '#5B6656'; x.font = '500 30px "Noto Sans TC", sans-serif';
+  x.fillStyle = '#566873'; x.font = '500 30px "Noto Sans TC", sans-serif';
   x.fillText(`完成 7 日灌溉護照・${today()}`, W / 2, H - 210);
   x.fillStyle = C.garden; x.font = '700 34px "LXGW WenKai TC", serif';
   x.fillText('DorDorLand 柔育花園 × Inner Work', W / 2, H - 150);
@@ -523,7 +523,7 @@ function bloomSVG(sp, cx, cy, k = 1) {
     return s + `<circle cx="${cx}" cy="${cy}" r="${8.5 * k}" fill="${sp.center}"/><path d="M${cx - 4 * k} ${cy} a${4 * k} ${4 * k} 0 1 1 ${5 * k} ${4 * k} a${2.6 * k} ${2.6 * k} 0 1 1 ${-2 * k} ${-5 * k}" fill="none" stroke="${sp.petal}" stroke-width="${1.6 * k}" stroke-linecap="round"/>`;
   }
   let s = '';
-  for (let i = 0; i < 12; i++) s += `<ellipse cx="${cx}" cy="${cy - 11 * k}" rx="${4 * k}" ry="${10 * k}" fill="${sp.petal}" stroke="#DCD3C1" stroke-width="1" transform="rotate(${i * 30} ${cx} ${cy})"/>`;
+  for (let i = 0; i < 12; i++) s += `<ellipse cx="${cx}" cy="${cy - 11 * k}" rx="${4 * k}" ry="${10 * k}" fill="${sp.petal}" stroke="#F0E1C2" stroke-width="1" transform="rotate(${i * 30} ${cx} ${cy})"/>`;
   return s + `<circle cx="${cx}" cy="${cy}" r="${6.5 * k}" fill="${sp.center}"/>`;
 }
 function budSVG(sp, cx, cy) {
@@ -538,7 +538,7 @@ function plantArt(sp, st) {
   const tops = [200, 166, 140, 112, 88, 78];
   const top = tops[Math.min(st, 5)];
   let s = `<ellipse cx="100" cy="208" rx="74" ry="12" fill="${C.soil}" opacity=".45"/><path d="M36 208 C56 186 144 186 164 208Z" fill="${C.soil}"/>`;
-  if (st === 0) return s + `<g class="p-grow"><ellipse cx="100" cy="194" rx="11" ry="8" fill="#8E6F53"/><path d="M97 189 C100 193 103 193 105 190" stroke="${C.seed}" stroke-width="1.5" fill="none"/></g>`;
+  if (st === 0) return s + `<g class="p-grow"><ellipse cx="100" cy="194" rx="11" ry="8" fill="#7A5236"/><path d="M97 189 C100 193 103 193 105 190" stroke="${C.seed}" stroke-width="1.5" fill="none"/></g>`;
   s += `<g class="p-grow"><path d="M100 202 C97 ${(202 + top) / 2 + 10} 104 ${(202 + top) / 2 - 10} 100 ${top}" stroke="${C.garden}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
   if (st === 1) s += leaf(top + 2, -1, .7) + leaf(top + 2, 1, .7);
   else {
@@ -555,7 +555,7 @@ function plantArt(sp, st) {
   return s + '</g>';
 }
 const canSVG = `<g class="can" aria-hidden="true"><path d="M150 40 h30 v24 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6Z" fill="${C.sprout}" stroke="${C.garden}" stroke-width="2"/><path d="M150 48 L124 34" stroke="${C.garden}" stroke-width="5" stroke-linecap="round"/><path d="M180 46 c10 0 10 16 0 16" fill="none" stroke="${C.garden}" stroke-width="2.5"/>
-  <g class="drops" fill="#A9C3C9"><ellipse cx="120" cy="50" rx="2.4" ry="4"/><ellipse cx="112" cy="58" rx="2.4" ry="4"/><ellipse cx="124" cy="66" rx="2.4" ry="4"/></g></g>`;
+  <g class="drops" fill="#8FCBEB"><ellipse cx="120" cy="50" rx="2.4" ry="4"/><ellipse cx="112" cy="58" rx="2.4" ry="4"/><ellipse cx="124" cy="66" rx="2.4" ry="4"/></g></g>`;
 
 function renderPlant() {
   const p = plant || plantFresh();
