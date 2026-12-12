@@ -1,5 +1,5 @@
 /* 花園探索地圖的六個區域。
-   x / y 是木牌在電腦版橫式地圖上的位置，mx / my 是手機版直式地圖上的位置（百分比，0–100）。
+   x / y 是圖示在電腦版橫式地圖上的位置，mx / my 是手機版直式地圖上的位置（百分比，0–100）。
    programs 對應 programs.js 的 id；journal 對應 journal.js 的分類 id。 */
 window.GARDEN = window.GARDEN || {};
 GARDEN.zones = [

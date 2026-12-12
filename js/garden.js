@@ -195,8 +195,8 @@ renderSaved();
 const zonesEl = $('#zones');
 const panel = $('#zone-panel');
 let openId = null;
-zonesEl.innerHTML = zones.map(z => `<li><button class="sign sway-host" type="button" data-zone="${esc(z.id)}" aria-expanded="false" aria-controls="zone-panel" style="--x:${z.x}%;--y:${z.y}%;--mx:${z.mx ?? z.x}%;--my:${z.my ?? z.y}%">
-  <span class="board">${esc(z.name)}<small>${esc(z.en)}</small></span><span class="post"></span><span class="pin">${iconSVG(z.icon)}<span class="pin-name">${esc(z.name)}</span></span></button></li>`).join('');
+zonesEl.innerHTML = zones.map(z => `<li><button class="sign" type="button" data-zone="${esc(z.id)}" aria-expanded="false" aria-controls="zone-panel" style="--x:${z.x}%;--y:${z.y}%;--mx:${z.mx ?? z.x}%;--my:${z.my ?? z.y}%">
+  <span class="pin">${iconSVG(z.icon)}<span class="pin-name">${esc(z.name)}</span></span></button></li>`).join('');
 const listEl = $('#map-list');
 if (listEl) listEl.innerHTML = zones.map(z => `<li><button type="button" data-zone="${esc(z.id)}" aria-expanded="false" aria-controls="zone-panel">${iconSVG(z.icon)}<span><b>${esc(z.name)}</b><small>${esc(z.en)}・${esc(z.themes.slice(0, 3).join('、'))}</small></span></button></li>`).join('');
 
