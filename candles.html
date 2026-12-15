@@ -214,7 +214,7 @@ oil:'2 種薰衣草、日本柚子、紅橘、苦橙葉、岩蘭草',
 herb:'岩蘭草粉、紫羅蘭、桂花、迷迭香、小茴香',
 story:['好的睡眠能讓身體細胞完整修復更新，帶來清晰的思緒與靈感。溫暖、被包覆的入眠感，是每個人都渴望的。','兩種薰衣草帶來輕盈放鬆、沉浸在地球母親懷抱裡的感覺；特別的日本柚子香氣帶來平和，讓你有記憶點地入夢，醒來時帶著靈感；紅橘輕盈又帶著寧靜，適合高壓生活的現代人，遇到一時解決不了的困難時，提醒你明天睡醒又是新的一天；苦橙葉充滿安神感；岩蘭草帶你進入深沉的夢鄉，享受地球母親的懷抱與充電。'],
 aff:'我連結海底輪能量，被賦予安全感紮根，享受地球母親愛的療癒與支持，充滿安全感地入眠，進入夢鄉，更新細胞，帶來嶄新的活力與靈感。'},
-{id:'abundance',name:'顯化豐盛',short:'豐盛・實現',img:'img/candles/abundance.jpg',big:580,small:150,
+{id:'abundance',name:'顯化豐盛',short:'豐盛・實現',img:'img/candles/abundance.jpg?v=2',alt:'顯化豐盛：100ml 玻璃罐蠟燭',big:580,small:150,
 tags:['金錢財富','理想','實現','內外平衡','增強口語行動能力'],
 oil:'薑、甜橙、杜松漿果、玫瑰草、絲柏、雅麗菊',
 herb:'玫瑰花、金盞花、快樂鼠尾草、流動金粉',
@@ -226,7 +226,7 @@ $('lids').innerHTML=C.map(c=>`<a class="lid" href="#${c.id}"><img src="img/candl
 $('ptable').innerHTML=C.map(c=>`<tr><td><a href="#${c.id}">${c.name}</a></td><td class="n">${c.big} 元</td><td class="n">${c.small} 元</td></tr>`).join('')
 +`<tr class="set"><td><a href="#custom">1111 客製組合</a></td><td class="n" colspan="2">1,111 元</td></tr>`;
 $('cards').innerHTML=C.map(c=>`<article class="card" id="${c.id}">
-<div class="ph"><img src="${c.img}" alt="${c.name}：100ml 玻璃罐蠟燭與 15ml 小茶燭" loading="lazy"></div>
+<div class="ph"><img src="${c.img}" alt="${c.alt||c.name+'：100ml 玻璃罐蠟燭與 15ml 小茶燭'}" loading="lazy"></div>
 <div class="body">
 <div class="top"><h2>${c.name}</h2><div class="cost"><span>100ml ${c.big} 元</span><span>15ml ${c.small} 元</span></div></div>
 <ul class="tags">${c.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
