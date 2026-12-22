@@ -46,7 +46,7 @@ GARDEN.states = [
     task: '安排十五分鐘，做一件單純讓自己感到喜悅的事。',
     explore: [
       { label: '製燭工作坊', zone: 'candle' },
-      { label: '小園丁灌溉計畫', href: '#plan' }
+      { label: '小園丁灌溉計畫', href: 'courses.html' }
     ]
   },
   {
@@ -56,7 +56,7 @@ GARDEN.states = [
     words: '享受自己的花期，也讓這份喜悅自然流動。',
     task: '記錄今天值得感謝的一件小事，或分享一份祝福給他人。',
     explore: [
-      { label: '花園聚會與共創活動', href: '#plan' },
+      { label: '花園聚會與共創活動', href: 'courses.html' },
       { label: '梵唱圈', zone: 'sound' }
     ]
   }

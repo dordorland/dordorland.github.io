@@ -7,21 +7,27 @@
 ## 檔案在哪裡
 
 ```
-index.html            首頁的結構（各區塊的標題、固定文字）
+index.html            首頁：介紹、三條小徑、近期活動、蘊心燭、Podcast、常見問題
+courses.html          課程與陪伴（內容來自 js/data/programs.js）
 candles.html          蘊心燭品項頁
-css/garden.css        設計系統（色票、字體、間距、圓角）和所有樣式
-js/garden.js          互動邏輯（通常不用改）
+cart.html             購物籃（只整理訂單，不收款）
+garden.html           花園練習：Check-in、花園地圖、7 日護照、我的植物
+css/garden.css        設計系統（色票、字體）和花園練習的樣式
+css/site.css          首頁、課程頁、購物籃的排版
+js/home.js 等         互動邏輯（通常不用改）
 js/data/              ← 平常更新內容，只要改這裡
   links.js            LINE、IG、FB、報名表單、Podcast 連結
+  programs.js         課程與活動；最下面的 groups 是「三條小徑」的分類
+  events.js           近期活動（有日期的場次，過期自動收起）
+  shop.js             購物籃的商品與價格（candles.html 的價格要一起改）
   states.js           內在花園 Check-in 的五種狀態
   zones.js            花園地圖的六個區域
-  programs.js         灌溉計畫：課程與活動
   passport.js         7 日灌溉護照的任務與祝福文字
   journal.js          花園日誌的分類（文章第二階段加入）
 img/                  圖片
 ```
 
-改完 `js/data/` 或 `css/` 裡的檔案後，請把 `index.html` 裡每個 `?v=` 後面的版本號改成新的（例如今天的日期加一個英文字母），訪客的瀏覽器才會抓到新版本。
+改完 `js/data/` 或 `css/` 裡的檔案後，請把每個 .html 檔裡的 `?v=` 後面的版本號改成新的（例如今天的日期加一個英文字母），訪客的瀏覽器才會抓到新版本。
 
 ## 常見更新
 

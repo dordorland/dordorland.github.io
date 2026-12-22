@@ -42,62 +42,7 @@ async function copyText(text) {
 }
 const today = () => new Date().toLocaleDateString('zh-TW');
 
-/* ── 連結 ── */
-const links = G.links || {};
-function linkAttrs(key) {
-  const url = links[key];
-  return url ? `href="${esc(url)}" target="_blank" rel="noopener"` : 'href="#contact"';
-}
-function applyLinks(root = document) {
-  for (const a of root.querySelectorAll('[data-link]')) {
-    const url = links[a.dataset.link];
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
-    else if (a.hasAttribute('data-optional')) a.hidden = true;
-  }
-  const pod = $('#pod-links');
-  if (pod && ![...pod.children].some(a => !a.hidden)) { pod.hidden = true; $('#pod-none').hidden = false; }
-}
-
-/* ── 手繪植物 SVG ── */
-const C = { seed: '#FFFBF2', sprout: '#A9D07A', garden: '#6FA33F', soil: '#D9A441', petal: '#F28B7B', forest: '#24617F', sun: '#F6D57B', petal2: '#F9C3B8' };
-const flower = (cx, cy, r, fill = C.petal, center = C.seed) => {
-  const p = [0, 72, 144, 216, 288].map(a => {
-    const t = (a - 90) * Math.PI / 180;
-    return `<circle cx="${(cx + Math.cos(t) * r).toFixed(1)}" cy="${(cy + Math.sin(t) * r).toFixed(1)}" r="${r}" />`;
-  }).join('');
-  return `<g fill="${fill}">${p}</g><circle cx="${cx}" cy="${cy}" r="${(r * .62).toFixed(1)}" fill="${center}"/>`;
-};
-const soil = `<ellipse cx="60" cy="104" rx="44" ry="10" fill="${C.soil}" opacity=".55"/><path d="M20 104 C30 92 90 92 100 104Z" fill="${C.soil}"/>`;
-const PLANTS = {
-  seed: () => `${soil}<g class="grow-in"><ellipse cx="60" cy="92" rx="12" ry="9" fill="#7A5236"/><path d="M58 85 C60 89 62 89 63 86" stroke="${C.seed}" stroke-width="1.5" fill="none"/></g>
-    <g class="grow-in d2"><path d="M60 84 C60 76 64 72 68 70" stroke="${C.garden}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M67 71 C70 62 78 60 82 62 C80 70 74 73 67 71Z" fill="${C.sprout}"/></g>`,
-  rest: () => `${soil}<g class="grow-in"><path d="M60 100 C60 70 64 52 80 46" stroke="${C.garden}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <path d="M60 80 C44 78 36 66 38 56 C52 58 60 68 60 80Z" fill="${C.sprout}"/></g>
-    <g class="grow-in d2" transform="rotate(35 84 52)"><path d="M84 52 C74 50 72 64 84 70 C96 64 94 50 84 52Z" fill="${C.petal}"/><path d="M84 54 C80 58 80 64 84 68 C88 64 88 58 84 54Z" fill="${C.petal2}"/></g>
-    <g class="grow-in d3"><path d="M28 30 a10 10 0 1 0 12 12 a8 8 0 1 1 -12 -12Z" fill="${C.sun}" opacity=".8"/></g>`,
-  season: () => `${soil}<g class="grow-in"><path d="M60 100 V40" stroke="${C.garden}" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M60 76 C42 74 34 60 36 50 C52 52 60 64 60 76Z" fill="${C.sprout}"/><path d="M60 58 C78 54 86 40 84 30 C68 34 60 46 60 58Z" fill="${C.garden}"/></g>
-    <g class="grow-in d2"><path d="M60 46 C46 40 42 28 46 20 C58 24 62 36 60 46Z" fill="${C.soil}" opacity=".85"/></g>
-    <g class="grow-in d3"><path d="M90 66 C84 60 86 50 94 48 C98 56 96 62 90 66Z" fill="${C.soil}" opacity=".7" transform="rotate(25 92 58)"/></g>`,
-  sprout: () => `${soil}<g class="grow-in"><path d="M60 100 C60 80 58 66 60 52" stroke="${C.garden}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
-    <g class="grow-in d2"><path d="M60 62 C40 62 28 46 30 32 C48 34 60 48 60 62Z" fill="${C.sprout}"/><path d="M60 56 C78 52 90 36 88 22 C70 26 60 40 60 56Z" fill="${C.garden}"/></g>
-    <g class="grow-in d3"><circle cx="90" cy="16" r="3" fill="${C.sun}"/><circle cx="100" cy="28" r="2" fill="${C.sun}"/><circle cx="26" cy="22" r="2.5" fill="${C.sun}"/></g>`,
-  bloom: () => `${soil}<g class="grow-in"><path d="M60 100 V50" stroke="${C.garden}" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M60 84 C40 82 32 68 34 58 C50 60 60 72 60 84Z" fill="${C.sprout}"/><path d="M60 72 C80 68 88 56 86 46 C70 48 60 60 60 72Z" fill="${C.garden}"/></g>
-    <g class="grow-in d2">${flower(60, 40, 12)}</g>
-    <g class="grow-in d3"><path d="M96 26 C90 18 82 22 86 28 C82 32 88 38 96 30Z M96 26 C102 18 110 22 106 28 C110 32 104 38 96 30Z" fill="${C.petal2}"/></g>`
-};
-const plantSVG = kind => `<svg viewBox="0 0 120 120" aria-hidden="true">${(PLANTS[kind] || PLANTS.seed)()}</svg>`;
-
-const ICONS = {
-  seed: `<ellipse cx="36" cy="54" rx="22" ry="6" fill="${C.soil}" opacity=".5"/><ellipse cx="36" cy="50" rx="9" ry="7" fill="#7A5236"/><path d="M36 44 C36 34 38 28 42 24" stroke="${C.garden}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 25 C42 16 50 14 54 16 C52 24 46 27 41 25Z" fill="${C.sprout}"/><path d="M38 32 C30 28 26 22 28 18 C34 20 38 26 38 32Z" fill="${C.garden}"/>`,
-  herb: `<path d="M20 36 H50 V44 A15 13 0 0 1 20 44Z" fill="${C.seed}" stroke="${C.soil}" stroke-width="2.5"/><path d="M50 40 C58 40 58 50 49 50" stroke="${C.soil}" stroke-width="2.5" fill="none"/><path d="M30 28 C26 22 34 20 30 14 M40 28 C36 22 44 20 40 14" stroke="${C.sprout}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M50 30 C56 22 64 22 66 26 C60 32 54 32 50 30Z" fill="${C.garden}"/>`,
-  candle: `<rect x="26" y="32" width="20" height="26" rx="5" fill="${C.seed}" stroke="${C.soil}" stroke-width="2.5"/><path d="M36 32 V26" stroke="${C.forest}" stroke-width="2"/><path d="M36 12 C42 19 42 23 36 27 C30 23 30 19 36 12Z" fill="#E9B97A"/><circle cx="36" cy="22" r="13" fill="${C.sun}" opacity=".3"/><path d="M48 54 C54 48 60 48 62 50 C58 56 52 58 48 54Z" fill="${C.sprout}"/>`,
-  sound: `<path d="M14 38 A22 16 0 0 0 58 38Z" fill="${C.seed}" stroke="${C.soil}" stroke-width="2.5"/><path d="M22 46 H50" stroke="${C.petal}" stroke-width="2.5" stroke-linecap="round"/><path d="M28 28 C24 22 24 16 28 10 M36 26 V10 M44 28 C48 22 48 16 44 10" stroke="${C.garden}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
-  roots: `<path d="M33 46 V30 H39 V46" fill="#7A5236"/><path d="M33 46 C26 52 20 52 14 58 M39 46 C46 52 52 52 58 58 M36 46 V62" stroke="${C.soil}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="36" cy="22" r="16" fill="${C.garden}"/><circle cx="24" cy="28" r="9" fill="#5E8F33"/><circle cx="48" cy="28" r="9" fill="#74A845"/>`,
-  birth: `<path d="M36 62 V36" stroke="${C.garden}" stroke-width="3" stroke-linecap="round"/><path d="M36 36 C24 28 26 12 36 6 C46 12 48 28 36 36Z" fill="${C.petal}"/><path d="M36 34 C30 28 31 18 36 14 C41 18 42 28 36 34Z" fill="${C.petal2}"/><path d="M36 52 C24 52 18 44 18 38 C28 38 36 44 36 52Z" fill="${C.sprout}"/><path d="M36 48 C46 46 52 40 52 34 C44 34 36 40 36 48Z" fill="${C.garden}"/>`
-};
-const iconSVG = (kind, label = '') => `<svg viewBox="0 0 72 72" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${ICONS[kind] || ICONS.seed}</svg>`;
+const { C, flower, plantSVG, iconSVG } = G.art;
 
 /* ── 1. 內在花園 Check-in ── */
 const states = G.states || [];
@@ -208,7 +153,6 @@ for (const el of [zonesEl, listEl]) el?.addEventListener('click', e => {
   if (b) openZone(b.dataset.zone, true);
 });
 
-const formName = id => (G.forms?.[id]?.name) || '';
 const priceText = p => p.price || '籌備中';
 
 function openZone(id, scroll) {
@@ -227,7 +171,7 @@ function openZone(id, scroll) {
       <div class="zone-box"><h4>免費 Inner Work 練習｜${esc(z.practice.title)}</h4><ol>${z.practice.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
         <div class="actions" style="margin-top:14px"><button class="btn small" type="button" data-water>完成練習，為我的植物澆水</button></div></div>
       <div class="zone-box"><h4>相關課程與服務</h4><ul class="links">
-        ${related.map(p => `<li><a href="#program-${esc(p.id)}" data-goto="${esc(p.id)}"><span>${esc(p.name)}</span><small>${p.status === 'open' ? esc(priceText(p)) : '籌備中'}</small></a></li>`).join('')}
+        ${related.map(p => `<li><a href="courses.html#program-${esc(p.id)}"><span>${esc(p.name)}</span><small>${p.status === 'open' ? esc(priceText(p)) : '籌備中'}</small></a></li>`).join('')}
         ${z.shop ? `<li><a href="candles.html"><span>SOULight Candles 蘊心燭</span><small>花園選物</small></a></li>` : ''}
         ${related.length || z.shop ? '' : '<li>籌備中</li>'}
       </ul>
@@ -267,81 +211,8 @@ panel.addEventListener('click', e => {
   if (g) { e.preventDefault(); goToProgram(g.dataset.goto); }
 });
 
-/* ── 3. 灌溉計畫 ── */
-const formsEl = $('#forms');
-const progEl = $('#programs');
-const allBtn = $('#filter-all');
-const forms = G.forms || {};
-formsEl.innerHTML = Object.entries(forms).map(([id, f]) => `<button class="form-tab" type="button" aria-pressed="false" data-form="${esc(id)}"><b>${esc(f.name)}</b><span>${esc(f.desc)}</span></button>`).join('');
-const zoneName = id => zones.find(z => z.id === id)?.name || '';
-const zoneIcon = id => zones.find(z => z.id === id)?.icon || 'seed';
-const val = (p, v) => v || (p.status === 'open' ? '私訊確認' : '籌備中');
-
-progEl.innerHTML = programs.map(p => `
-<article class="program reveal" id="program-${esc(p.id)}" data-form="${esc(p.form)}">
-  <div class="ph${p.photo ? "" : " ill"}">${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" decoding="async">` : iconSVG(zoneIcon(p.zone))}</div>
-  <div class="body">
-    <div class="tags"><span class="st ${p.status === 'open' ? '' : 'soon'}">${p.status === 'open' ? '開放預約' : '籌備中'}</span><span>${esc(zoneName(p.zone))}</span><span>${esc(formName(p.form))}</span></div>
-    <h3>${esc(p.name)}</h3>
-    <p>${esc(p.intro)}</p>
-    <dl>
-      <dt>日期</dt><dd>${esc(val(p, p.when))}</dd>
-      <dt>地點</dt><dd>${esc(val(p, p.where))}</dd>
-      <dt>費用</dt><dd>${esc(p.price || '籌備中')}${p.priceNote ? `<small>${esc(p.priceNote)}</small>` : ''}</dd>
-    </dl>
-    ${p.more ? `<details><summary>了解更多</summary>
-      ${p.more.who ? `<p style="margin-top:6px"><b>適合你，如果你是：</b>${esc(p.more.who)}</p>` : ''}
-      ${p.more.items ? `<b>${esc(p.more.label || '內容')}</b><ul>${p.more.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
-      ${p.more.note ? `<p class="n">${esc(p.more.note)}</p>` : ''}
-    </details>` : ''}
-    <div class="go"><a class="btn ${p.status === 'open' ? 'main' : ''}" ${linkAttrs(p.link)}>${esc(p.status === 'open' ? p.btn : (p.link === 'line' ? '私訊詢問' : '想參加，先私訊我'))}</a></div>
-  </div>
-</article>`).join('');
-// 籌備中的課程，或報名連結還沒填的課程：按鈕改成私訊（有 LINE 就連 LINE，沒有就連 IG）
-for (const p of programs.filter(x => x.status !== 'open' || !links[x.link])) {
-  const a = $(`#program-${CSS.escape(p.id)} .go a`);
-  const key = links.line ? 'line' : 'ig';
-  if (a && links[key]) {
-    a.href = links[key]; a.target = '_blank'; a.rel = 'noopener';
-    if (p.status === 'open' && !p.btn.includes('私訊')) a.textContent = '私訊報名';
-  }
-}
-
-// 手機上課程先收起一部分（CSS 只在窄螢幕生效），按「看更多」或篩選時全部展開
-const moreBtn = $('#prog-more');
-const FOLD_AT = 4;
-moreBtn.textContent = `看更多課程與活動（還有 ${Math.max(programs.length - FOLD_AT, 0)} 個）`;
-moreBtn.hidden = programs.length <= FOLD_AT;
-function unfold() { progEl.classList.remove('fold'); moreBtn.hidden = true; }
-moreBtn.addEventListener('click', () => {
-  unfold();
-  const h = progEl.children[FOLD_AT]?.querySelector('h3');
-  if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-});
-
-function filterForm(id) {
-  if (id) unfold();
-  for (const b of formsEl.querySelectorAll('[data-form]')) b.setAttribute('aria-pressed', String(b.dataset.form === id));
-  for (const c of progEl.children) c.hidden = id ? c.dataset.form !== id : false;
-  allBtn.hidden = !id;
-}
-formsEl.addEventListener('click', e => {
-  const b = e.target.closest('[data-form]');
-  if (!b) return;
-  filterForm(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.form);
-});
-allBtn.addEventListener('click', () => { filterForm(null); formsEl.querySelector('button')?.focus(); });
-
-function goToProgram(id) {
-  filterForm(null);
-  unfold();
-  const card = document.getElementById(`program-${id}`);
-  if (!card) return;
-  card.classList.add('in');
-  card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-  card.querySelector('h3')?.setAttribute('tabindex', '-1');
-  card.querySelector('h3')?.focus({ preventScroll: true });
-}
+// 課程都放在「課程與服務」頁
+function goToProgram(id) { location.href = `courses.html#program-${id}`; }
 
 /* ── 4. 7 日灌溉護照 ── */
 const pp = G.passport || { days: [], blessing: '' };
@@ -665,38 +536,7 @@ if (plant) {
 }
 renderPlant();
 
-/* ── 6. 日誌分類 ── */
-$('#cats').innerHTML = (G.journal?.categories || []).map(c => `<li><b>${esc(c.name)}</b><span>${esc(c.desc)}</span></li>`).join('');
-
-/* ── 導覽列 ── */
-const top = $('.top');
-const menuBtn = $('.menu-btn');
-const closeMenu = () => { top.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
-menuBtn.addEventListener('click', () => {
-  const open = !top.classList.contains('open');
-  top.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', String(open));
-});
-const navDetails = [...document.querySelectorAll('.menu details')];
-for (const d of navDetails) d.addEventListener('toggle', () => { if (d.open) navDetails.forEach(o => { if (o !== d) o.open = false; }); });
-$('#menu').addEventListener('click', e => { if (e.target.closest('a')) { closeMenu(); navDetails.forEach(d => d.open = false); } });
-document.addEventListener('click', e => { if (!e.target.closest('.menu details')) navDetails.forEach(d => d.open = false); });
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  const openD = navDetails.find(d => d.open);
-  if (openD) { openD.open = false; openD.querySelector('summary').focus(); return; }
-  if (top.classList.contains('open')) { closeMenu(); menuBtn.focus(); }
-});
-
-/* ── 捲動淡入 ── */
-const reveals = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window && !reduced) {
-  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  reveals.forEach(el => io.observe(el));
-} else reveals.forEach(el => el.classList.add('in'));
-
 /* ── 啟動 ── */
-applyLinks();
 renderPassport();
 /* 從 IG 或其他地方帶連結進來：
    #zone-seed    直接打開花園地圖的種子園（其他區：herb / candle / sound / roots / birth）

@@ -170,3 +170,10 @@ GARDEN.programs = [
     }
   }
 ];
+/* 三條小徑：首頁的三欄和課程頁的分類。programs 是上面課程的 id，籌備中的課會自動移到「正在發芽」。 */
+GARDEN.groups = [
+  { id: 'candle', name: '燭光與手作', icon: 'candle', say: '想靜下來，用雙手做點什麼的時候。', programs: ['candle-class'],
+    extra: [{ name: '蘊心燭', info: '五款精油蠟燭，150 元起', href: 'candles.html' }, { name: '客製能量蠟燭組合', info: '依你的出生日期量身調配，1,111 元', href: 'candles.html#custom' }], btn: '走進燭光小屋' },
+  { id: 'birth', name: '孕育與陪伴', icon: 'birth', say: '懷孕了，或正在學著當爸媽的時候。', programs: ['birth-care', 'birth-trial', 'birth-blessing'], btn: '看孕產陪伴' },
+  { id: 'self', name: '認識自己', icon: 'seed', say: '轉換跑道、對自己感到迷惘的時候。', programs: ['hd-reading', 'hd-nav', 'hypnosis'], btn: '從認識自己開始' }
+];

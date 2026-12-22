@@ -3,480 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DorDorLand 柔育花園 × Inner Work｜陪伴你溫柔孕育內在的生命花園</title>
-<meta name="description" content="DorDorLand 柔育花園是 Ryen 朵朵的線上花園：人類圖解讀、阿育吠陀生活照顧、製燭、梵唱、催眠陪伴與孕產陪伴。歡迎走進花園，做一次內在花園 Check-in，或開始 7 日灌溉護照。">
+<title>DorDorLand 朵嶼｜柔育花園 × Inner Work</title>
+<meta name="description" content="Ryen 朵朵的柔育花園：製燭課與蘊心燭、孕產陪伴、人類圖與催眠陪伴。陪你認識自己、照顧自己、孕育自己。">
 <meta name="theme-color" content="#FFFBF2">
 <link rel="canonical" href="https://dordorland.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="DorDorLand 柔育花園">
 <meta property="og:url" content="https://dordorland.github.io/">
-<meta property="og:title" content="每個人心裡，都有一座內在花園｜DorDorLand 柔育花園 × Inner Work">
-<meta property="og:description" content="歡迎走進柔育花園。邀請你成為自己生命的小園丁，一起練習認識自己、照顧自己、孕育自己。">
+<meta property="og:title" content="DorDorLand 朵嶼｜柔育花園 × Inner Work">
+<meta property="og:description" content="Ryen 朵朵的柔育花園：製燭課與蘊心燭、孕產陪伴、人類圖與催眠陪伴。陪你認識自己、照顧自己、孕育自己。">
 <meta property="og:image" content="https://dordorland.github.io/img/garden.webp">
-<meta property="og:image:width" content="1254">
-<meta property="og:image:height" content="1254">
-<meta property="og:image:alt" content="蓋一座柔育花園：一家人在拱門花園裡，圍著一株剛冒芽的小苗">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="DorDorLand 柔育花園的品牌網站，風格像一本植物觀察手帳：種子白紙張底色、嫩芽綠與花園綠、花瓣粉點綴，手繪植物會慢慢生長。訪客可以做內在花園 Check-in、點手繪花園地圖探索六個區域、用 7 日灌溉護照讓種子開花並下載祝福卡，也能看課程、蠟燭與聯絡方式。">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/garden.css?v=20261214a">
+<link rel="stylesheet" href="css/garden.css?v=20261222a">
+<link rel="stylesheet" href="css/site.css?v=20261222a">
 <script>document.documentElement.classList.add('js')</script>
+<script>/* 舊連結（IG 限動、個人簡介用過的）轉到新的頁面 */
+{const h=location.hash;if(/^#(zone-|checkin|map|passport|my-plant)/.test(h))location.replace("garden.html"+h);else if(/^#program-/.test(h))location.replace("courses.html"+h);else if(h==="#plan")location.replace("courses.html")}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">跳到主要內容</a>
-
 <header class="top">
 <nav class="nav" aria-label="主選單">
-<a class="logo" href="#top"><img src="logo-icon.png" alt="" width="44" height="44"><span><b>DorDorLand 柔育花園</b><small>Inner Work Garden</small></span></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>花園導覽</button>
+<a class="logo" href="./"><img src="logo-icon.png" alt="" width="44" height="44"><span><b>DorDorLand</b><small>朵嶼｜柔育花園</small></span></a>
 <ul class="menu" id="menu">
-<li><a href="#checkin">我的內在花園</a></li>
-<li><a href="#map">花園地圖</a></li>
-<li><details><summary>灌溉計畫</summary>
-<ul class="sub">
-<li><a href="#plan">課程與活動<small>播種・灌溉・深耕</small></a></li>
-<li><a href="#passport">7 日灌溉護照<small>免費的生活練習</small></a></li>
-<li><a href="#my-plant">我的一株植物<small>每次照顧自己，都是一次灌溉</small></a></li>
-</ul></details></li>
-<li><details><summary>花園日常</summary>
-<ul class="sub">
-<li><a href="#journal">花園日誌<small>文章與生活分享</small></a></li>
-<li><a href="#voice">花園裡的聲音<small>漫步朵語 Podcast</small></a></li>
-<li><a href="#shop">花園選物<small>SOULight Candles 蘊心燭</small></a></li>
-</ul></details></li>
-<li><a href="#guide">花園引路人</a></li>
-<li><a class="cta" href="#contact">花園來信</a></li>
+<li><a href="courses.html">課程與陪伴</a></li>
+<li><a href="candles.html">蘊心燭</a></li>
+<li><a href="garden.html">花園練習</a></li>
+<li><a href="./#guide">關於朵朵</a></li>
+<li><a href="./#contact">聯絡我</a></li>
 </ul>
+<a class="cart-link" href="cart.html" aria-label="購物籃"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2 10H5L3 10zM8 10l4-7 4 7"/></svg><b data-cart-count hidden>0</b></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>選單</button>
 </nav>
 </header>
-
 <main id="main">
-<!-- 1 花園入口 -->
-<section class="hero" id="top" aria-labelledby="hero-h">
-<svg class="vine l grow" viewBox="0 0 220 360" aria-hidden="true">
-<path class="stem" style="--len:420" d="M40 360 C50 300 30 250 70 200 S120 120 100 60" fill="none" stroke="#6FA33F" stroke-width="3" stroke-linecap="round"/>
-<g fill="#A9D07A">
-<path class="leaf" style="animation-delay:.6s;--o:0% 100%" d="M58 290 C30 280 18 258 24 240 C46 246 60 266 58 290Z"/>
-<path class="leaf" style="animation-delay:.9s;--o:0% 100%" d="M66 220 C96 214 116 194 116 174 C92 176 72 196 66 220Z"/>
-<path class="leaf" style="animation-delay:1.2s;--o:0% 100%" d="M92 140 C66 130 56 110 62 92 C84 98 96 118 92 140Z"/>
-</g>
-<g class="bud" style="animation-delay:1.7s;--o:50% 50%"><circle cx="100" cy="56" r="13" fill="#F28B7B"/><circle cx="100" cy="56" r="5" fill="#FFFBF2"/></g>
+<!-- 1 一座小島 -->
+<section class="isle" aria-labelledby="hero-h">
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".62" stop-color="#FFE3D3"/><stop offset="1" stop-color="#DDF1FA"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FCFEC"/><stop offset="1" stop-color="#2F7FA6"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="330" cy="500" r="150" fill="#FFE9A8" opacity=".7"/><circle cx="330" cy="500" r="96" fill="#FBD977"/>
+<path d="M0 560C120 520 210 536 320 566S470 590 560 586V640H0Z" fill="#BFE0C4" opacity=".7"/><path d="M1600 540C1500 500 1400 520 1300 560S1130 590 1050 588V640H1600Z" fill="#BFE0C4" opacity=".6"/>
+<rect y="584" width="1600" height="316" fill="url(#sea)"/>
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" opacity=".55" class="ripples"><path d="M480 622h120M420 652h60M1150 630h130M1240 664h70M180 640h110M1420 700h90M90 720h130M330 760h110M1190 790h140"/></g>
+<ellipse cx="850" cy="742" rx="400" ry="62" fill="#D8F0FA"/><ellipse cx="850" cy="732" rx="360" ry="50" fill="#B4E0F3"/>
+<path d="M530 728C580 640 720 604 850 604S1130 646 1172 728C1090 764 620 764 530 728Z" fill="#FBD977"/><path d="M560 736C700 752 1000 752 1146 734C1090 764 620 764 530 728Z" fill="#EDBE55"/>
+<g fill="#EDBE55"><ellipse cx="720" cy="690" rx="16" ry="6"/><ellipse cx="1030" cy="700" rx="20" ry="7"/><ellipse cx="800" cy="712" rx="10" ry="4"/></g>
+<g transform="translate(1745 24) scale(-1 1)"><g class="sway-a"><path d="M700 668C694 630 676 600 650 578" stroke="#6FA33F" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M694 636C664 640 640 626 634 604C662 600 686 612 694 636Z" fill="#A9D07A"/><path d="M682 612C680 584 694 562 716 556C722 580 708 604 682 612Z" fill="#6FA33F"/><path d="M652 582C628 580 612 562 612 542C636 542 652 560 652 582Z" fill="#8FBF5C"/></g></g>
+<g class="tree"><g class="sway-b"><path d="M884 640C890 560 886 500 896 430L920 432C914 510 924 580 934 646Z" fill="#8A5A33"/>
+<g fill="#F0705F"><circle cx="908" cy="286" r="74"/><circle cx="998" cy="352" r="74"/><circle cx="964" cy="456" r="74"/><circle cx="852" cy="456" r="74"/><circle cx="818" cy="352" r="74"/><circle cx="908" cy="380" r="80"/></g>
+<g fill="#F68F80" opacity=".7"><circle cx="894" cy="266" r="26"/><circle cx="1012" cy="334" r="24"/><circle cx="802" cy="336" r="24"/></g><circle cx="908" cy="380" r="42" fill="#FFFBF2"/></g>
+<g fill="#6FBDE3" class="drops"><path d="M1086 214C1118 250 1112 286 1086 290C1058 288 1056 250 1086 214Z" transform="rotate(24 1086 250)"/><path d="M1130 300C1150 322 1146 346 1130 348C1112 346 1112 322 1130 300Z" transform="rotate(24 1130 324)"/></g></g>
 </svg>
-<svg class="vine r grow" viewBox="0 0 150 260" aria-hidden="true">
-<path class="stem" style="--len:300;animation-delay:.4s" d="M150 20 C110 40 120 90 90 120 S60 200 80 250" fill="none" stroke="#D9A441" stroke-width="2.5" stroke-linecap="round"/>
-<g fill="#A9D07A">
-<path class="leaf" style="animation-delay:1s;--o:100% 50%" d="M112 70 C92 56 72 60 64 74 C84 84 100 82 112 70Z"/>
-<path class="leaf" style="animation-delay:1.4s;--o:100% 50%" d="M88 160 C68 146 48 150 40 164 C60 174 76 172 88 160Z"/>
-</g>
-</svg>
-<div class="wrap">
-<div class="txt">
-<p class="brandline">DorDorLand｜柔育花園 × Inner Work</p>
-<h1 id="hero-h">每個人心裡，<br>都有一座<em>內在花園</em>。</h1>
-<p class="poem">有些種子正在發芽，<br>有些花朵正在盛開，<br>有些土地，只是需要好好休息。<br>邀請你成為自己生命的小園丁，<br>一起練習認識自己、照顧自己、孕育自己。</p>
-<div class="row">
-<a class="btn main" href="#checkin">開始我的花園探索</a>
-<a class="btn" href="#guide">認識花園引路人 Ryen</a>
-</div>
-</div>
-<figure class="gate sway-host">
-<svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><circle class="ray" cx="50" cy="50" r="40" fill="#F6D57B" opacity=".35"/><circle cx="50" cy="50" r="24" fill="#F6D57B"/></svg>
-<div class="frame">
-<img src="img/garden.webp" alt="蓋一座柔育花園：一家人在拱門花園裡，圍著一株剛冒芽的小苗，四周開著粉色與黃色的花" width="1254" height="1254" fetchpriority="high">
-<img class="mark" src="logo-icon.png" alt="DorDorLand" width="56" height="56">
-</div>
-<svg class="sprig sway grow" viewBox="0 0 110 150" aria-hidden="true">
-<path class="stem" style="--len:180;animation-delay:.8s" d="M70 150 C66 110 72 80 56 40" fill="none" stroke="#6FA33F" stroke-width="3" stroke-linecap="round"/>
-<path class="leaf" style="animation-delay:1.4s;--o:100% 100%" fill="#A9D07A" d="M68 112 C40 110 24 92 26 74 C50 78 66 94 68 112Z"/>
-<path class="leaf" style="animation-delay:1.7s;--o:0% 100%" fill="#6FA33F" d="M64 80 C86 72 98 52 94 36 C74 42 62 60 64 80Z"/>
-<g class="bud" style="animation-delay:2.1s;--o:50% 50%"><g fill="#F28B7B"><circle cx="56" cy="26" r="9"/><circle cx="66" cy="34" r="9"/><circle cx="46" cy="34" r="9"/><circle cx="51" cy="44" r="8"/><circle cx="62" cy="44" r="8"/></g><circle cx="56" cy="36" r="5" fill="#FFFBF2"/></g>
-</svg>
-<figcaption>歡迎走進花園</figcaption>
-</figure>
-</div>
-<svg class="path-line" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
-<path d="M-10 60 C200 20 380 70 600 40 S980 10 1210 46" fill="none" stroke="#D9A441" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" opacity=".6"/>
-</svg>
+<p class="isle-name">DorDorLand<span>朵嶼・柔育花園</span></p>
+<h1 id="hero-h" class="isle-poem"><span>每個人心裡</span><span>都有一座內在花園</span></h1>
+<div class="isle-go"><a href="#seed">抽一顆今天的種子</a><a href="#ways">看課程與陪伴</a></div>
 </section>
 
-<!-- 2 我的內在花園 -->
-<section class="band doodle" id="checkin" aria-labelledby="checkin-h">
-<div class="wrap">
-<div class="sec-head center reveal">
-<p class="eyebrow">Inner Garden Check-in</p>
-<h2 id="checkin-h">今天，你的內在花園還好嗎？</h2>
-<p class="lead">親愛的小園丁，先感受一下自己此刻的狀態。今天的你，像是花園裡的什麼呢？</p>
-</div>
-<ul class="states reveal" id="states"></ul>
-<div class="result" id="result" hidden aria-live="polite" tabindex="-1"></div>
-<p class="note-s" style="text-align:center">這不是心理測驗，也不是診斷，只是一個陪你停下來看看自己的小練習。選擇不會被記錄或上傳。</p>
-<details class="saved" id="saved" hidden><summary>我收藏的灌溉任務（<span id="saved-n">0</span>）</summary><ul id="saved-list"></ul></details>
-<p class="next"><a href="#map"><span>探索花園的下一個角落</span><b>花園探索地圖</b></a></p>
-</div>
-</section>
-
-<!-- 3 花園探索地圖 -->
-<section class="band linen" id="map" aria-labelledby="map-h">
-<div class="wrap">
-<div class="sec-head reveal">
-<p class="eyebrow">Garden Map</p>
-<h2 id="map-h">花園探索地圖</h2>
-<p class="lead">沿著小徑慢慢走，點一個小圖示，就能走進那個角落：看看介紹、帶走一個免費的 Inner Work 練習。</p>
-</div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<defs>
-<!-- 花園島的小零件：同一份畫法，電腦版和手機版共用 -->
-<g id="m-flower"><g fill="#F28B7B"><circle cy="-9" r="7"/><circle cx="8.5" cy="-3" r="7"/><circle cx="5.3" cy="7.3" r="7"/><circle cx="-5.3" cy="7.3" r="7"/><circle cx="-8.5" cy="-3" r="7"/></g><circle r="4.5" fill="#FFFBF2"/></g>
-<g id="m-wflower"><path d="M0 0 V-22" stroke="#6FA33F" stroke-width="2"/><path d="M0 -8 C-8 -8 -12 -14 -11 -18 C-5 -17 0 -13 0 -8Z" fill="#7DB04A"/><circle cy="-25" r="5" fill="#FFFEFA"/><circle cy="-25" r="2" fill="#F6D57B"/></g>
-<g id="m-tuft"><path d="M-8 0 L-4 -10 M0 0 V-13 M8 0 L4 -10" stroke="#8E9C72" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
-<g id="m-isle"><ellipse cy="7" rx="56" ry="15" fill="#C98F4E"/><ellipse rx="56" ry="14" fill="#CFE5A8"/><use href="#m-tuft" x="-18" y="2"/><use href="#m-tuft" x="16" y="4"/></g>
-<g id="m-radish"><path d="M0 0 C-10 -8 -14 -22 -8 -32 C-2 -24 0 -12 0 0Z" fill="#6FA33F"/><path d="M0 0 C8 -10 16 -20 12 -32 C4 -24 0 -12 0 0Z" fill="#7DB04A"/><path d="M0 0 C-2 -12 2 -26 0 -36" stroke="#5E8F33" stroke-width="2" fill="none"/><ellipse cy="5" rx="8" ry="6" fill="#FFEBD9"/></g>
-<g id="m-clump"><path d="M0 0 C-30 -2 -42 -12 -46 -22 C-28 -20 -12 -12 0 0Z" fill="#94C463"/><path d="M0 0 C-20 -6 -34 -24 -32 -44 C-16 -34 -6 -18 0 0Z" fill="#7DB04A"/><path d="M0 0 C-6 -20 -4 -44 6 -58 C10 -40 6 -18 0 0Z" fill="#6FA33F"/><path d="M0 0 C16 -10 30 -26 30 -42 C14 -36 4 -18 0 0Z" fill="#5E8F33"/><path d="M0 0 C26 -4 40 -14 44 -24 C26 -22 10 -12 0 0Z" fill="#94C463"/></g>
-<g id="m-lav"><path d="M0 0 V-34" stroke="#6FA33F" stroke-width="2"/><g fill="#C9B6D9"><ellipse cx="-2" cy="-30" rx="3" ry="4"/><ellipse cx="2" cy="-36" rx="3" ry="4"/><ellipse cx="-2" cy="-42" rx="2.6" ry="3.6"/><ellipse cx="1" cy="-47" rx="2.2" ry="3"/></g></g>
-<g id="m-tulip"><path d="M0 0 V-30" stroke="#6FA33F" stroke-width="2.5"/><path d="M0 -10 C-10 -12 -14 -20 -12 -26 C-4 -22 0 -16 0 -10Z" fill="#7DB04A"/><path d="M-8 -30 C-10 -40 -6 -46 -4 -48 L0 -42 L4 -48 C6 -46 10 -40 8 -30 C4 -26 -4 -26 -8 -30Z" fill="#F28B7B"/></g>
-<g id="m-bud"><path d="M0 0 V-34" stroke="#6FA33F" stroke-width="2.5"/><path d="M0 -34 C-12 -42 -9 -58 0 -66 C9 -58 12 -42 0 -34Z" fill="#F9C3B8"/><path d="M0 -16 C-14 -18 -18 -26 -17 -32 C-6 -30 0 -24 0 -16Z" fill="#94C463"/></g>
-<g id="m-cup"><path d="M-22 -8 H22 V6 A22 18 0 0 1 -22 6Z" fill="#FFFEFA" stroke="#D9A441" stroke-width="3"/><path d="M22 -2 C34 -2 34 12 20 12" fill="none" stroke="#D9A441" stroke-width="3"/><path d="M-7 -16 C-12 -24 -2 -28 -7 -36 M7 -16 C2 -24 12 -28 7 -36" stroke="#E3B862" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-<g id="m-candle"><rect x="-9" y="-28" width="18" height="28" rx="4" fill="#FFFEFA" stroke="#E3B862" stroke-width="2"/><path d="M0 -44 C6 -37 6 -33 0 -29 C-6 -33 -6 -37 0 -44Z" fill="#E9B97A"/><circle cy="-36" r="12" fill="#F6D57B" opacity=".3"/></g>
-<g id="m-bowl"><path d="M-30 0 A30 22 0 0 0 30 0Z" fill="#EDE9F0" stroke="#E3B862" stroke-width="2"/><path d="M-22 6 H22" stroke="#F28B7B" stroke-width="2" stroke-linecap="round"/><path d="M40 -12 C50 -5 50 5 40 12 M50 -22 C66 -9 66 9 50 22" fill="none" stroke="#94C463" stroke-width="3" stroke-linecap="round"/></g>
-<g id="m-tree"><path d="M0 60 C-14 70 -30 72 -44 80 M0 60 C14 70 30 72 44 80 M0 60 C0 72 -4 82 -2 92" stroke="#D9A441" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><rect x="-8" y="0" width="16" height="62" rx="4" fill="#7A5236"/><circle cy="-20" r="50" fill="#6FA33F"/><circle cx="-32" cy="4" r="30" fill="#5E8F33"/><circle cx="34" cy="0" r="32" fill="#74A845"/><circle cx="-12" cy="-40" r="16" fill="#7DB04A" opacity=".7"/></g>
-<g id="m-house"><circle cx="-40" cy="24" r="34" fill="#F6D57B" opacity=".25"/><rect x="40" y="-62" width="16" height="30" fill="#A9705F"/><rect x="-66" y="-10" width="132" height="76" fill="#E58C6E"/><path d="M-66 10 H66 M-66 30 H66 M-66 50 H66" stroke="#B8877380" stroke-width="2"/><path d="M-84 -4 L0 -78 L84 -4Z" fill="#B0705F"/><path d="M-60 -24 Q-50 -16 -40 -24 Q-30 -16 -20 -24 Q-10 -16 0 -24 Q10 -16 20 -24 Q30 -16 40 -24 Q50 -16 60 -24 M-36 -46 Q-26 -38 -16 -46 Q-6 -38 4 -46 Q14 -38 24 -46 Q34 -38 40 -44" fill="none" stroke="#C4513F" stroke-width="2"/><path d="M-12 66 V40 A12 12 0 0 1 12 40 V66Z" fill="#8E5A4C"/><rect x="-52" y="8" width="26" height="22" rx="3" fill="#F8DC8A" stroke="#C4513F" stroke-width="2"/><path d="M-39 8 V30 M-52 19 H-26" stroke="#C4513F" stroke-width="2"/><rect x="26" y="8" width="26" height="22" rx="3" fill="#F8DC8A" stroke="#C4513F" stroke-width="2"/><path d="M39 8 V30 M26 19 H52" stroke="#C4513F" stroke-width="2"/></g>
-<g id="m-fence"><g fill="#E58C6E" stroke="#C4513F" stroke-width="1.5"><path d="M0 0 V-26 L5 -32 L10 -26 V0Z"/><path d="M14 0 V-26 L19 -32 L24 -26 V0Z"/><path d="M28 0 V-26 L33 -32 L38 -26 V0Z"/><path d="M42 0 V-26 L47 -32 L52 -26 V0Z"/></g><path d="M-2 -18 H54" stroke="#C4513F" stroke-width="2"/></g>
-<g id="m-sign"><rect x="-6" y="-10" width="12" height="78" rx="3" fill="#9B7A5E"/><rect x="-84" y="-58" width="168" height="56" rx="8" fill="#C9774F" stroke="#8E6450" stroke-width="3"/><path d="M-76 -40 H76 M-76 -22 H76" stroke="#A97C68" stroke-width="1.5"/><text y="-21" text-anchor="middle" font-family="'LXGW WenKai TC',serif" font-weight="700" font-size="30" fill="#FFF3EA" letter-spacing="3">柔育花園</text></g>
-<g id="m-fly"><path d="M0 0 C-20 -24 -38 -10 -26 6 C-36 14 -24 28 0 6Z" fill="#F28B7B"/><path d="M0 0 C20 -24 38 -10 26 6 C36 14 24 28 0 6Z" fill="#F9C3B8"/><path d="M0 -8 V12" stroke="#24617F" stroke-width="2.5" stroke-linecap="round"/></g>
-</defs>
-</svg>
-<div class="map reveal" id="map-canvas">
-<!-- 直式地圖（手機）：一座直立的花園島，石子小徑從下方入口蜿蜒往上 -->
-<svg class="port" viewBox="0 0 600 1100" aria-hidden="true">
-<rect width="600" height="1100" fill="#DDF1FA"/>
-<use href="#m-isle" transform="translate(70 50) scale(.7)"/><use href="#m-isle" transform="translate(560 1060) scale(.6)"/><use href="#m-isle" transform="translate(40 1070) scale(.45)"/><use href="#m-isle" transform="translate(575 420) scale(.4)"/>
-<path transform="translate(0 16)" d="M80 120 C140 40 320 60 440 56 S590 120 565 290 S600 500 560 640 S600 880 540 990 S420 1086 300 1074 S70 1090 50 950 S20 720 60 570 S10 290 80 120Z" fill="#C98F4E"/>
-<path d="M80 120 C140 40 320 60 440 56 S590 120 565 290 S600 500 560 640 S600 880 540 990 S420 1086 300 1074 S70 1090 50 950 S20 720 60 570 S10 290 80 120Z" fill="#CFE5A8"/>
-<!-- 各區的小田地 -->
-<path d="M300 262 C340 236 500 236 530 262 S530 360 480 368 S320 372 300 340 S280 280 300 262Z" fill="#B9DB8C"/>
-<path d="M70 90 C110 70 200 80 210 110 S190 190 140 196 S60 170 70 90Z" fill="#A6CF78"/>
-<path d="M400 90 C440 70 540 90 545 130 S520 220 470 222 S380 160 400 90Z" fill="#A6CF78"/>
-<path d="M60 430 C90 400 200 404 214 440 S200 560 150 566 S50 520 60 430Z" fill="#B9DB8C"/>
-<path d="M330 640 C360 610 540 610 548 650 S530 724 450 728 S320 690 330 640Z" fill="#B9DB8C"/>
-<path d="M60 770 C90 740 210 744 220 790 S190 880 130 884 S40 830 60 770Z" fill="#A6CF78"/>
-<path d="M330 950 C360 920 500 924 520 960 S500 1050 430 1054 S310 1000 330 950Z" fill="#B9DB8C"/>
-<!-- 石子小徑 -->
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path id="pp" d="M320 1088 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 130" stroke="#FFF6E3" stroke-width="40"/>
-<path d="M320 1088 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 130" stroke="#F1DDB7" stroke-width="8" stroke-dasharray="0.1 17"/>
-<path transform="translate(-9 0)" d="M320 1088 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 130" stroke="#F7E7C4" stroke-width="5" stroke-dasharray="0.1 21" stroke-dashoffset="9"/>
-<path transform="translate(9 0)" d="M320 1088 C320 1060 170 1070 170 1010 S430 905 430 850 S160 725 160 670 S440 555 440 500 S160 385 160 330 S300 195 300 130" stroke="#F7E7C4" stroke-width="5" stroke-dasharray="0.1 23" stroke-dashoffset="4"/>
-</g>
-<!-- 香草園：香草叢、薰衣草、熱茶 -->
-<use href="#m-clump" x="110" y="160"/><use href="#m-clump" transform="translate(170 185) scale(.7)"/><use href="#m-lav" x="90" y="190"/><use href="#m-lav" x="100" y="196"/>
-<use href="#m-clump" x="450" y="150"/><use href="#m-clump" transform="translate(510 190) scale(.75)"/><use href="#m-cup" x="470" y="210"/>
-<!-- 種子園：一排排冒芽的種子 -->
-<use href="#m-radish" x="330" y="290"/><use href="#m-radish" x="372" y="290"/><use href="#m-radish" x="414" y="290"/><use href="#m-radish" x="456" y="290"/><use href="#m-radish" x="498" y="290"/>
-<use href="#m-radish" x="351" y="342"/><use href="#m-radish" x="393" y="342"/><use href="#m-radish" x="435" y="342"/><use href="#m-radish" x="477" y="342"/>
-<!-- 燭光小屋 -->
-<use href="#m-house" transform="translate(130 500) scale(.62)"/><use href="#m-fence" x="190" y="552"/><use href="#m-candle" x="80" y="562"/><use href="#m-candle" x="104" y="568"/>
-<!-- 聲音花園：池塘、水晶缽 -->
-<ellipse cx="438" cy="668" rx="86" ry="30" fill="#CDE8F2"/><ellipse cx="438" cy="668" rx="54" ry="17" fill="none" stroke="#FFFBF2" stroke-width="2" opacity=".7"/><ellipse cx="470" cy="660" rx="12" ry="6" fill="#94C463"/>
-<use href="#m-bowl" transform="translate(410 728) scale(.75)"/>
-<!-- 根系森林 -->
-<use href="#m-tree" transform="translate(120 790) scale(.6)"/><use href="#m-tree" transform="translate(196 830) scale(.4)"/>
-<!-- 生命孕育園：鬱金香與花苞 -->
-<use href="#m-tulip" x="360" y="990"/><use href="#m-tulip" x="392" y="1006"/><use href="#m-tulip" x="426" y="988"/><use href="#m-bud" x="460" y="1010"/><use href="#m-tulip" x="490" y="992"/><use href="#m-flower" x="400" y="1040"/><use href="#m-flower" transform="translate(470 1040) scale(.7)"/>
-<!-- 散落的小花與草 -->
-<use href="#m-wflower" x="250" y="420"/><use href="#m-wflower" x="270" y="430"/><use href="#m-wflower" x="530" y="540"/><use href="#m-wflower" x="300" y="790"/><use href="#m-wflower" x="90" y="980"/><use href="#m-wflower" x="530" y="860"/>
-<use href="#m-tuft" x="250" y="230"/><use href="#m-tuft" x="540" y="420"/><use href="#m-tuft" x="90" y="640"/><use href="#m-tuft" x="320" y="560"/><use href="#m-tuft" x="510" y="790"/><use href="#m-tuft" x="250" y="940"/><use href="#m-tuft" x="120" y="1050"/><use href="#m-tuft" x="380" y="160"/>
-<use href="#m-flower" transform="translate(540 330) scale(.6)"/><use href="#m-flower" transform="translate(70 660) scale(.6)"/><use href="#m-flower" transform="translate(300 900) scale(.6)"/>
-<use href="#m-fly" transform="translate(150 40) rotate(-12) scale(.6)"/>
-<!-- 木牌 -->
-<use href="#m-sign" transform="translate(486 58) scale(.6)"/>
-</svg>
-<!-- 橫式地圖（電腦）：一座浮在紙上的花園島，石子小徑繞一圈，中間有一條小路通往根系森林 -->
-<svg class="land" viewBox="0 0 1600 900" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-<rect width="1600" height="900" fill="#DDF1FA"/>
-<use href="#m-isle" x="90" y="850"/><use href="#m-isle" transform="translate(1530 150) scale(.8)"/><use href="#m-isle" transform="translate(1520 840) scale(.9)"/><use href="#m-isle" transform="translate(60 150) scale(.6)"/><use href="#m-isle" transform="translate(220 870) scale(.45)"/>
-<path transform="translate(0 18)" d="M180 160 C300 70 560 110 720 90 S1100 60 1300 110 S1560 200 1540 380 S1500 600 1530 720 S1420 880 1180 850 S900 890 800 875 S500 880 360 850 S80 860 90 700 S40 480 110 360 S90 220 180 160Z" fill="#C98F4E"/>
-<path d="M180 160 C300 70 560 110 720 90 S1100 60 1300 110 S1560 200 1540 380 S1500 600 1530 720 S1420 880 1180 850 S900 890 800 875 S500 880 360 850 S80 860 90 700 S40 480 110 360 S90 220 180 160Z" fill="#CFE5A8"/>
-<!-- 各區的小田地 -->
-<path d="M130 220 C160 176 340 168 390 206 S410 320 340 344 S140 356 128 300Z" fill="#B9DB8C"/>
-<path d="M820 118 C890 84 1080 92 1100 132 S1060 194 950 196 S800 164 820 118Z" fill="#A6CF78"/>
-<path d="M480 300 C540 266 690 276 704 318 S666 400 586 402 S450 352 480 300Z" fill="#A6CF78"/>
-<path d="M1280 156 C1350 116 1500 150 1506 236 S1450 346 1356 336 S1250 228 1280 156Z" fill="#B9DB8C"/>
-<path d="M600 430 C660 384 1010 384 1040 444 S990 628 880 644 S596 604 600 520Z" fill="#A6CF78"/>
-<path d="M1380 520 C1440 498 1524 560 1514 642 S1452 762 1400 744 S1350 560 1380 520Z" fill="#B9DB8C"/>
-<path d="M1050 520 C1110 486 1222 516 1214 580 S1140 664 1076 644 S1010 560 1050 520Z" fill="#B9DB8C"/>
-<path d="M120 640 C160 604 330 610 344 660 S300 800 210 806 S96 740 120 640Z" fill="#B9DB8C"/>
-<!-- 石子小徑 -->
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M800 885 C700 800 520 760 400 700 S220 560 290 420 S500 240 700 210 S1000 180 1180 250 S1400 420 1320 600 S1000 800 800 885" stroke="#FFF6E3" stroke-width="46"/>
-<path d="M800 880 C812 780 790 680 805 560" stroke="#FFF6E3" stroke-width="38"/>
-<path d="M800 885 C700 800 520 760 400 700 S220 560 290 420 S500 240 700 210 S1000 180 1180 250 S1400 420 1320 600 S1000 800 800 885 M800 880 C812 780 790 680 805 560" stroke="#F1DDB7" stroke-width="9" stroke-dasharray="0.1 19"/>
-<path transform="translate(0 -11)" d="M800 885 C700 800 520 760 400 700 S220 560 290 420 S500 240 700 210 S1000 180 1180 250 S1400 420 1320 600 S1000 800 800 885" stroke="#F7E7C4" stroke-width="6" stroke-dasharray="0.1 23" stroke-dashoffset="10"/>
-<path transform="translate(0 11)" d="M800 885 C700 800 520 760 400 700 S220 560 290 420 S500 240 700 210 S1000 180 1180 250 S1400 420 1320 600 S1000 800 800 885" stroke="#F7E7C4" stroke-width="6" stroke-dasharray="0.1 25" stroke-dashoffset="4"/>
-</g>
-<!-- 種子園：一排排冒芽的種子 -->
-<use href="#m-radish" x="170" y="240"/><use href="#m-radish" x="215" y="240"/><use href="#m-radish" x="260" y="240"/><use href="#m-radish" x="305" y="240"/><use href="#m-radish" x="350" y="240"/>
-<use href="#m-radish" x="192" y="286"/><use href="#m-radish" x="237" y="286"/><use href="#m-radish" x="282" y="286"/><use href="#m-radish" x="327" y="286"/>
-<use href="#m-radish" x="170" y="330"/><use href="#m-radish" x="215" y="330"/><use href="#m-radish" x="260" y="330"/>
-<!-- 香草園：香草叢、薰衣草、熱茶 -->
-<use href="#m-clump" x="870" y="170"/><use href="#m-clump" transform="translate(945 160) scale(.8)"/><use href="#m-clump" x="1020" y="172"/><use href="#m-cup" x="1080" y="150"/>
-<use href="#m-clump" transform="translate(530 360) scale(.8)"/><use href="#m-lav" x="580" y="350"/><use href="#m-lav" x="594" y="356"/><use href="#m-lav" x="608" y="348"/><use href="#m-clump" transform="translate(655 372) scale(.7)"/>
-<!-- 燭光小屋 -->
-<use href="#m-house" transform="translate(1400 238)"/><use href="#m-fence" x="1300" y="316"/><use href="#m-candle" x="1470" y="330"/><use href="#m-candle" x="1494" y="336"/>
-<!-- 根系森林 -->
-<use href="#m-tree" transform="translate(670 470) scale(.95)"/><use href="#m-tree" transform="translate(960 456) scale(.9)"/><use href="#m-tree" transform="translate(1000 590) scale(.5)"/>
-<!-- 生命孕育園：鬱金香與花苞 -->
-<use href="#m-tulip" x="1410" y="600"/><use href="#m-tulip" x="1446" y="620"/><use href="#m-tulip" x="1478" y="598"/><use href="#m-bud" x="1430" y="690"/><use href="#m-tulip" x="1466" y="700"/>
-<use href="#m-flower" x="1090" y="560"/><use href="#m-flower" transform="translate(1140 600) scale(.8)"/><use href="#m-bud" x="1180" y="590"/><use href="#m-flower" transform="translate(1110 620) scale(.6)"/>
-<!-- 聲音花園：池塘、水晶缽 -->
-<ellipse cx="214" cy="720" rx="100" ry="36" fill="#CDE8F2"/><ellipse cx="214" cy="720" rx="64" ry="20" fill="none" stroke="#FFFBF2" stroke-width="2" opacity=".7"/><ellipse cx="250" cy="712" rx="14" ry="7" fill="#94C463"/><ellipse cx="176" cy="728" rx="10" ry="5" fill="#94C463"/>
-<use href="#m-bowl" transform="translate(250 810) scale(.9)"/><use href="#m-lav" x="120" y="690"/><use href="#m-lav" x="132" y="696"/>
-<!-- 入口木牌 -->
-<use href="#m-sign" x="930" y="770"/>
-<!-- 散落的小花與草 -->
-<use href="#m-wflower" x="470" y="560"/><use href="#m-wflower" x="490" y="572"/><use href="#m-wflower" x="1240" y="440"/><use href="#m-wflower" x="640" y="840"/><use href="#m-wflower" x="1100" y="380"/><use href="#m-wflower" x="160" y="470"/>
-<use href="#m-tuft" x="440" y="160"/><use href="#m-tuft" x="760" y="140"/><use href="#m-tuft" x="1220" y="160"/><use href="#m-tuft" x="1480" y="460"/><use href="#m-tuft" x="1240" y="800"/><use href="#m-tuft" x="560" y="640"/><use href="#m-tuft" x="1060" y="760"/><use href="#m-tuft" x="130" y="560"/><use href="#m-tuft" x="420" y="820"/><use href="#m-tuft" x="1160" y="470"/>
-<use href="#m-flower" transform="translate(420 470) scale(.7)"/><use href="#m-flower" transform="translate(1180 420) scale(.6)"/><use href="#m-flower" transform="translate(560 160) scale(.6)"/><use href="#m-flower" transform="translate(1340 800) scale(.7)"/>
-<use href="#m-fly" transform="translate(470 110) rotate(-12) scale(.8)"/>
-</svg>
-<ul class="zones" id="zones"></ul>
-</div>
-<ul class="map-list" id="map-list" aria-label="花園六個區域"></ul>
-<div class="zone-panel" id="zone-panel" hidden tabindex="-1" aria-live="polite"></div>
-<p class="next"><a href="#plan"><span>想有人陪你一起走一段</span><b>小園丁灌溉計畫</b></a></p>
-</div>
-</section>
-
-<!-- 4 灌溉計畫 -->
-<section class="band doodle" id="plan" aria-labelledby="plan-h">
-<div class="wrap">
-<div class="sec-head reveal">
-<p class="eyebrow">Inner Work Programs</p>
-<h2 id="plan-h">小園丁 Inner Work 灌溉計畫</h2>
-<p class="lead">三種走進花園的方式。不需要一次走完，也不需要報名才能生長，挑一個此刻適合你的就好。</p>
-</div>
-<div class="forms reveal" id="forms" role="group" aria-label="依參與形式篩選"></div>
-<button class="btn small soft filter-all" type="button" id="filter-all" hidden>顯示全部課程與活動</button>
-<div class="programs fold" id="programs"></div>
-<button class="btn soft prog-more" type="button" id="prog-more">看更多課程與活動</button>
-<p class="next"><a href="#passport"><span>還不想報名也沒關係，先從自己開始</span><b>7 日灌溉護照</b></a></p>
-</div>
-</section>
-
-<!-- 5 灌溉護照 -->
-<section class="band sprout" id="passport" aria-labelledby="passport-h">
-<div class="wrap">
-<div class="sec-head center reveal">
-<p class="eyebrow">Inner Work Garden Passport</p>
-<h2 id="passport-h">小園丁 7 日灌溉護照</h2>
-<p class="lead">七個小小的生活練習，每完成一個，就有一顆種子發芽開花。可以跳著做、慢慢做，沒有打卡壓力。紀錄只存在你自己的瀏覽器裡。</p>
-</div>
-<div class="passport reveal">
-<div class="progress"><b id="pp-count">已灌溉 0 / 7</b><div class="bar" role="progressbar" aria-labelledby="pp-count" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="pp-bar"></i></div></div>
-<ul class="seeds" id="seeds"></ul>
-<div class="day-panel" id="day-panel" aria-live="polite"></div>
-<div class="pp-foot">
-<span id="pp-store">完成紀錄會保存在這個瀏覽器裡。</span>
+<!-- 2 引路人 -->
+<section class="sec white" id="guide" aria-labelledby="guide-h">
+<div class="wrap guide2">
+<figure class="portrait"><img src="img/garden.webp" alt="蓋一座柔育花園：一家人圍著一株剛冒芽的小苗" width="1254" height="1254"></figure>
 <div>
-<button class="link-btn" type="button" id="pp-reset">重新開始</button>
-<div class="confirm" id="pp-confirm" hidden role="alertdialog" aria-labelledby="pp-confirm-t">
-<span id="pp-confirm-t">確定要清除這 7 天的紀錄嗎？</span>
-<button class="btn small" type="button" id="pp-yes">確定清除</button>
-<button class="btn small soft" type="button" id="pp-no">先不要</button>
-</div>
-</div>
-</div>
-<div class="blessing" id="blessing" hidden>
-<div class="bcard" id="bcard">
-<svg viewBox="0 0 180 70" aria-hidden="true" id="bcard-art"></svg>
-<h3>小園丁祝福卡</h3>
-<p id="bcard-text"></p>
-<p class="from">DorDorLand 柔育花園 × Inner Work</p>
-</div>
-<div class="actions">
-<button class="btn main" type="button" id="b-save">儲存成圖片</button>
-<button class="btn" type="button" id="b-share">分享祝福卡</button>
-</div>
-</div>
-</div>
-<p class="next"><a href="#my-plant"><span>每完成一次練習，也會為它澆水</span><b>我的一株植物</b></a></p>
-</div>
-</section>
-
-<!-- 5-2 我的一株植物 -->
-<section class="band doodle myplant" id="my-plant" aria-labelledby="plant-h">
-<div class="wrap">
-<div class="sec-head center reveal">
-<p class="eyebrow">My Little Inner Garden</p>
-<h2 id="plant-h">小園丁的專屬植物</h2>
-<p class="lead">每一次照顧自己，都是一次灌溉。為你的植物取個名字，完成一個小練習，就為它澆一次水，看它慢慢長出葉子、開出花。它不會因為你很久沒來而枯萎。</p>
-</div>
-<p class="welcome" id="plant-welcome" hidden role="status"></p>
-<div class="plant-box reveal">
-<figure class="pot" id="pot">
-<div class="pot-art" id="pot-art"></div>
-<figcaption><b id="plant-title">我的植物</b><span id="plant-stage">等待發芽的種子</span><span id="plant-count">已灌溉 0 次</span></figcaption>
-</figure>
-<div class="plant-form">
-<label class="field" for="plant-name"><span>為自己的植物取個名字</span>
-<input id="plant-name" type="text" maxlength="12" autocomplete="off" placeholder="例如：小芽、安安"></label>
-<fieldset class="pick"><legend>選擇你的植物</legend><div id="plant-species"></div></fieldset>
-<fieldset class="pick"><legend>今天，我想如何灌溉自己？</legend><div id="plant-dirs"></div></fieldset>
-<button class="btn main water-btn" type="button" id="plant-water">完成練習，為自己澆水</button>
-<p class="note-s" id="plant-store">植物和紀錄只存在你自己的瀏覽器裡，不會上傳。</p>
-</div>
-</div>
-<div class="plant-more reveal">
-<details class="log" id="plant-log"><summary>我的灌溉紀錄（<span id="plant-log-n">0</span>）</summary><ol id="plant-log-list"></ol></details>
-<details class="diary" id="plant-diary"><summary>園丁日記</summary>
-<p class="note-s" style="margin-top:6px">寫下今天的一兩句話。只存在這個裝置上，可以隨時刪除或匯出。</p>
-<label class="sr" for="diary-text">今天的園丁日記</label>
-<textarea id="diary-text" rows="3" maxlength="300" placeholder="今天，我為自己做了……"></textarea>
-<div class="actions"><button class="btn small" type="button" id="diary-save">收進日記</button><span class="note-s" id="diary-left" style="margin:0">還可以寫 300 字</span></div>
-<ul id="diary-list"></ul>
-</details>
-<div class="plant-tools">
-<button class="link-btn" type="button" id="plant-export">匯出我的紀錄</button>
-<button class="link-btn" type="button" id="plant-reset">重新播種</button>
-<div class="confirm" id="plant-confirm" hidden role="alertdialog" aria-labelledby="plant-confirm-t">
-<span id="plant-confirm-t">重新播種會清除名字、灌溉紀錄和日記，確定嗎？</span>
-<button class="btn small" type="button" id="plant-yes">確定重新播種</button>
-<button class="btn small soft" type="button" id="plant-no">先不要</button>
-</div>
-</div>
-</div>
-<p class="next"><a href="#journal"><span>看看別的園丁怎麼照顧花園</span><b>花園日誌</b></a></p>
-</div>
-</section>
-
-<!-- 6 花園日誌 -->
-<section class="band linen doodle" id="journal" aria-labelledby="journal-h">
-<div class="wrap">
-<div class="sec-head reveal">
-<p class="eyebrow">Garden Journal</p>
-<h2 id="journal-h">花園日誌</h2>
-<p class="lead">Ryen 的生活觀察、小園丁的灌溉筆記，還有人類圖、香草、燭光與聲音的日常。</p>
-</div>
-<ul class="cats reveal" id="cats"></ul>
-<p class="soon-note">🌱 第一批日誌正在發芽中，敬請期待。</p>
-</div>
-</section>
-
-<!-- 7 花園裡的聲音 -->
-<section class="band petal voice" id="voice" aria-labelledby="voice-h">
-<div class="wrap">
-<div class="reveal">
-<p class="eyebrow">Podcast</p>
-<h2 id="voice-h">花園裡的聲音｜漫步朵語</h2>
-<p class="lead">在通勤、散步或睡前，聽 Ryen 聊聊生活、人類圖、育兒育己與內在花園的日常。</p>
-<div class="row" id="pod-links">
-<a class="btn" data-link="spotify" data-optional href="#contact">Spotify</a>
-<a class="btn" data-link="kkbox" data-optional href="#contact">KKBOX</a>
-<a class="btn" data-link="apple" data-optional href="#contact">Apple Podcasts</a>
-</div>
-<p class="note-s" id="pod-none" hidden>節目連結整理中，先到 <a data-link="ig" href="#contact">IG @dordorland_ryen</a> 看看花園的日常。</p>
-</div>
-<figure class="pod-cover reveal">
-<a data-link="spotify" href="#contact" aria-label="到 Spotify 收聽漫步朵語"><img src="img/podcast/cover.jpg" alt="漫步朵語 Podcast 封面：Wander in Rain，一位女孩在雨中慢慢散步" width="600" height="600" loading="lazy" decoding="async"></a>
-<svg class="pod-sprig sway" viewBox="0 0 60 110" aria-hidden="true"><path d="M30 108 C30 80 28 60 32 34" stroke="#6FA33F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 78 C12 74 6 60 10 50 C24 54 30 66 30 78Z" fill="#A9D07A"/><path d="M31 60 C46 56 54 44 52 34 C40 36 32 46 31 60Z" fill="#6FA33F"/><g fill="#F28B7B"><circle cx="32" cy="18" r="8"/><circle cx="40" cy="26" r="8"/><circle cx="24" cy="26" r="8"/><circle cx="28" cy="35" r="7"/><circle cx="37" cy="35" r="7"/></g><circle cx="32" cy="28" r="5" fill="#FFFBF2"/></svg>
-<figcaption>漫步朵語｜Wander in Rain</figcaption>
-</figure>
-</div>
-</section>
-
-<!-- 8 花園選物 -->
-<section class="band linen shop" id="shop" aria-labelledby="shop-h">
-<div class="wrap">
-<div class="reveal">
-<p class="eyebrow">Garden Shop</p>
-<h2 id="shop-h">花園選物｜SOULight Candles 蘊心燭</h2>
-<p class="lead">用天然純精油和熬煮過的草藥手作的蠟燭。五款香氣，對應不同的心情與狀態，也可以請朵朵為你量身調配。</p>
-<p><a class="btn main" href="candles.html">看蠟燭品項與價格</a></p>
-</div>
-<!-- 五款蠟燭插畫：每一款依名稱畫出它的意象，點了會到品項頁對應的那一款 -->
-<div class="jars reveal">
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-<g id="cj"><ellipse cx="100" cy="164" rx="44" ry="6" fill="#2E4250" opacity=".14"/><rect x="62" y="94" width="76" height="70" rx="13" fill="#C98A3D" opacity=".9"/><rect x="62" y="94" width="76" height="15" rx="7.5" fill="#F6EEDC"/><rect x="71" y="114" width="7" height="38" rx="3.5" fill="#fff" opacity=".35"/><rect x="74" y="124" width="52" height="24" rx="5" fill="#FFFEFA" opacity=".92"/><path d="M90 136h20" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/><rect x="98.6" y="80" width="2.8" height="16" rx="1.4" fill="#5A4636"/><circle cx="100" cy="68" r="22" fill="#F6D98A" opacity=".28"/><path d="M100 52C109 64 109 72 100 80C91 72 91 64 100 52Z" fill="#F2B45A"/><path d="M100 63C104 68 104 73 100 78C96 73 96 68 100 63Z" fill="#FCE3A6"/></g>
-<clipPath id="cjc"><circle cx="100" cy="100" r="100"/></clipPath>
-</defs></svg>
-<a class="jar" href="candles.html#flow"><svg viewBox="0 0 200 200" role="img" aria-label="順流突破：水流與向上的漣漪"><g clip-path="url(#cjc)"><rect width="200" height="200" fill="#D9E8EC"/><path d="M34 128C22 104 44 86 30 60M166 128C178 104 156 86 170 60" stroke="#5DB6E3" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 64l6-8 6 8M160 64l10-6 2 10" stroke="#5DB6E3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 150C30 138 54 160 84 150S134 136 164 148S196 158 200 152V200H0Z" fill="#A9CAD4"/><path d="M0 172C34 162 60 182 96 172S150 160 200 172V200H0Z" fill="#5DB6E3"/></g><use href="#cj"/></svg><b>順流突破</b><small>突破・放手</small></a>
-<a class="jar" href="candles.html#ground"><svg viewBox="0 0 200 200" role="img" aria-label="落地紮根：往土裡長的根"><g clip-path="url(#cjc)"><rect width="200" height="200" fill="#EFE4D2"/><path d="M0 160H200V200H0Z" fill="#CDB394"/><g stroke="#8A6A4A" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M86 164C84 176 74 182 66 196M100 164C100 178 98 186 100 200M114 164C118 176 128 182 136 196M76 178C68 180 60 178 52 184M124 178C134 180 142 178 150 186"/></g><path d="M40 104C40 86 52 78 64 80C62 96 52 104 40 104Z" fill="#A9D07A"/><path d="M40 104C42 116 40 130 38 160" stroke="#6FA33F" stroke-width="2.6" fill="none"/><path d="M160 116C162 100 172 94 182 96C180 110 172 116 160 116Z" fill="#A9D07A"/><circle cx="34" cy="172" r="4" fill="#D9A441"/><circle cx="168" cy="180" r="3" fill="#D9A441"/></g><use href="#cj"/></svg><b>落地紮根</b><small>安全感・落地</small></a>
-<a class="jar" href="candles.html#forest"><svg viewBox="0 0 200 200" role="img" aria-label="漫步森林：一片小松林"><g clip-path="url(#cjc)"><rect width="200" height="200" fill="#DFE8D6"/><path d="M0 150C40 136 70 144 100 148S170 136 200 146V200H0Z" fill="#C3D4B4"/><g fill="#93AE84"><path d="M30 64L52 112H8Z"/><path d="M30 88L56 140H4Z"/><path d="M170 58L192 106H148Z"/><path d="M170 82L196 136H144Z"/></g><g fill="#6FA33F"><path d="M44 112L58 142H30Z"/><path d="M156 116L170 144H142Z"/></g><path d="M30 140v14M170 136v16" stroke="#8A5A33" stroke-width="4"/><circle cx="146" cy="42" r="3" fill="#A9D07A"/><circle cx="58" cy="38" r="2.5" fill="#A9D07A"/></g><use href="#cj"/></svg><b>漫步森林</b><small>淨化・冥想</small></a>
-<a class="jar" href="candles.html#night"><svg viewBox="0 0 200 200" role="img" aria-label="靜謐之夜：月亮、星星與薰衣草"><g clip-path="url(#cjc)"><rect width="200" height="200" fill="#46506E"/><path d="M168 34A22 22 0 1 0 172 72A18 18 0 1 1 168 34Z" fill="#F3E3B0"/><g fill="#F3E3B0"><circle cx="40" cy="44" r="2.4"/><circle cx="70" cy="26" r="1.6"/><circle cx="128" cy="30" r="2"/><circle cx="24" cy="86" r="1.6"/><circle cx="178" cy="104" r="1.8"/><path d="M146 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><path d="M0 168C50 156 110 164 200 156V200H0Z" fill="#39425C"/><g stroke="#8B9A79" stroke-width="2.4" stroke-linecap="round"><path d="M34 176C34 150 30 134 36 112M160 176C160 154 164 138 158 120"/></g><g fill="#B9A4D6"><ellipse cx="36" cy="112" rx="4" ry="6"/><ellipse cx="33" cy="124" rx="4" ry="6"/><ellipse cx="38" cy="134" rx="4" ry="6"/><ellipse cx="158" cy="120" rx="4" ry="6"/><ellipse cx="161" cy="132" rx="4" ry="6"/><ellipse cx="157" cy="143" rx="4" ry="6"/></g></g><use href="#cj"/></svg><b>靜謐之夜</b><small>好眠・放鬆</small></a>
-<a class="jar" href="candles.html#abundance"><svg viewBox="0 0 200 200" role="img" aria-label="顯化豐盛：金色陽光與金盞花"><g clip-path="url(#cjc)"><rect width="200" height="200" fill="#F6E8C6"/><g stroke="#EBC777" stroke-width="4" stroke-linecap="round"><path d="M100 10v18M40 34l12 12M160 34l-12 12M14 90h18M186 90h-18"/></g><circle cx="100" cy="88" r="58" fill="#F3D78F" opacity=".55"/><path d="M0 164C50 152 140 158 200 150V200H0Z" fill="#E8D3A0"/><g id="cal"><g fill="#E89A3C"><circle cx="0" cy="-8" r="6"/><circle cx="7.6" cy="-2.5" r="6"/><circle cx="4.7" cy="6.5" r="6"/><circle cx="-4.7" cy="6.5" r="6"/><circle cx="-7.6" cy="-2.5" r="6"/></g><circle r="5" fill="#B5652A"/></g><use href="#cal" x="34" y="150"/><use href="#cal" x="166" y="156"/><use href="#cal" transform="translate(52 176) scale(.7)"/><use href="#cal" transform="translate(150 182) scale(.7)"/><g fill="#E9B97A"><circle cx="30" cy="60" r="2.4"/><circle cx="172" cy="66" r="2.4"/><path d="M148 104l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></g><use href="#cj"/></svg><b>顯化豐盛</b><small>豐盛・實現</small></a>
-</div>
-</div>
-</section>
-
-<!-- 9 花園引路人 -->
-<section class="band doodle guide" id="guide" aria-labelledby="guide-h">
-<div class="wrap">
-<div class="reveal">
-<p class="eyebrow">花園引路人</p>
+<p class="over">花園引路人</p>
 <h2 id="guide-h">嗨，我是 Ryen 朵朵</h2>
-<p class="creed">「我也是一位小園丁，在陪伴他人的同時，持續學習灌溉自己的內在花園。」</p>
-<p>我不是來告訴你應該怎麼生活的人。我想做的，是陪你找到適合自己的生長方式。每個人的花期不同，不需要比較生長的速度。</p>
-<h3 class="story-h">在成為孩子的母親之前，我要先成為自己的母親</h3>
-<p>過去的我是一名護理師。我很喜歡護理裡那份關懷、照顧與付出，它也是大人眼中穩定又正當的工作。但後來我發現，我走在這條路上，很大一部分是為了讓身邊的人安心，一直在迎合外界的期待。</p>
-<p>2021 年，工作壓力讓身體開始喊停。我才意識到，是時候回到自己身上了。我開始接觸人類圖、希塔療癒等學習，慢慢和自己和解，也明白無論在工作或關係裡，我都是有選擇的。</p>
-<p>我原本以為自己已經探索得不錯，直到懷孕、成為母親，彷彿走進一場靈魂暗夜。新角色的巨大適應、和原生家庭的摩擦、產後憂鬱，讓我發現過去學的大多是「技能」，而當媽媽是一件非常落地的事。我把所學真正放回自己身上，重新學習照顧自己，好好滋養、灌溉自己這片土地，無論是身體還是心靈。</p>
+<p class="say">過去的我是一名護理師，2021 年，身體開始喊停。後來懷孕、成為母親，像走進一場靈魂暗夜，我才真正開始學著照顧自己。</p>
+<p class="say">我也是一位小園丁。我想做的，是陪你找到適合自己的生長方式。</p>
+<details class="acc"><summary>我的故事</summary><div>
+<p><b>在成為孩子的母親之前，我要先成為自己的母親。</b></p>
+<p>我很喜歡護理裡那份關懷、照顧與付出，它也是大人眼中穩定又正當的工作。但後來我發現，我走在這條路上，很大一部分是為了讓身邊的人安心，一直在迎合外界的期待。</p>
+<p>工作壓力讓身體喊停之後，我開始接觸人類圖、希塔療癒等學習，慢慢和自己和解，也明白無論在工作或關係裡，我都是有選擇的。</p>
+<p>我原本以為自己已經探索得不錯，直到懷孕、成為母親。新角色的巨大適應、和原生家庭的摩擦、產後憂鬱，讓我發現過去學的大多是「技能」，而當媽媽是一件非常落地的事。我把所學真正放回自己身上，重新學習灌溉自己這片土地，無論是身體還是心靈。</p>
 <p>也是在這段路上，我體會到「溫柔孕育」不只屬於媽媽和孩子，而是屬於每一個人。從孩子慢慢長成大人的我們，都值得被好好重視與灌溉。</p>
-<p class="quote">所以無論你是來做人類圖諮詢、做一顆蠟燭，還是度過孕期，我都想陪你練習：把自己當成那個孩子，每天照顧他、呵護他。</p>
-</div>
-<div class="side reveal">
-<div class="panel">
-<h3>在花園裡，我是</h3>
-<ul class="tags"><li>護理背景的生命陪伴者</li><li>人類圖解讀與帶領者</li><li>催眠陪伴者</li><li>製燭創作者</li><li>梵唱與聲音練習帶領者</li><li>孕產陪伴者</li><li>母親</li><li>持續學習的生活實踐者</li></ul>
-</div>
-<div class="panel s">
-<h3>我怎麼照顧自己的內在花園</h3>
-<ul class="tags"><li>自由書寫</li><li>梵唱</li><li>冥想</li><li>習修《光的課程》</li><li>和好友聊天</li><li>閱讀</li><li>阿育吠陀保養</li><li>自然療法</li><li>人類圖</li><li>易經</li></ul>
-</div>
-<div class="panel p">
-<h3>背景</h3>
-<ul class="tags"><li>前護理師</li><li>芳療師</li><li>人類圖解讀</li><li>擴大療癒法</li><li>催眠引導</li><li>阿育吠陀陪產員</li><li>製燭課帶領者</li></ul>
-</div>
+</div></details>
+<details class="acc"><summary>我的背景</summary><div><ul class="plain"><li>前護理師，有嬰兒室護理工作經驗</li><li>芳療師、製燭課帶領者</li><li>人類圖解讀與帶領</li><li>催眠引導、擴大療癒法</li><li>阿育吠陀陪產員訓練</li></ul></div></details>
+<blockquote>無論你是來做人類圖諮詢、做一顆蠟燭，還是度過孕期，我都想陪你練習：把自己當成那個孩子，每天照顧他、呵護他。</blockquote>
 </div>
 </div>
 </section>
 
-<!-- 10 花園來信 -->
-<section class="band contact" id="contact" aria-labelledby="contact-h">
+<!-- 3 花園裡的樣子 -->
+<section class="sec" aria-labelledby="scene-h">
 <div class="wrap">
-<div class="reveal">
-<p class="eyebrow" style="color:#BFDCEA">花園來信</p>
-<h2 id="contact-h">想聊聊，或不知道從哪裡開始？</h2>
-<p class="lead">歡迎直接來找我，我們慢慢聊。課程與工作坊目前用表單報名，也可以先私訊問問看。也歡迎社區、學校與企業的合作邀約。</p>
+<h2 id="scene-h">在花園裡，我們一起做這些事</h2>
+<div class="scenes">
+<figure class="big"><img src="img/scenes/bowl.jpg" alt="白色瓷碗裡的綠葉、乾燥玫瑰與藥草" width="1000" height="1124" loading="lazy"><figcaption><b>把花草放進手裡</b>挑藥草、搗花瓣，讓手先慢下來。</figcaption></figure>
+<figure><img src="img/scenes/herbs.jpg" alt="燒杯裡正在熬煮的花草" width="595" height="740" loading="lazy"><figcaption><b>煮一顆自己的蠟燭</b></figcaption></figure>
+<figure><img src="img/scenes/thread.jpg" alt="兩個人的手，正在綁上一條紅線" width="596" height="745" loading="lazy"><figcaption><b>為新生命獻上祝福</b></figcaption></figure>
 </div>
-<div class="ways reveal">
-<a class="way hot" data-link="line" href="#contact"><div><b>LINE 官方帳號</b><br><span>最快找到我的地方</span></div><em aria-hidden="true">→</em></a>
-<a class="way" data-link="ig" href="#contact"><div><b>IG 私訊 @dordorland_ryen</b><br><span>看看日常，也可以直接私訊</span></div><em aria-hidden="true">→</em></a>
-<a class="way" data-link="fb" href="#contact"><div><b>Facebook 粉專</b><br><span>課程與工作坊消息</span></div><em aria-hidden="true">→</em></a>
-<a class="way" data-link="form" href="#contact"><div><b>報名表單</b><br><span>課程、工作坊報名</span></div><em aria-hidden="true">→</em></a>
+</div>
+</section>
+
+<!-- 4 看看自己的日常 -->
+<section class="sec sand" aria-labelledby="need-h">
+<div class="wrap need">
+<div>
+<h2 id="need-h">最近，哪裡需要多一點照顧呢？</h2>
+<div class="need-list" id="need-list" role="group" aria-label="選一個最像你現在的狀態"></div>
+</div>
+<div class="need-out" id="need-out" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- 5 今天的種子 -->
+<section class="seedband" id="seed" aria-labelledby="seed-h">
+<div class="wrap">
+<div class="seed-say" id="seed-say" aria-live="polite">
+<h2 id="seed-h">今天的你，像是花園裡的什麼呢？</h2>
+<p>閉上眼睛，深呼吸一次，抽一顆種子。</p>
+</div>
+<div class="fan" id="fan" role="group" aria-label="五包種子，選一包打開"></div>
+<div class="seed-foot"><button class="btn line" type="button" id="reseed">重新洗牌</button><a class="btn line" href="garden.html">更多花園練習</a></div>
+</div>
+</section>
+
+<!-- 6 三條小徑 -->
+<section class="sec" id="ways" aria-labelledby="ways-h">
+<div class="wrap">
+<h2 id="ways-h" class="mid"><span class="nb">三條小徑，</span><span class="nb">挑一條此刻適合你的</span></h2>
+<div class="ways3" id="ways3"></div>
+<p class="sprouting" id="sprouting"></p>
+</div>
+</section>
+
+<!-- 7 近期（有日期的活動才會出現） -->
+<section class="sec white" id="soon" aria-labelledby="soon-h" hidden>
+<div class="wrap"><h2 id="soon-h">近期活動</h2><div id="events"></div></div>
+</section>
+
+<!-- 8 蘊心燭 -->
+<section class="sec sand" id="shop" aria-labelledby="shop-h">
+<div class="wrap">
+<div class="head-row"><div><h2 id="shop-h">把花園帶回家｜蘊心燭</h2><p>天然純精油與熬煮過的草藥，一顆一顆手作。</p></div><a class="btn" href="candles.html">看每一款的故事</a></div>
+<ul class="goods" id="goods"></ul>
+</div>
+</section>
+
+<!-- 9 漫步朵語 -->
+<section class="sec white" id="voice" aria-labelledby="voice-h">
+<div class="wrap pod">
+<a class="pod-img" data-link="spotify" href="#contact"><img src="img/podcast/cover.jpg" alt="漫步朵語 Podcast 封面：Wander in Rain" width="600" height="600" loading="lazy"></a>
+<div>
+<p class="over">Podcast</p>
+<h2 id="voice-h">漫步朵語</h2>
+<p class="say">在通勤、散步或睡前，聽我聊聊生活、人類圖、育兒育己，還有內在花園的日常。</p>
+<div class="row"><a class="btn" data-link="spotify" data-optional href="#contact">Spotify</a><a class="btn" data-link="kkbox" data-optional href="#contact">KKBOX</a><a class="btn" data-link="apple" data-optional href="#contact">Apple Podcasts</a></div>
+</div>
+</div>
+</section>
+
+<!-- 10 常見問題 -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+<div class="wrap faq">
+<h2 id="faq-h">朵朵，我想問</h2>
+<div>
+<details class="acc"><summary>我不確定自己適合哪一個，怎麼辦？</summary><div><p>可以先抽一顆種子，或看看「哪裡需要多一點照顧」。還是不確定的話，私訊跟我說說你最近的狀態，我們一起看。</p></div></details>
+<details class="acc"><summary>完全沒接觸過人類圖，可以參加嗎？</summary><div><p>可以。一對一解讀會從你自己的圖開始講，用生活裡的例子說明，不需要先懂那些名詞。</p></div></details>
+<details class="acc"><summary>可以線上進行嗎？</summary><div><p>人類圖解讀、9 週導航課和孕產陪伴教練課都有線上 Zoom。人類圖實體解讀限台南，製燭課在台南安南區。</p></div></details>
+<details class="acc"><summary>怎麼報名或預約？</summary><div><p>在課程頁按「填表」就可以，完成付款後才算預約成功。填表後的保留天數，每門課寫在各自的介紹裡。</p></div></details>
+<details class="acc"><summary>蠟燭怎麼訂購？</summary><div><p>把想要的蠟燭放進購物籃，複製訂單後到 IG 私訊給我，我會跟你確認運費和付款方式。目前網站上不會直接收款。</p></div></details>
+<details class="acc"><summary>這是醫療或心理治療嗎？</summary><div><p>不是。這裡的陪伴是認識自己、照顧自己的練習，不能取代醫療診斷或心理治療。如果身體或情緒已經影響到生活，請先找醫師或心理師。</p></div></details>
 </div>
 </div>
 </section>
 </main>
-
-<footer>
+<footer class="foot" id="contact">
 <div class="wrap">
-<span><span class="wm" style="color:#F6D57B">DorDorLand</span> 柔育花園 × Inner Work｜認識自己・照顧自己・孕育自己</span>
-<span>每個人的花期不同，允許自己慢慢生長。</span>
+<div class="foot-say">
+<h2>想聊聊，或不知道從哪裡開始？</h2>
+<p>直接私訊我就好，我們慢慢聊。也歡迎社區、學校與企業的合作邀約。</p>
+<div class="row"><a class="btn sun" data-link="ig" href="https://www.instagram.com/dordorland_ryen/">到 IG 私訊朵朵</a><a class="btn line" data-link="line" data-optional href="#contact">LINE 官方帳號</a><a class="btn line" data-link="fb" data-optional href="#contact">Facebook 粉專</a></div>
+</div>
+<nav class="foot-nav" aria-label="頁尾選單">
+<div><h3>課程與陪伴</h3><a href="courses.html#candle">燭光與手作</a><a href="courses.html#birth">孕育與陪伴</a><a href="courses.html#self">認識自己</a></div>
+<div><h3>花園選物</h3><a href="candles.html">蘊心燭</a><a href="candles.html#custom">客製能量蠟燭</a><a href="cart.html">購物籃</a></div>
+<div><h3>花園練習</h3><a href="garden.html#checkin">內在花園 Check-in</a><a href="garden.html#map">花園探索地圖</a><a href="garden.html#passport">7 日灌溉護照</a><a href="garden.html#my-plant">我的一株植物</a></div>
+</nav>
+<p class="foot-end"><b>DorDorLand</b>朵嶼｜柔育花園 × Inner Work<span>每個人的花期不同，允許自己慢慢生長。</span></p>
 </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="js/data/links.js?v=20261214a"></script>
-<script src="js/data/states.js?v=20261214a"></script>
-<script src="js/data/zones.js?v=20261214a"></script>
-<script src="js/data/programs.js?v=20261214a"></script>
-<script src="js/data/passport.js?v=20261214a"></script>
-<script src="js/data/journal.js?v=20261214a"></script>
-<script src="js/data/plants.js?v=20261214a"></script>
-<script src="js/garden.js?v=20261214a"></script>
+<script src="js/data/links.js?v=20261222a"></script>
+<script src="js/art.js?v=20261222a"></script>
+<script src="js/data/states.js?v=20261222a"></script>
+<script src="js/data/programs.js?v=20261222a"></script>
+<script src="js/data/shop.js?v=20261222a"></script>
+<script src="js/data/events.js?v=20261222a"></script>
+<script src="js/cart.js?v=20261222a"></script>
+<script src="js/home.js?v=20261222a"></script>
+<script src="js/site.js?v=20261222a"></script>
 </body>
 </html>
