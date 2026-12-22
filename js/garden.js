@@ -97,7 +97,7 @@ resultEl.addEventListener('click', async e => {
   if (b.dataset.zone) { openZone(b.dataset.zone, true); return; }
   const act = b.dataset.act;
   if (act === 'copy') {
-    const ok = await copyText(`今天的灌溉練習｜${current.task}\n— DorDorLand 柔育花園`);
+    const ok = await copyText(`今天的灌溉練習｜${current.task}\n— DorDorLand 朵嶼｜柔育花園`);
     toast(ok ? '已複製今天的灌溉練習' : '這個瀏覽器無法自動複製，請手動選取文字');
   } else if (act === 'save') {
     let saved = store.get(KEYS.saved, []);
@@ -334,7 +334,7 @@ async function blessingBlob() {
   x.fillStyle = '#566873'; x.font = '500 30px "Noto Sans TC", sans-serif';
   x.fillText(`完成 7 日灌溉護照・${today()}`, W / 2, H - 210);
   x.fillStyle = C.garden; x.font = '700 34px "LXGW WenKai TC", serif';
-  x.fillText('DorDorLand 柔育花園 × Inner Work', W / 2, H - 150);
+  x.fillText('DorDorLand 朵嶼｜柔育花園 x Inner Work', W / 2, H - 150);
   return new Promise(r => cv.toBlob(r, 'image/png'));
 }
 function roundRect(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
@@ -357,7 +357,7 @@ $('#b-save').addEventListener('click', async () => {
   toast('祝福卡已儲存');
 });
 $('#b-share').addEventListener('click', async () => {
-  const text = `${pp.blessing}\n— DorDorLand 柔育花園 7 日灌溉護照`;
+  const text = `${pp.blessing}\n— DorDorLand 朵嶼｜柔育花園 x Inner Work・7 日灌溉護照`;
   try {
     const blob = await blessingBlob();
     const file = blob && new File([blob], '小園丁祝福卡.png', { type: 'image/png' });
@@ -501,7 +501,7 @@ $('#plant-export').addEventListener('click', () => {
   const p = plant || plantFresh();
   const sp = speciesOf(p.species);
   const lines = [
-    'DorDorLand 柔育花園｜我的一株植物', '',
+    'DorDorLand 朵嶼｜柔育花園 x Inner Work・我的一株植物', '',
     `名字：${p.name || '（還沒取名）'}`, `植物：${sp.name}`, `生長：${PL.stages[stageIndex(p.count)]?.name || ''}`, `已灌溉：${p.count} 次`, `匯出日期：${today()}`, '',
     '— 灌溉紀錄 —', ...(p.log.length ? p.log.map(l => `${l.at}　${l.what}`) : ['（還沒有）']), '',
     '— 園丁日記 —', ...(p.diary.length ? p.diary.flatMap(d => [`${d.at}`, d.text, '']) : ['（還沒有）'])

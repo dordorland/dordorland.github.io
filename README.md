@@ -1,4 +1,4 @@
-# DorDorLand 柔育花園 × Inner Work
+# DorDorLand 柔育花園 x Inner Work
 
 網址：https://dordorland.github.io/
 
