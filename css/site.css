@@ -222,3 +222,62 @@ h2.mid{text-align:center}
 .fan{--dy:6px;--dr:5deg}
 .fan button{width:92px;height:140px;margin:0 -14px}}
 .nb{display:inline-block}
+
+/* 花園練習 */
+.do{font-size:18px;margin:4px 0 24px}
+.moods button{display:flex;align-items:center;gap:16px;padding:10px 20px 10px 12px;line-height:1.5;font-weight:400;font-size:15px}
+.moods svg{flex:none;width:60px;height:60px;border-radius:50%;background:var(--linen);padding:4px}
+.moods b{display:block;font:700 19px/1.4 var(--font-head)}
+.moods button:not([aria-pressed=true]) b{color:var(--forest)}
+.mood-out{background:var(--linen);scroll-margin-top:84px}
+.mood-out:focus,.zone-out:focus{outline:none}
+.mood-out .w{margin:0 0 12px}
+.mood-out .lines{margin-top:4px}
+.mood-out .row+.over{margin-top:28px}
+.mood-wait{text-align:center}
+.mood-wait svg{width:150px;height:150px}
+.mood-note{margin:24px 0 0}
+#saved{margin-top:20px}
+.map-say{margin:8px 0 28px;font-size:17.5px}
+.map{border-radius:18px;box-shadow:none}
+.zone-out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:20px;padding:clamp(24px,3.5vw,44px);border-radius:18px;background:var(--paper);scroll-margin-top:84px}
+.zone-out[hidden]{display:none}
+.zone-out .g-head{margin-bottom:16px}
+.zone-out .over{margin-top:20px}
+.zone-do .over{margin-top:0}
+.zone-do ol{margin:14px 0 24px;padding-left:1.3em}
+.zone-do li+li{margin-top:8px}
+.week{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);align-items:center;scroll-margin-top:84px}
+.pot{position:relative;margin:0;text-align:center}
+.week-say{margin:10px 0 24px;font-size:17.5px}
+.seeds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:0}
+.day{width:100%;display:flex;flex-direction:column;align-items:center;padding:8px 2px 10px;border:1.5px solid transparent;border-radius:14px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.day:hover{background:var(--linen)}
+.day[aria-current=true]{border-color:var(--forest)}
+.day svg{width:100%;max-width:72px;height:auto}
+.day b{font:600 16px/1.4 Fredoka,sans-serif;color:#C9503E}
+.day span{font:400 15px/1.4 var(--font-head);color:var(--forest)}
+.day-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;padding:20px 24px;border-radius:18px;background:var(--linen)}
+.day-panel .txt{flex:1 1 260px}
+.day-panel p{margin:0;font-size:18px}
+.day-panel .over{font-size:15.5px}
+.day-panel .note-s{font-size:14px}
+.week-more{margin-top:clamp(36px,5vw,56px)}
+.week-more .fine{margin:16px 0 0}
+.week-more .actions .fine{margin:0}
+.week-more .plant-form{gap:20px;padding-bottom:24px}
+.week-more ol,.week-more ul{list-style:none;margin:0 0 12px;padding:0}
+.log ol{max-height:260px;overflow:auto}
+.log li{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.log time,.diary time{flex:none;color:var(--ink-soft);font-size:14px}
+.diary textarea{min-height:96px;margin-bottom:10px;resize:vertical}
+.diary #diary-list{margin-top:12px}
+.diary li{padding:12px 0;border-top:1px solid var(--line)}
+.diary li p{margin:2px 0;white-space:pre-wrap;font:400 17px/1.7 var(--font-head)}
+.diary .x{border:0;background:none;padding:6px 0;color:var(--ink-soft);font-size:14px;text-decoration:underline;cursor:pointer}
+@media (max-width:760px){
+.week,.zone-out{grid-template-columns:minmax(0,1fr)}
+.pot-art svg{max-width:210px}
+.seeds{gap:0}.day{padding-inline:0}.day span{font-size:12.5px;white-space:nowrap}
+.mood-out{min-height:0}
+.day-panel .btn{width:100%}}

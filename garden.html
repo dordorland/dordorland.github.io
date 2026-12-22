@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>花園練習｜朵嶼 柔育花園 x Inner Work</title>
-<meta name="description" content="免費的 Inner Work 小練習：內在花園 Check-in、花園探索地圖、7 日灌溉護照，和一株屬於你的植物。">
+<meta name="description" content="三個免費的 Inner Work 小練習：看看今天的自己、走一走花園地圖、用七天養一株植物。">
 <meta name="theme-color" content="#FFFBF2">
 <link rel="canonical" href="https://dordorland.github.io/garden.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="DorDorLand 朵嶼｜柔育花園 x Inner Work">
 <meta property="og:url" content="https://dordorland.github.io/garden.html">
 <meta property="og:title" content="花園練習｜朵嶼 柔育花園 x Inner Work">
-<meta property="og:description" content="免費的 Inner Work 小練習：內在花園 Check-in、花園探索地圖、7 日灌溉護照，和一株屬於你的植物。">
+<meta property="og:description" content="三個免費的 Inner Work 小練習：看看今天的自己、走一走花園地圖、用七天養一株植物。">
 <meta property="og:image" content="https://dordorland.github.io/img/garden.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/garden.css?v=20261222b">
-<link rel="stylesheet" href="css/site.css?v=20261222b">
+<link rel="stylesheet" href="css/garden.css?v=20261222d">
+<link rel="stylesheet" href="css/site.css?v=20261222d">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -42,31 +42,26 @@
 </nav>
 </header>
 <main id="main">
-<section class="page-head"><div class="wrap"><h1>花園練習</h1><p>四個免費的小練習，想到就來走走。</p><nav class="jump" aria-label="跳到練習"><a href="#checkin">Check-in</a><a href="#map">花園地圖</a><a href="#passport">7 日護照</a><a href="#my-plant">我的植物</a></nav></div></section>
-<!-- 2 我的內在花園 -->
-<section class="band doodle" id="checkin" aria-labelledby="checkin-h">
-<div class="wrap">
-<div class="sec-head center reveal">
-<p class="eyebrow">Inner Garden Check-in</p>
+<section class="page-head"><div class="wrap"><h1>花園練習</h1><p>三個免費的小練習，想到就來走走。</p><nav class="jump" aria-label="跳到練習"><a href="#checkin">今天的我</a><a href="#map">花園地圖</a><a href="#passport">養一株植物</a></nav></div></section>
+
+<!-- 1 今天的我 -->
+<section class="sec white" id="checkin" aria-labelledby="checkin-h">
+<div class="wrap need">
+<div>
 <h2 id="checkin-h">今天，你的內在花園還好嗎？</h2>
-<p class="lead">親愛的小園丁，先感受一下自己此刻的狀態。今天的你，像是花園裡的什麼呢？</p>
+<div class="need-list moods" id="states"></div>
 </div>
-<ul class="states reveal" id="states"></ul>
-<div class="result" id="result" hidden aria-live="polite" tabindex="-1"></div>
-<p class="note-s" style="text-align:center">這不是心理測驗，也不是診斷，只是一個陪你停下來看看自己的小練習。選擇不會被記錄或上傳。</p>
-<details class="saved" id="saved" hidden><summary>我收藏的灌溉任務（<span id="saved-n">0</span>）</summary><ul id="saved-list"></ul></details>
-<p class="next"><a href="#map"><span>探索花園的下一個角落</span><b>花園探索地圖</b></a></p>
+<div class="need-out mood-out" id="result" aria-live="polite" tabindex="-1"></div>
 </div>
+<div class="wrap"><p class="fine mood-note">這不是心理測驗，也不是診斷。你的選擇不會被記錄或上傳。</p>
+<details class="acc" id="saved" hidden><summary><span>我收藏的練習（<span id="saved-n">0</span>）</span></summary><div><ul class="plain" id="saved-list"></ul></div></details></div>
 </section>
 
-<!-- 3 花園探索地圖 -->
-<section class="band linen" id="map" aria-labelledby="map-h">
+<!-- 2 花園地圖 -->
+<section class="sec sand" id="map" aria-labelledby="map-h">
 <div class="wrap">
-<div class="sec-head reveal">
-<p class="eyebrow">Garden Map</p>
-<h2 id="map-h">花園探索地圖</h2>
-<p class="lead">沿著小徑慢慢走，點一個小圖示，就能走進那個角落：看看介紹、帶走一個免費的 Inner Work 練習。</p>
-</div>
+<h2 id="map-h">花園地圖</h2>
+<p class="map-say">點一個角落，帶走一個小練習。</p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 <!-- 花園島的小零件：同一份畫法，電腦版和手機版共用 -->
@@ -89,7 +84,7 @@
 <g id="m-fly"><path d="M0 0 C-20 -24 -38 -10 -26 6 C-36 14 -24 28 0 6Z" fill="#F28B7B"/><path d="M0 0 C20 -24 38 -10 26 6 C36 14 24 28 0 6Z" fill="#F9C3B8"/><path d="M0 -8 V12" stroke="#24617F" stroke-width="2.5" stroke-linecap="round"/></g>
 </defs>
 </svg>
-<div class="map reveal" id="map-canvas">
+<div class="map" id="map-canvas">
 <!-- 直式地圖（手機）：一座直立的花園島，石子小徑從下方入口蜿蜒往上 -->
 <svg class="port" viewBox="0 0 600 1100" aria-hidden="true">
 <rect width="600" height="1100" fill="#DDF1FA"/>
@@ -184,34 +179,26 @@
 </svg>
 <ul class="zones" id="zones"></ul>
 </div>
-<ul class="map-list" id="map-list" aria-label="花園六個區域"></ul>
-<div class="zone-panel" id="zone-panel" hidden tabindex="-1" aria-live="polite"></div>
-<p class="next"><a href="courses.html"><span>想有人陪你一起走一段</span><b>課程與陪伴</b></a></p>
+<div class="zone-out" id="zone-panel" hidden tabindex="-1" aria-live="polite"></div>
 </div>
 </section>
-<!-- 5 灌溉護照 -->
-<section class="band sprout" id="passport" aria-labelledby="passport-h">
-<div class="wrap">
-<div class="sec-head center reveal">
-<p class="eyebrow">Inner Work Garden Passport</p>
-<h2 id="passport-h">小園丁 7 日灌溉護照</h2>
-<p class="lead">七個小小的生活練習，每完成一個，就有一顆種子發芽開花。可以跳著做、慢慢做，沒有打卡壓力。紀錄只存在你自己的瀏覽器裡。</p>
-</div>
-<div class="passport reveal">
-<div class="progress"><b id="pp-count">已灌溉 0 / 7</b><div class="bar" role="progressbar" aria-labelledby="pp-count" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="pp-bar"></i></div></div>
+
+<!-- 3 七天養一株植物：7 日灌溉護照 + 我的一株植物 -->
+<section class="sec white" id="passport" aria-labelledby="passport-h">
+<div class="wrap week" id="my-plant">
+<figure class="pot" id="pot">
+<div class="pot-art" id="pot-art"></div>
+<figcaption><b id="plant-title">我的植物</b><span><span id="plant-stage">等待發芽的種子</span>・<span id="plant-count">已灌溉 0 次</span></span></figcaption>
+</figure>
+<div>
+<p class="over">小園丁 7 日灌溉護照</p>
+<h2 id="passport-h">七天，養一株自己的植物</h2>
+<p class="week-say" id="week-say">每做完一個小練習，就為植物澆一次水。可以跳著做，植物不會枯萎。</p>
 <ul class="seeds" id="seeds"></ul>
 <div class="day-panel" id="day-panel" aria-live="polite"></div>
-<div class="pp-foot">
-<span id="pp-store">完成紀錄會保存在這個瀏覽器裡。</span>
-<div>
-<button class="link-btn" type="button" id="pp-reset">重新開始</button>
-<div class="confirm" id="pp-confirm" hidden role="alertdialog" aria-labelledby="pp-confirm-t">
-<span id="pp-confirm-t">確定要清除這 7 天的紀錄嗎？</span>
-<button class="btn small" type="button" id="pp-yes">確定清除</button>
-<button class="btn small soft" type="button" id="pp-no">先不要</button>
 </div>
 </div>
-</div>
+<div class="wrap">
 <div class="blessing" id="blessing" hidden>
 <div class="bcard" id="bcard">
 <svg viewBox="0 0 180 70" aria-hidden="true" id="bcard-art"></svg>
@@ -224,54 +211,38 @@
 <button class="btn" type="button" id="b-share">分享祝福卡</button>
 </div>
 </div>
-</div>
-<p class="next"><a href="#my-plant"><span>每完成一次練習，也會為它澆水</span><b>我的一株植物</b></a></p>
-</div>
-</section>
-
-<!-- 5-2 我的一株植物 -->
-<section class="band doodle myplant" id="my-plant" aria-labelledby="plant-h">
-<div class="wrap">
-<div class="sec-head center reveal">
-<p class="eyebrow">My Little Inner Garden</p>
-<h2 id="plant-h">小園丁的專屬植物</h2>
-<p class="lead">每一次照顧自己，都是一次灌溉。為你的植物取個名字，完成一個小練習，就為它澆一次水，看它慢慢長出葉子、開出花。它不會因為你很久沒來而枯萎。</p>
-</div>
-<p class="welcome" id="plant-welcome" hidden role="status"></p>
-<div class="plant-box reveal">
-<figure class="pot" id="pot">
-<div class="pot-art" id="pot-art"></div>
-<figcaption><b id="plant-title">我的植物</b><span id="plant-stage">等待發芽的種子</span><span id="plant-count">已灌溉 0 次</span></figcaption>
-</figure>
-<div class="plant-form">
-<label class="field" for="plant-name"><span>為自己的植物取個名字</span>
+<div class="week-more">
+<details class="acc"><summary>幫植物取名字、換一種花</summary><div class="plant-form">
+<label class="field" for="plant-name"><span>植物的名字</span>
 <input id="plant-name" type="text" maxlength="12" autocomplete="off" placeholder="例如：小芽、安安"></label>
-<fieldset class="pick"><legend>選擇你的植物</legend><div id="plant-species"></div></fieldset>
-<fieldset class="pick"><legend>今天，我想如何灌溉自己？</legend><div id="plant-dirs"></div></fieldset>
-<button class="btn main water-btn" type="button" id="plant-water">完成練習，為自己澆水</button>
-<p class="note-s" id="plant-store">植物和紀錄只存在你自己的瀏覽器裡，不會上傳。</p>
-</div>
-</div>
-<div class="plant-more reveal">
-<details class="log" id="plant-log"><summary>我的灌溉紀錄（<span id="plant-log-n">0</span>）</summary><ol id="plant-log-list"></ol></details>
-<details class="diary" id="plant-diary"><summary>園丁日記</summary>
-<p class="note-s" style="margin-top:6px">寫下今天的一兩句話。只存在這個裝置上，可以隨時刪除或匯出。</p>
+<fieldset class="pick"><legend>想種哪一種花？</legend><div id="plant-species"></div></fieldset>
+</div></details>
+<details class="acc diary" id="plant-diary"><summary>寫園丁日記</summary><div>
 <label class="sr" for="diary-text">今天的園丁日記</label>
 <textarea id="diary-text" rows="3" maxlength="300" placeholder="今天，我為自己做了……"></textarea>
-<div class="actions"><button class="btn small" type="button" id="diary-save">收進日記</button><span class="note-s" id="diary-left" style="margin:0">還可以寫 300 字</span></div>
+<div class="actions"><button class="btn small" type="button" id="diary-save">收進日記</button><span class="fine" id="diary-left">還可以寫 300 字</span></div>
 <ul id="diary-list"></ul>
-</details>
+</div></details>
+<details class="acc log" id="plant-log"><summary><span>我的灌溉紀錄（<span id="plant-log-n">0</span>）</span></summary><div>
+<ol id="plant-log-list"></ol>
 <div class="plant-tools">
-<button class="link-btn" type="button" id="plant-export">匯出我的紀錄</button>
-<button class="link-btn" type="button" id="plant-reset">重新播種</button>
+<button class="link-btn" type="button" id="plant-export">匯出紀錄和日記</button>
+<button class="link-btn" type="button" id="pp-reset">七天重新開始</button>
+<div class="confirm" id="pp-confirm" hidden role="alertdialog" aria-labelledby="pp-confirm-t">
+<span id="pp-confirm-t">確定要清除這 7 天的紀錄嗎？植物會留著。</span>
+<button class="btn small" type="button" id="pp-yes">確定清除</button>
+<button class="btn small soft" type="button" id="pp-no">先不要</button>
+</div>
+<button class="link-btn" type="button" id="plant-reset">植物重新播種</button>
 <div class="confirm" id="plant-confirm" hidden role="alertdialog" aria-labelledby="plant-confirm-t">
 <span id="plant-confirm-t">重新播種會清除名字、灌溉紀錄和日記，確定嗎？</span>
 <button class="btn small" type="button" id="plant-yes">確定重新播種</button>
 <button class="btn small soft" type="button" id="plant-no">先不要</button>
 </div>
 </div>
+</div></details>
+<p class="fine" id="plant-store">植物、紀錄和日記只存在你自己的瀏覽器裡，不會上傳。</p>
 </div>
-<p class="next"><a href="courses.html"><span>想有人陪你一起走一段</span><b>課程與陪伴</b></a></p>
 </div>
 </section>
 </main>
@@ -285,22 +256,21 @@
 <nav class="foot-nav" aria-label="頁尾選單">
 <div><h3>課程與陪伴</h3><a href="courses.html#candle">燭光與手作</a><a href="courses.html#birth">孕育與陪伴</a><a href="courses.html#self">認識自己</a></div>
 <div><h3>花園選物</h3><a href="candles.html">蘊心燭</a><a href="candles.html#custom">客製能量蠟燭</a><a href="cart.html">購物籃</a></div>
-<div><h3>花園練習</h3><a href="garden.html#checkin">內在花園 Check-in</a><a href="garden.html#map">花園探索地圖</a><a href="garden.html#passport">7 日灌溉護照</a><a href="garden.html#my-plant">我的一株植物</a><a href="rainbow-bridge.html">光的彩虹橋導讀</a></div>
+<div><h3>花園練習</h3><a href="garden.html#checkin">今天的我</a><a href="garden.html#map">花園地圖</a><a href="garden.html#passport">七天養一株植物</a><a href="rainbow-bridge.html">光的彩虹橋導讀</a></div>
 </nav>
 <p class="foot-end"><b>DorDorLand</b>朵嶼｜柔育花園 x Inner Work<span>每個人的花期不同，允許自己慢慢生長。</span></p>
 </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/data/links.js?v=20261222b"></script>
-<script src="js/art.js?v=20261222b"></script>
-<script src="js/data/states.js?v=20261222b"></script>
-<script src="js/data/zones.js?v=20261222b"></script>
-<script src="js/data/programs.js?v=20261222b"></script>
-<script src="js/data/passport.js?v=20261222b"></script>
-<script src="js/data/journal.js?v=20261222b"></script>
-<script src="js/data/plants.js?v=20261222b"></script>
-<script src="js/cart.js?v=20261222b"></script>
-<script src="js/garden.js?v=20261222b"></script>
-<script src="js/site.js?v=20261222b"></script>
+<script src="js/data/links.js?v=20261222d"></script>
+<script src="js/art.js?v=20261222d"></script>
+<script src="js/data/states.js?v=20261222d"></script>
+<script src="js/data/zones.js?v=20261222d"></script>
+<script src="js/data/programs.js?v=20261222d"></script>
+<script src="js/data/passport.js?v=20261222d"></script>
+<script src="js/data/plants.js?v=20261222d"></script>
+<script src="js/cart.js?v=20261222d"></script>
+<script src="js/garden.js?v=20261222d"></script>
+<script src="js/site.js?v=20261222d"></script>
 </body>
 </html>

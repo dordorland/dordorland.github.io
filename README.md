@@ -11,7 +11,7 @@ index.html            首頁：介紹、三條小徑、近期活動、蘊心燭�
 courses.html          課程與陪伴（內容來自 js/data/programs.js）
 candles.html          蘊心燭品項頁
 cart.html             購物籃（只整理訂單，不收款）
-garden.html           花園練習：Check-in、花園地圖、7 日護照、我的植物
+garden.html           花園練習：今天的我、花園地圖、七天養一株植物
 css/garden.css        設計系統（色票、字體）和花園練習的樣式
 css/site.css          首頁、課程頁、購物籃的排版
 js/home.js 等         互動邏輯（通常不用改）
@@ -66,17 +66,16 @@ line: 'https://lin.ee/xxxxxx',
   categories: ['diary', 'notes'], summary: '一兩句摘要', url: 'journal/first-post.html' }
 ```
 
-`categories` 可以放多個分類 id。花園地圖每一區會自動顯示該分類最新的三篇文章。
+`categories` 可以放多個分類 id。（花園地圖目前不顯示文章。）
 
 ### 只要給四樣東西，就能加一個新活動
 活動名稱、日期、價格、照片、報名連結。`js/data/programs.js` 最上面有一段可以直接複製的範本，照著填就好，版面不用動。照片放進 `img/programs/`（寬 1200px 以內、200KB 左右最剛好）。
 
-### 我的一株植物：植物種類、生長階段、灌溉方向
+### 我的一株植物：植物種類、生長階段
 打開 `js/data/plants.js`：
 
 - `species`：植物種類。新增一種就複製一段，`shape` 可以用 `daisy`（雛菊）、`lavender`（薰衣草穗）、`rose`（小玫瑰），再改顏色
 - `stages`：生長階段，`min` 是澆水幾次後進到這一階段。植物不會枯萎，也沒有懲罰
-- `directions`：「今天，我想如何灌溉自己？」的選項
 - `welcome`：小園丁隔天以後再回來時看到的歡迎文字
 
 Check-in 的練習、花園地圖每一區的免費練習、7 日護照的每一天，完成後都會幫植物澆一次水。
@@ -97,7 +96,7 @@ Check-in 的練習、花園地圖每一區的免費練習、7 日護照的每一
 | 7 日灌溉護照 | `https://dordorland.github.io/#passport` |
 | 我的一株植物 | `https://dordorland.github.io/#my-plant` |
 
-花園地圖每一區打開後，也有「複製這個角落的連結」按鈕。
+花園地圖每一區打開後，網址列就是那個角落的連結，可以直接複製。
 
 ## 存在訪客瀏覽器裡的資料
 

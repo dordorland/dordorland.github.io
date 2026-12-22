@@ -44,7 +44,7 @@ const today = () => new Date().toLocaleDateString('zh-TW');
 
 const { C, flower, plantSVG, iconSVG } = G.art;
 
-/* ── 1. 內在花園 Check-in ── */
+/* ── 1. 今天的我 ── */
 const states = G.states || [];
 const zones = G.zones || [];
 const programs = G.programs || [];
@@ -52,8 +52,8 @@ const statesEl = $('#states');
 const resultEl = $('#result');
 let current = null;
 
-statesEl.innerHTML = states.map(s => `<li><button class="state sway-host" type="button" aria-pressed="false" data-state="${esc(s.id)}" aria-controls="result">
-  <span class="sway" style="display:block">${plantSVG(s.plant)}</span><b>${esc(s.name)}</b><span>${esc(s.feel)}</span></button></li>`).join('');
+statesEl.innerHTML = states.map(s => `<button type="button" aria-pressed="false" data-state="${esc(s.id)}" aria-controls="result">${plantSVG(s.plant)}<span><b>${esc(s.name)}</b>${esc(s.feel)}</span></button>`).join('');
+resultEl.innerHTML = `<div class="mood-wait">${plantSVG('sprout')}<p class="w">先感受一下此刻的自己，<span class="nb">選一個最像的。</span></p></div>`;
 
 statesEl.addEventListener('click', e => {
   const btn = e.target.closest('[data-state]');
@@ -64,124 +64,68 @@ function showState(id) {
   const s = states.find(x => x.id === id);
   if (!s) return;
   current = s;
-  for (const b of statesEl.querySelectorAll('[data-state]')) b.setAttribute('aria-pressed', String(b.dataset.state === id));
-  const saved = store.get(KEYS.saved, []);
-  const isSaved = saved.some(t => t.task === s.task);
-  resultEl.innerHTML = `
-    <div class="art">${plantSVG(s.plant)}</div>
-    <div>
-      <p class="eyebrow">今天的你，像是</p>
-      <h3>${esc(s.name)}</h3>
-      <p class="words">${esc(s.words)}</p>
-      <div class="task"><b>今天的灌溉練習</b><p>${esc(s.task)}</p></div>
-      <div class="actions">
-        <button class="btn small" type="button" data-act="save" aria-pressed="${isSaved}">${isSaved ? '已收藏' : '收藏這個練習'}</button>
-        <button class="btn small" type="button" data-act="copy">複製練習</button>
-        <button class="btn small" type="button" data-act="water">做完了，為我的植物澆水</button>
-        <button class="btn small soft" type="button" data-act="again">重新選擇</button>
-      </div>
-      <div class="explore"><b>想多走一點，可以去看看</b><div class="chips">
-        ${s.explore.map(x => x.zone
-          ? `<button class="chip" type="button" data-zone="${esc(x.zone)}">${esc(x.label)}</button>`
-          : `<a class="chip" href="${esc(x.href)}">${esc(x.label)}</a>`).join('')}
-      </div><p class="note-s">只是給你參考，不需要報名也可以好好照顧自己。</p></div>
-    </div>`;
-  resultEl.hidden = false;
+  for (const b of statesEl.children) b.setAttribute('aria-pressed', String(b.dataset.state === id));
+  resultEl.innerHTML = `<p class="w">${esc(s.words)}</p>
+    <p class="over">今天的小練習</p><p class="do">${esc(s.task)}</p>
+    <div class="row"><button class="btn main" type="button" data-act="water">做完了，去澆水</button><button class="btn" type="button" data-act="copy">複製練習</button></div>
+    <p class="over">想多走一點</p><ul class="lines">${s.explore.map(x => `<li><a href="${x.zone ? `#zone-${esc(x.zone)}` : esc(x.href)}"${x.zone ? ` data-zone="${esc(x.zone)}"` : ''}><b>${esc(x.label)}</b></a></li>`).join('')}</ul>`;
   resultEl.focus({ preventScroll: true });
-  resultEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+  // 手機上結果在選項下面，帶過去看；電腦上就在旁邊，不用捲動
+  if (matchMedia('(max-width:760px)').matches) resultEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 
 resultEl.addEventListener('click', async e => {
-  const b = e.target.closest('button');
+  const b = e.target.closest('[data-zone],[data-act]');
   if (!b || !current) return;
-  if (b.dataset.zone) { openZone(b.dataset.zone, true); return; }
-  const act = b.dataset.act;
-  if (act === 'copy') {
-    const ok = await copyText(`今天的灌溉練習｜${current.task}\n— DorDorLand 朵嶼｜柔育花園`);
-    toast(ok ? '已複製今天的灌溉練習' : '這個瀏覽器無法自動複製，請手動選取文字');
-  } else if (act === 'save') {
-    let saved = store.get(KEYS.saved, []);
-    const has = saved.some(t => t.task === current.task);
-    saved = has ? saved.filter(t => t.task !== current.task) : [...saved, { state: current.name, task: current.task, at: today() }];
-    if (!store.set(KEYS.saved, saved)) { toast('這個瀏覽器無法保存收藏，可以先用「複製練習」'); return; }
-    b.setAttribute('aria-pressed', String(!has));
-    b.textContent = has ? '收藏這個練習' : '已收藏';
-    toast(has ? '已取消收藏' : '已收藏到「我收藏的灌溉任務」');
-    renderSaved();
-  } else if (act === 'water') {
-    waterPlant(`今日灌溉練習：${current.task}`);
-  } else if (act === 'again') {
-    resultEl.hidden = true;
-    for (const x of statesEl.querySelectorAll('[data-state]')) x.setAttribute('aria-pressed', 'false');
-    current = null;
-    statesEl.querySelector('[data-state]')?.focus();
-  }
+  if (b.dataset.zone) { e.preventDefault(); openZone(b.dataset.zone, true); return; }
+  if (b.dataset.act === 'copy') {
+    const ok = await copyText(`今天的小練習｜${current.task}\n— DorDorLand 朵嶼｜柔育花園 x Inner Work`);
+    toast(ok ? '已複製今天的小練習' : '這個瀏覽器無法自動複製，請手動選取文字');
+  } else waterAndLook(`今天的我：${current.task}`);
 });
 
+/* 以前收藏過練習的人，還是看得到自己的收藏 */
 function renderSaved() {
   const saved = store.get(KEYS.saved, []);
-  const box = $('#saved');
-  box.hidden = !saved.length;
+  $('#saved').hidden = !saved.length;
   $('#saved-n').textContent = saved.length;
-  $('#saved-list').innerHTML = saved.map((t, i) => `<li>${esc(t.task)} <small style="color:var(--ink-soft)">（${esc(t.state)}・${esc(t.at)}）</small><button class="x" type="button" data-rm="${i}">移除</button></li>`).join('');
+  $('#saved-list').innerHTML = saved.map((t, i) => `<li>${esc(t.task)} <button class="link-btn" type="button" data-rm="${i}">移除</button></li>`).join('');
 }
 $('#saved-list').addEventListener('click', e => {
   const b = e.target.closest('[data-rm]');
   if (!b) return;
   const saved = store.get(KEYS.saved, []);
-  const removed = saved.splice(Number(b.dataset.rm), 1)[0];
+  saved.splice(Number(b.dataset.rm), 1);
   store.set(KEYS.saved, saved);
   renderSaved();
-  if (current && removed && removed.task === current.task) {
-    const sb = resultEl.querySelector('[data-act=save]');
-    if (sb) { sb.setAttribute('aria-pressed', 'false'); sb.textContent = '收藏這個練習'; }
-  }
 });
 renderSaved();
 
-/* ── 2. 花園探索地圖 ── */
+/* ── 2. 花園地圖 ── */
 const zonesEl = $('#zones');
 const panel = $('#zone-panel');
 let openId = null;
 zonesEl.innerHTML = zones.map(z => `<li><button class="sign" type="button" data-zone="${esc(z.id)}" aria-expanded="false" aria-controls="zone-panel" style="--x:${z.x}%;--y:${z.y}%;--mx:${z.mx ?? z.x}%;--my:${z.my ?? z.y}%">
   <span class="pin">${iconSVG(z.icon)}<span class="pin-name">${esc(z.name)}</span></span></button></li>`).join('');
-const listEl = $('#map-list');
-if (listEl) listEl.innerHTML = zones.map(z => `<li><button type="button" data-zone="${esc(z.id)}" aria-expanded="false" aria-controls="zone-panel">${iconSVG(z.icon)}<span><b>${esc(z.name)}</b><small>${esc(z.en)}・${esc(z.themes.slice(0, 3).join('、'))}</small></span></button></li>`).join('');
-
-for (const el of [zonesEl, listEl]) el?.addEventListener('click', e => {
+zonesEl.addEventListener('click', e => {
   const b = e.target.closest('[data-zone]');
   if (b) openZone(b.dataset.zone, true);
 });
-
-const priceText = p => p.price || '籌備中';
+const markZone = id => { for (const b of zonesEl.querySelectorAll('[data-zone]')) b.setAttribute('aria-expanded', String(b.dataset.zone === id)); };
 
 function openZone(id, scroll) {
   const z = zones.find(x => x.id === id);
   if (!z) return;
   openId = id;
-  for (const b of document.querySelectorAll('.sign[data-zone], .map-list [data-zone]')) b.setAttribute('aria-expanded', String(b.dataset.zone === id));
+  markZone(id);
   const related = programs.filter(p => z.programs.includes(p.id));
-  const cat = (G.journal?.categories || []).find(c => c.id === z.journal);
-  const posts = (G.journal?.posts || []).filter(p => (p.categories || []).includes(z.journal)).slice(0, 3);
   panel.innerHTML = `
-    <div class="head">${iconSVG(z.icon)}<div><span class="en">${esc(z.en)}</span><h3>${esc(z.name)}</h3></div></div>
-    <ul class="themes">${z.themes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    <p>${esc(z.intro)}</p>
-    <div class="zone-grid">
-      <div class="zone-box"><h4>免費 Inner Work 練習｜${esc(z.practice.title)}</h4><ol>${z.practice.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-        <div class="actions" style="margin-top:14px"><button class="btn small" type="button" data-water>完成練習，為我的植物澆水</button></div></div>
-      <div class="zone-box"><h4>相關課程與服務</h4><ul class="links">
-        ${related.map(p => `<li><a href="courses.html#program-${esc(p.id)}"><span>${esc(p.name)}</span><small>${p.status === 'open' ? esc(priceText(p)) : '籌備中'}</small></a></li>`).join('')}
-        ${z.shop ? `<li><a href="candles.html"><span>SOULight Candles 蘊心燭</span><small>花園選物</small></a></li>` : ''}
-        ${related.length || z.shop ? '' : '<li>籌備中</li>'}
-      </ul>
-      <h4 style="margin-top:16px">相關日誌</h4>
-      ${posts.length ? `<ul class="links">${posts.map(p => `<li><a href="${esc(p.url)}"><span>${esc(p.title)}</span><small>${esc(p.date)}</small></a></li>`).join('')}</ul>`
-        : `<p class="note-s" style="margin:0">「${esc(cat ? cat.name : '花園日誌')}」的文章正在發芽中。</p>`}
-      </div>
-    </div>
-    <div class="back actions"><button class="btn small" type="button" data-back>← 返回花園地圖</button><button class="btn small soft" type="button" data-share>複製這個角落的連結</button></div>`;
+    <div><div class="g-head">${iconSVG(z.icon)}<div><h3>${esc(z.name)}</h3><p>${esc(z.themes.slice(0, 3).join('、'))}</p></div></div><p>${esc(z.intro)}</p>
+      <p class="over">可以一起走的課程</p><ul class="lines">${related.map(p => `<li><a href="courses.html#program-${esc(p.id)}"><b>${esc(p.name)}</b><span>${p.status === 'open' && p.price ? esc(p.price) : '籌備中'}</span></a></li>`).join('')}${z.shop ? '<li><a href="candles.html"><b>蘊心燭</b><span>150 元起</span></a></li>' : ''}</ul></div>
+    <div class="zone-do"><p class="over">帶走一個小練習</p><h3>${esc(z.practice.title)}</h3><ol>${z.practice.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="row"><button class="btn main" type="button" data-water>做完了，去澆水</button><button class="btn" type="button" data-back>回到地圖</button></div></div>`;
   panel.hidden = false;
+  // 網址會變成這個角落的連結，可以直接複製去貼 IG
   try { history.replaceState(null, '', `#zone-${id}`); } catch {}
   if (scroll) { panel.focus({ preventScroll: true }); panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
 }
@@ -189,32 +133,25 @@ panel.addEventListener('click', e => {
   if (e.target.closest('[data-back]')) {
     const id = openId;
     panel.hidden = true; openId = null;
-    for (const b of document.querySelectorAll('[aria-controls="zone-panel"]')) b.setAttribute('aria-expanded', 'false');
+    markZone(null);
     try { history.replaceState(null, '', '#map'); } catch {}
     $('#map').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-    const visible = [...document.querySelectorAll(`[data-zone="${id}"]`)].find(b => b.offsetParent);
-    visible?.focus({ preventScroll: true });
+    zonesEl.querySelector(`[data-zone="${id}"]`)?.focus({ preventScroll: true });
     return;
   }
   if (e.target.closest('[data-water]')) {
     const z = zones.find(x => x.id === openId);
-    if (z) waterPlant(`${z.name}：${z.practice.title}`);
-    return;
+    if (z) waterAndLook(`${z.name}：${z.practice.title}`);
   }
-  if (e.target.closest('[data-share]')) {
-    // 給 IG 限動、貼文或個人簡介用：打開網站就直接走進這個角落
-    const url = `${location.origin}${location.pathname}#zone-${openId}`;
-    copyText(url).then(ok => toast(ok ? '已複製連結，可以貼到 IG 或傳給朋友' : url));
-    return;
-  }
-  const g = e.target.closest('[data-goto]');
-  if (g) { e.preventDefault(); goToProgram(g.dataset.goto); }
 });
 
-// 課程都放在「課程與服務」頁
-function goToProgram(id) { location.href = `courses.html#program-${id}`; }
+/* 澆水，並走到植物旁邊看它長大 */
+function waterAndLook(what) {
+  $('#my-plant').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(() => waterPlant(what), reduced ? 0 : 700);
+}
 
-/* ── 4. 7 日灌溉護照 ── */
+/* ── 3. 七天養一株植物：7 日灌溉護照 ── */
 const pp = G.passport || { days: [], blessing: '' };
 const seedsEl = $('#seeds');
 const dayPanel = $('#day-panel');
@@ -230,28 +167,26 @@ const daySVG = i => `<svg viewBox="0 0 80 100" aria-hidden="true">
     <path d="M40 70 C26 70 18 58 20 48 C32 50 40 58 40 70Z" fill="${C.sprout}"/><path d="M40 60 C54 58 62 46 60 36 C48 38 40 48 40 60Z" fill="${C.garden}"/></g>
   <g class="stage-flower">${flower(40, 30, 9, petals[i % petals.length])}</g></svg>`;
 
-seedsEl.innerHTML = pp.days.map((d, i) => `<li><button class="day" type="button" data-day="${esc(d.id)}" aria-controls="day-panel">${daySVG(i)}<b>Day ${i + 1}</b><span>${esc(d.name)}</span></button></li>`).join('');
+seedsEl.innerHTML = pp.days.map((d, i) => `<li><button class="day" type="button" data-day="${esc(d.id)}" aria-controls="day-panel">${daySVG(i)}<b>${i + 1}</b><span>${esc(d.name)}</span></button></li>`).join('');
 
 function renderPassport() {
   const n = pp.days.filter(d => ppData.done[d.id]).length;
   const total = pp.days.length;
-  $('#pp-count').textContent = `已灌溉 ${n} / ${total}`;
-  $('#pp-bar').style.width = `${total ? (n / total) * 100 : 0}%`;
-  document.querySelector('.bar').setAttribute('aria-valuenow', String(n));
+
   pp.days.forEach((d, i) => {
     const b = seedsEl.querySelector(`[data-day="${d.id}"]`);
     const done = Boolean(ppData.done[d.id]);
     b.classList.toggle('done', done);
     b.setAttribute('aria-current', String(d.id === activeDay));
-    b.setAttribute('aria-label', `Day ${i + 1} ${d.name}，${done ? '已完成' : '還沒完成'}`);
+    b.setAttribute('aria-label', `第 ${i + 1} 天 ${d.name}，${done ? '已完成' : '還沒完成'}`);
   });
   const i = pp.days.findIndex(d => d.id === activeDay);
   const d = pp.days[i];
   if (d) {
     const done = ppData.done[d.id];
-    dayPanel.innerHTML = `<div class="txt"><p class="eyebrow" style="margin:0">Day ${i + 1}｜${esc(d.name)}</p><p>${esc(d.task)}</p>
+    dayPanel.innerHTML = `<div class="txt"><p class="over">第 ${i + 1} 天・${esc(d.name)}</p><p>${esc(d.task)}</p>
       ${done ? `<p class="note-s" style="margin-top:6px">🌸 已在 ${esc(done)} 完成</p>` : ''}</div>
-      <button class="btn ${done ? '' : 'main'}" type="button" data-toggle="${esc(d.id)}">${done ? '取消完成' : '我完成了這個練習'}</button>`;
+      <button class="btn ${done ? '' : 'main'}" type="button" data-toggle="${esc(d.id)}">${done ? '取消完成' : '做完了，去澆水'}</button>`;
   }
   const allDone = total > 0 && n === total;
   $('#blessing').hidden = !allDone;
@@ -273,14 +208,13 @@ dayPanel.addEventListener('click', e => {
   if (!wasDone) {
     const next = pp.days.find(d => !ppData.done[d.id]);
     const n = pp.days.findIndex(d => d.id === id) + 1;
-    waterPlant(`7 日灌溉護照 Day ${n}｜${pp.days[n - 1]?.name || ''}`, { quiet: true });
+    waterPlant(`7 日灌溉護照 第 ${n} 天｜${pp.days[n - 1]?.name || ''}`, { quiet: true });
     toast(next ? '種子發芽了 🌱 你的植物也喝到一次水' : '七朵花都開了，祝福卡在下面 🌸');
   }
   if (!saved && store.ok === false) toast('這個瀏覽器無法保存紀錄，關掉頁面後會重新開始');
   renderPassport();
   dayPanel.querySelector('[data-toggle]')?.focus();
 });
-if (!store.ok) $('#pp-store').textContent = '這個瀏覽器目前無法保存紀錄（可能是無痕模式），關掉頁面後會重新開始。';
 
 const confirmEl = $('#pp-confirm');
 $('#pp-reset').addEventListener('click', () => { confirmEl.hidden = false; $('#pp-reset').hidden = true; $('#pp-no').focus(); });
@@ -368,15 +302,15 @@ $('#b-share').addEventListener('click', async () => {
   toast(ok ? '已複製祝福文字，可以貼給想分享的人' : '可以用「儲存成圖片」再分享');
 });
 
-/* ── 5. 我的一株植物 ──
+/* ── 我的一株植物 ──
    澆水次數決定生長階段；植物永遠不會枯萎，也沒有懲罰機制。
    名字、紀錄、日記都只存在這個瀏覽器（localStorage），不上傳。 */
-const PL = G.plants || { species: [], stages: [{ min: 0, name: '種子' }], directions: [], welcome: '' };
+const PL = G.plants || { species: [], stages: [{ min: 0, name: '種子' }], welcome: '' };
 const potArt = $('#pot-art');
 const speciesOf = id => PL.species.find(s => s.id === id) || PL.species[0] || { id: 'daisy', name: '植物', shape: 'daisy', petal: C.petal, center: C.sun };
 let plant = store.get(KEYS.plant, null);
 if (!plant || typeof plant !== 'object' || typeof plant.count !== 'number') plant = null;
-const plantFresh = () => ({ name: '', species: PL.species[0]?.id || 'daisy', dir: 0, count: 0, log: [], diary: [], lastVisit: today() });
+const plantFresh = () => ({ name: '', species: PL.species[0]?.id || 'daisy', count: 0, log: [], diary: [], lastVisit: today() });
 const pData = () => plant || (plant = plantFresh());
 const stageIndex = n => PL.stages.reduce((idx, s, i) => (n >= s.min ? i : idx), 0);
 const plantLabel = () => (plant?.name ? `「${plant.name}」` : '你的植物');
@@ -432,12 +366,11 @@ function renderPlant() {
   const p = plant || plantFresh();
   const sp = speciesOf(p.species);
   const st = stageIndex(p.count);
-  potArt.innerHTML = `<svg viewBox="0 0 200 230" role="img" aria-label="${esc(`${sp.name}，${PL.stages[st]?.name || ''}`)}">${plantArt(sp, st)}${canSVG}</svg>`;
+  potArt.innerHTML = `<svg viewBox="${st < 2 ? '0 100 200 130' : '0 0 200 230'}" role="img" aria-label="${esc(`${sp.name}，${PL.stages[st]?.name || ''}`)}">${plantArt(sp, st)}${canSVG}</svg>`;
   $('#plant-title').textContent = p.name ? `${p.name}` : `我的${sp.name}`;
   $('#plant-stage').textContent = PL.stages[st]?.name || '';
   $('#plant-count').textContent = `已灌溉 ${p.count} 次`;
   for (const r of document.querySelectorAll('#plant-species input')) r.checked = r.value === sp.id;
-  for (const r of document.querySelectorAll('#plant-dirs input')) r.checked = Number(r.value) === (p.dir || 0);
   $('#plant-log-n').textContent = p.count;
   $('#plant-log-list').innerHTML = p.log.length
     ? p.log.map(l => `<li><time>${esc(l.at)}</time>${esc(l.what)}</li>`).join('') + (p.count > p.log.length ? `<li class="more">（只顯示最近 ${p.log.length} 次）</li>` : '')
@@ -445,7 +378,6 @@ function renderPlant() {
   $('#diary-list').innerHTML = p.diary.map((d, i) => `<li><time>${esc(d.at)}</time><p>${esc(d.text)}</p><button class="x" type="button" data-del="${i}">刪除</button></li>`).join('');
 }
 $('#plant-species').innerHTML = PL.species.map(s => `<label class="opt"><input type="radio" name="plant-species" value="${esc(s.id)}"><span>${esc(s.name)}<small>${esc(s.note || '')}</small></span></label>`).join('');
-$('#plant-dirs').innerHTML = PL.directions.map((d, i) => `<label class="opt"><input type="radio" name="plant-dir" value="${i}"><span>${esc(d)}</span></label>`).join('');
 $('#plant-name').value = plant?.name || '';
 
 function waterPlant(what, { quiet = false } = {}) {
@@ -467,17 +399,12 @@ function waterPlant(what, { quiet = false } = {}) {
   if (!quiet) toast(ok ? msg : `${msg}（這個瀏覽器無法保存紀錄）`);
   return { msg, grew: after > before };
 }
-$('#plant-water').addEventListener('click', () => {
-  const p = pData();
-  waterPlant(PL.directions[p.dir || 0] || '照顧自己');
-});
 $('#plant-name').addEventListener('input', e => {
   pData().name = e.target.value.trim().slice(0, 12);
   savePlant();
   $('#plant-title').textContent = plant.name || `我的${speciesOf(plant.species).name}`;
 });
 $('#plant-species').addEventListener('change', e => { pData().species = e.target.value; savePlant(); renderPlant(); });
-$('#plant-dirs').addEventListener('change', e => { pData().dir = Number(e.target.value) || 0; savePlant(); });
 const diaryText = $('#diary-text');
 diaryText.addEventListener('input', () => { $('#diary-left').textContent = `還可以寫 ${300 - diaryText.value.length} 字`; });
 $('#diary-save').addEventListener('click', () => {
@@ -520,7 +447,6 @@ $('#plant-yes').addEventListener('click', () => {
   plant = null; store.remove(KEYS.plant);
   $('#plant-name').value = '';
   plantConfirm.hidden = true; $('#plant-reset').hidden = false;
-  $('#plant-welcome').hidden = true;
   renderPlant();
   toast('重新播下一顆種子 🌰');
   $('#plant-name').focus();
@@ -529,8 +455,7 @@ if (!store.ok) $('#plant-store').textContent = '這個瀏覽器目前無法保�
 // 歡迎回來：不管離開多久，植物都還在
 if (plant) {
   if (plant.lastVisit && plant.lastVisit !== today() && PL.welcome) {
-    const w = $('#plant-welcome');
-    w.textContent = PL.welcome; w.hidden = false;
+    $('#week-say').textContent = PL.welcome;
   }
   plant.lastVisit = today(); savePlant();
 }
