@@ -97,9 +97,42 @@ h3{font:700 18px/1.55 var(--serif)}
 .stamp .paw{width:30px;height:30px;opacity:.35;transition:transform .25s}.stamp:hover{background:var(--tint)}
 .stamp[aria-pressed=true]{background:var(--ac);border-style:solid;color:#fff}.stamp[aria-pressed=true] .paw{opacity:1;transform:rotate(-14deg) scale(1.15)}
 .stamp+.pg{margin-top:0;padding-top:0}
+/* 隨身工具 */
+#kit{display:flex;gap:2px;margin-right:auto}#kit button{display:grid;justify-items:center;align-content:center;min-width:74px;min-height:48px;padding:2px 5px;border-radius:12px;font-size:12px;line-height:1.3;white-space:nowrap}#kit .ic{width:26px;height:26px}#kit button:hover{background:#fffcf480}#kit [aria-current]{background:#fffcf4;font-weight:700}
+#top .name{margin-right:14px}
+#bkit{display:none;flex:none;width:52px;height:48px;border-radius:14px;background:#fffcf4;font-size:11px;line-height:1.2;justify-items:center;align-content:center}#bkit .ic{width:26px;height:26px}
+.tools{display:grid;gap:4px 10px}.tool{display:flex;align-items:center;gap:10px;text-align:left;font-size:13px;line-height:1.4;color:var(--soft);min-height:52px;border-radius:12px;padding:2px 4px}.tool:hover{background:#fff8}.tool i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fffcf4}.tool b{display:block;font-size:15px;color:var(--ink)}
+dialog .tools{margin:12px 0}dialog .tool{min-height:62px;font-size:14px}dialog .tool i{width:50px;height:50px;background:#f3ecdb}dialog .tool b{font-size:17px}
+.kit h3 span{font:13px var(--sans);color:var(--soft);margin-left:10px}
+.back{align-self:start;min-height:44px;padding:0 16px;border-radius:22px;background:var(--tint);color:var(--ac);font-weight:700}
+#wkl i{font-style:normal}
+@media(min-width:861px){.kit{padding:8px 12px}.kit .tools{grid-template-columns:repeat(3,1fr);gap:2px 4px}.kit .tool{font-size:12px;gap:7px;padding:2px}.kit .tool i{width:36px;height:36px}.kit .tool b{font-size:14px}}
+@media(min-width:861px) and (max-width:1120px){#top .name{display:none}#kit button{min-width:60px;padding:2px}}
+@media(max-width:860px){#kit{display:none}#bkit{display:grid}#top .name{margin-right:auto}}
+@media(max-width:480px){#wkl i{display:none}}
+/* 會動的故事場景 */
+.scn{position:relative;flex:none;height:146px;margin:-34px -44px 4px;overflow:hidden;border-radius:10px 0 0 0}
+.art{position:relative;width:100%;aspect-ratio:1100/723;transform:translateY(var(--up))}.art.tall{aspect-ratio:1100/819}.art>img{width:100%;height:100%;object-fit:cover;display:block}.art>i,.mailbox{position:absolute}
+.scn .back{position:absolute;left:14px;top:12px;background:#fffcf4;box-shadow:0 1px 6px #3b4a3440}
+.steam{width:5%;aspect-ratio:1;border-radius:50%;background:#fff;filter:blur(6px);opacity:0;animation:steam 3.3s linear infinite}@keyframes steam{0%{opacity:0;transform:translateY(20%) scale(.6)}30%{opacity:.6}100%{opacity:0;transform:translate(30%,-330%) scale(1.9)}}
+.fire{aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#ffcf6bb0,#ff9a3c50 40%,#0000 70%);mix-blend-mode:screen;animation:fire 1.7s ease-in-out infinite}@keyframes fire{0%,100%{opacity:.65;transform:scale(1)}30%{opacity:1;transform:scale(1.09)}55%{opacity:.7;transform:scale(.97)}80%{opacity:.95;transform:scale(1.05)}}
+.spark{width:4%;aspect-ratio:1;background:#fff3b8;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);animation:spark 3s ease-in-out infinite}@keyframes spark{0%,55%,100%{opacity:0;transform:scale(.2)}28%{opacity:1;transform:scale(1.2) rotate(30deg)}}
+.fly2{width:1.5%;min-width:6px;aspect-ratio:1;border-radius:50%;background:#fff2a0;box-shadow:0 0 9px 4px #ffe06a90;animation:fly2 8s ease-in-out infinite}@keyframes fly2{0%,100%{opacity:.1;transform:none}25%{opacity:1;transform:translate(26px,-22px)}50%{opacity:.35;transform:translate(48px,6px)}75%{opacity:1;transform:translate(14px,20px)}}
+.leaf2{top:-8%;width:3%;min-width:11px;aspect-ratio:3/4;border-radius:85% 8%;animation:leaf2 7s linear infinite}@keyframes leaf2{to{top:108%;transform:translateX(70px) rotate(560deg)}}
+.mailbox{right:5%;bottom:10%;width:19%;overflow:visible}.scn .mailbox{bottom:53%;width:10.5%}.mail{animation:mail 4s ease-in infinite}@keyframes mail{0%{opacity:0;transform:translate(-70px,-46px) rotate(-22deg)}18%{opacity:1}42%{transform:translate(0,-26px)}62%,100%{transform:translate(0,46px)}}.flag{transform-origin:100px 84px;animation:flag 4s infinite}@keyframes flag{0%,58%{transform:rotate(80deg)}68%,94%{transform:none}100%{transform:rotate(80deg)}}
+#enter{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:8px;background:#3b4a34f0;color:#fff;text-align:center;cursor:pointer;padding:16px;animation:fadein .2s}#enter h2{color:#fff;margin-top:12px}
+.door{width:min(580px,88vw);max-height:62vh;overflow:hidden;border-radius:24px;border:6px solid #fffcf4;animation:door .8s cubic-bezier(.2,1,.4,1)}.door .art{transform:none}@keyframes door{from{clip-path:circle(0 at 50% 60%);transform:scale(.85)}to{clip-path:circle(75% at 50% 50%);transform:none}}
+#enter.bye{opacity:0;transition:opacity .4s;pointer-events:none}#enter.bye .door{transform:scale(1.25);transition:transform .4s}
+#kit button:hover .ic{animation:hop .5s}@keyframes hop{40%{transform:translateY(-4px) rotate(-8deg)}70%{transform:rotate(5deg)}}
+.tool img{flex:none;width:76px;height:62px;border-radius:12px;object-fit:cover}.tool em{font-style:normal;color:#58764f;display:block;font-size:13px}dialog{max-height:calc(100dvh - 24px);overflow-y:auto}dialog .tools{gap:8px}
+.rev{display:flex;align-items:center;gap:16px;margin-bottom:8px}.rev img{width:104px}dialog section{border-top:1px solid var(--line);padding:10px 0}dialog section .lk{font-weight:700;color:#58764f}.picked{font-size:15px}dialog .echo{font-size:18px;margin-bottom:6px}
+.chest button:not(.got) img{filter:grayscale(1);opacity:.4}
+@media(max-width:960px) and (min-width:861px){.scn{margin-inline:-30px}}
+@media(max-width:860px){.scn{margin:-24px -22px 4px;height:auto;aspect-ratio:1100/560;border-radius:10px 10px 0 0}}
+@media(prefers-reduced-motion:reduce){.art>i,.art *,#kit .ic{animation:none!important}.steam,.leaf2,.spark{display:none}}
 /* 解鎖寶藏 */
 .fin{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}.fin .stamp{margin:0 0 0 auto}.fin+.pg{margin-top:0;padding-top:0}
-.treas{display:flex;align-items:center;gap:8px;font-size:14px;text-align:left}.treas .ic{width:44px;height:40px}.lock .ic,.mst:not(.got) .ic{filter:grayscale(1);opacity:.38}
+.treas{display:flex;align-items:center;gap:8px;font-size:14px;text-align:left}.treas .ic{width:44px;height:40px}.lock .ic,.gemb:not(.got) .ic{filter:grayscale(1);opacity:.38}
 .un{animation:glow 1.6s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 7px var(--tint)}}
 .land .ic{animation:land .7s ease-out}.land{border-radius:12px;box-shadow:0 0 0 3px var(--ac)}@keyframes land{0%{transform:scale(1)}35%{transform:scale(1.55) rotate(-9deg)}70%{transform:scale(.92)}100%{transform:none}}
 #unlock{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:20px;background:#3b4a34e6;outline:0;overflow:hidden;animation:fadein .3s}@keyframes fadein{from{opacity:0}}
@@ -116,8 +149,8 @@ h3{font:700 18px/1.55 var(--serif)}
 @media(prefers-reduced-motion:reduce){.un,.land .ic,.rays,#unlock{animation:none!important}.scene *{transition:none!important}}
 .mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .qh{color:var(--ac);margin-top:4px}.qh span{font:14px var(--sans);color:var(--soft);margin-left:10px}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--tint);border-radius:14px;padding:6px 10px}
-.mst{display:flex;gap:8px;align-items:center;text-align:left;font-size:14px;line-height:1.35;min-height:48px}.mst b{display:block;color:var(--ac)}.mst .ic{width:44px;height:40px}.mst:hover span{text-decoration:underline}
+.mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--tint);border-radius:14px;padding:6px 10px}
+.mst{display:flex;gap:8px;align-items:center;text-align:left;font-size:14px;line-height:1.35;min-height:48px}.mst b{display:block;color:var(--ac)}.gemb{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:12px}.gemb .ic{width:44px;height:40px}.gemb.got:hover .ic{transform:scale(1.15) rotate(-6deg)}.mst:hover span{text-decoration:underline}
 .wks{display:flex;gap:5px}.wks button{position:relative;width:44px;height:44px;border-radius:50%;background:#fffcf4;border:1.5px solid var(--ac);color:var(--ac);font-weight:700}
 .wks button:hover{background:#fff;transform:scale(1.08)}.wks .done{background:var(--ac);color:#fff}.wks .face{position:absolute;right:-7px;top:-13px;width:26px;height:26px}
 #wk{flex:1;max-width:760px;margin:auto;min-height:48px;display:grid;gap:6px;align-content:center;padding:0 8px}
@@ -173,9 +206,9 @@ dialog .list button{width:100%;text-align:left;min-height:48px;border-bottom:1px
  .pic{width:calc(100% + 44px);margin:-24px -22px 6px}.L>.pic{border-radius:10px 10px 0 0}
  h2{font-size:27px}.gift{width:84px}.L .pg{display:none}.bar{padding-inline:10px}
  #book.cover .page{border-radius:6px 14px 14px 6px;min-height:calc(100dvh - 150px);padding:24px 26px}}
-@media(max-width:480px){.mrow{padding:6px 7px;gap:4px}.mst{font-size:13px;gap:4px}.mst .ic{width:32px}.wks{gap:3px}.wks button{width:38px;height:44px;border-radius:14px}#wkb{gap:1px}.list.two{grid-template-columns:1fr}.bar .name{display:none}#top{justify-content:space-between}.b{padding:0 12px}.grid2{grid-template-columns:1fr}.chest img{width:64px}}
+@media(max-width:480px){.mrow{padding:6px 7px;gap:4px}.mst{font-size:13px;gap:4px}.gemb{min-width:36px}.gemb .ic{width:34px}.wks{gap:3px}.wks button{width:38px;height:44px;border-radius:14px}#wkb{gap:1px}.list.two{grid-template-columns:1fr}.bar .name{display:none}#top{justify-content:space-between}.b{padding:0 12px}.grid2{grid-template-columns:1fr}.chest img{width:64px}}
 @media(prefers-reduced-motion:reduce){.ic{transition:none!important}.leaf{transition:none}}
-@media print{.mst .ic{filter:none!important;opacity:1!important}#tip{display:none!important}@page{size:A5;margin:0}html,body{height:auto;overflow:visible;background:#fff;display:block}
+@media print{.kit{display:none!important}.chest img{filter:none!important;opacity:1!important}.gemb .ic{filter:none!important;opacity:1!important}#tip{display:none!important}@page{size:A5;margin:0}html,body{height:auto;overflow:visible;background:#fff;display:block}
  body>*:not(#print){display:none!important}#print{display:block}
  .page,.page.L,.page.R{display:flex;height:auto;min-height:209mm;overflow:visible;background:#fff;border:0;border-radius:0;break-after:page;padding:10mm 11mm;font-size:12px;gap:8px}
  .pic{width:calc(100% + 22mm);margin:-10mm -11mm 2mm}h2{font-size:22px}h3{font-size:14px}.story,.bear,.rab{font-size:13px}.w textarea{font-size:14px}
@@ -185,6 +218,7 @@ dialog .list button{width:100%;text-align:left;min-height:48px;border-bottom:1px
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <header class="bar" id="top"><span class="name">2027 與自己同行</span>
+<div id="kit" role="group" aria-label="旅人的隨身工具"></div>
  <button class="b" id="bmap">52 週地圖</button>
  <div class="seg" role="group" aria-label="書寫方式"><button class="b on" id="mtype" aria-pressed="true">打字</button><button class="b" id="mink" aria-pressed="false">手寫</button></div>
  <button class="b" id="bmenu">更多</button></header>
@@ -192,7 +226,7 @@ dialog .list button{width:100%;text-align:left;min-height:48px;border-bottom:1px
 
 <div id="tip" role="status" hidden></div>
 <main id="stage"><div id="book"><p style="padding:32px;line-height:1.8">如果一直停在這裡，表示現在這個程式只能預覽。<br>電腦請用 Chrome 或 Edge 打開；手機請改用手札的網址。</p></div></main>
-<nav class="bar" id="nav" aria-label="翻頁"><button class="go" id="prev" aria-label="上一頁">‹</button><button id="wk" aria-label="打開 52 週地圖"><span id="wkl"></span><span id="wkb" aria-hidden="true"></span></button><button class="go" id="next" aria-label="下一頁">›</button></nav>
+<nav class="bar" id="nav" aria-label="翻頁"><button class="go" id="prev" aria-label="上一頁">‹</button><button id="wk" aria-label="打開 52 週地圖"><span id="wkl"></span><span id="wkb" aria-hidden="true"></span></button><button id="bkit" aria-label="旅人的隨身工具"></button><button class="go" id="next" aria-label="下一頁">›</button></nav>
 <div id="toast" role="status" hidden></div>
 <dialog id="menu"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <div id="print"></div>
@@ -400,10 +434,21 @@ const paw='<svg class="paw" viewBox="0 0 32 32" aria-hidden="true" fill="current
 const corner=u=>{const k=WN[u];return `<div class="wk">${WK[k-1].ic}<b>${pad(k)}</b><span>/ 52</span><em>${span(k)}</em></div>`};
 const stampText=(k,on)=>on?`第 ${k} 週，走過了`:'寫好了，蓋一個小熊腳印';
 const stamp=u=>{const k=WN[u],id=WK[k-1].p+'ok';return `<button type="button" class="stamp" data-ok="${id}" data-k="${k}" aria-pressed="${!!get(id)}">${paw}<span>${stampText(k,get(id))}</span></button>`};
+/* 旅人的隨身工具：每一頁都點得到，用完可以回到剛才那一頁 */
+const TOOLS=[
+ ['chest','年度寶箱','收藏一路上的自己',sv('<path fill="#c98f5a" d="M4 14c0-5 3-8 7-8h10c4 0 7 3 7 8z"/><path fill="#d9a36c" d="M4 14h24v12H4z"/><path fill="#f8dc8d" d="M13 12h6v5c0 4-6 4-6 0z"/><path d="M8.500 21v.8M23.500 21v.8"/>')],
+ ['letter','給自己的信','留下想對自己說的話',sv('<path fill="#fff6df" d="M4 8h24v17H4z"/><path d="M4 9l12 9 12-9"/><path fill="#e79a94" stroke="none" d="M22 17c-1.300-2.600-5-1.300-3.800 1.600L22 22.500l3.800-3.900C27 15.700 23.300 14.400 22 17z"/>')],
+ ['help','旅途補給站','累了，就停下來照顧自己',ICON.rest],
+ ['support','我的支持資源','找到可以依靠的人與方法',ICON.pack],
+ ['note','日常紙條','隨時記錄此刻的生活',sv('<path fill="#fff6df" d="M6 4h17v24H6z"/><path d="M10 10h9M10 15h9M10 20h4"/><path fill="#f8dc8d" d="M26.500 13l2.500 2.500L19.500 25l-3.500 1 1-3.500z"/>')],
+ ['again','重新出發','不必補進度，今天就能開始',ICON.tryit]];
+const TOOL=Object.fromEntries(TOOLS.map(t=>[t[0],t]));let back='';
+const toolList=big=>TOOLS.map(([u,t,d,ic])=>`<button type="button" class="tool" data-go="${u}">${big?`<img src="${img(PLACE[u][1])}" alt="">`:`<i>${ic}</i>`}<span><b>${t}</b>${big?`<em>${PLACE[u][0]}</em>`:''}${d}</span></button>`).join('');
+const backBtn=u=>{if(!TOOL[u.id]||!back)return '';return `<button type="button" class="back noprint" data-go="${back}">‹ 回到${WN[back]?`第 ${WN[back]} 週`:back==='map'?'地圖':'剛才那一頁'}</button>`};
 /* 每個月最後一週，蓋上腳印就能解鎖那個月的寶藏（收過的記在 m月份.got） */
 const got=n=>!!get(`m${n}.got`),gotAll=()=>MONTHS.filter((_,i)=>got(i+1)).length;
 const lastOf=n=>n%3?`m${n}-4`:'q'+n/3;
-const slotIn=n=>{const g=MONTHS[n-1].gift;return got(n)?`<button type="button" class="lk treas" data-go="map">${gem(n)}<span>${g}，已收進地圖</span></button>`:get(WK[WN[lastOf(n)]-1].p+'ok')?`<button type="button" class="cta un" data-un="${n}">解鎖本月寶藏：${g}</button>`:`<span class="treas sub lock">${gem(n)}<span>蓋上腳印，解鎖本月寶藏</span></span>`};
+const slotIn=n=>{const g=MONTHS[n-1].gift;return got(n)?`<button type="button" class="lk treas" data-gem="${n}">${gem(n)}<span>${g}，回顧這個月</span></button>`:get(WK[WN[lastOf(n)]-1].p+'ok')?`<button type="button" class="cta un" data-un="${n}">解鎖本月寶藏：${g}</button>`:`<span class="treas sub lock">${gem(n)}<span>蓋上腳印，解鎖本月寶藏</span></span>`};
 const fin=u=>{const w=WK[WN[u]-1];return lastOf(w.n)===u?`<div class="fin"><div class="slot noprint" data-slot="${w.n}">${slotIn(w.n)}</div>${stamp(u)}</div>`:stamp(u)};
 const more='<p class="more"><span>有餘裕，再往下寫</span></p>';
 
@@ -432,32 +477,35 @@ add('st5',0,()=>kick('多準備一點　指南針',date('st5.d'))+`<h2>我想往
  ()=>W('st5.dir','我的 2027 生活方向',{h:'例如：找到穩定的節奏、保護自己的休息、培養喜歡的技能。',n:4})+W('st5.need','這個方向，需要哪些現實條件？',{h:'時間、金錢、體力、重要的責任、別人的幫忙。',n:4})+W('st5.step','接下來七天，我願意走的一小步',{h:'例如：整理行程、約一個能幫忙的人，或排一段自己喜歡的時間。',n:3}));
 add('st6',0,()=>kick('多準備一點　地圖',date('st6.d'))+`<h2>這一年，我想慢慢靠近……</h2>${bear('小熊用鉛筆畫地圖，因為牠知道之後還會改。')}<p>選一到三個生活角落寫就好。維持和休養，也是方向。</p>${W('st6.first','最想優先照顧的方向',{h:'它需要什麼條件？哪些安排要先讓出位置？',n:4})}<p>不用全部填完才出發。有一條走得動的路，就夠了。</p>${rab('地圖畫完了，可以走了嗎？我鞋帶都綁好了。')}`,
  ()=>W('st6.body','身體與休息',{h:'我希望過怎樣的日常？',n:3})+W('st6.rel','關係與支持',{h:'我想和哪些人、哪些事保持連結？',n:3})+W('st6.work','工作、學習或創作',{h:'我想靠近、探索或維持什麼？',n:3})+W('st6.home','生活空間與自由時間',{h:'我想留給自己什麼？',n:3}));
-const rows=a=>a.map(i=>{const m=MONTHS[i],n=i+1,S=SEASONS[i/3|0];return (i%3?'':`<h3 class="${S.c} qh">${S.k}<span>${S.s}</span></h3>`)+`<div class="mrow ${S.c}"><button type="button" class="mst ${got(n)?'got':''}" data-go="m${n}" aria-label="${m.name}：${m.title}（${got(n)?'已收集'+m.gift:'寶藏還沒解鎖'}）">${gem(n)}<span><b>${m.name}</b>${m.title}</span></button><div class="wks">${WK.map((w,k)=>w.n!==n?'':`<button type="button" class="${done(w.p)?'done':''}" data-go="${w.u}" title="${esc(w.t)}" aria-label="第 ${k+1} 週：${esc(w.t)}${done(w.p)?'（走過了）':''}">${k+1}${get('pos')===w.u?'<i class="face be"></i>':''}</button>`).join('')}</div></div>`}).join('');
+const rows=a=>a.map(i=>{const m=MONTHS[i],n=i+1,S=SEASONS[i/3|0];return (i%3?'':`<h3 class="${S.c} qh">${S.k}<span>${S.s}</span></h3>`)+`<div class="mrow ${S.c}"><button type="button" class="gemb ${got(n)?'got':''}" data-gem="${n}" aria-label="${got(n)?`回顧${m.name}的寶藏：${m.gift}`:`${m.name}的寶藏還沒解鎖`}">${gem(n)}</button><button type="button" class="mst" data-go="m${n}"><span><b>${m.name}</b>${m.title}</span></button><div class="wks">${WK.map((w,k)=>w.n!==n?'':`<button type="button" class="${done(w.p)?'done':''}" data-go="${w.u}" title="${esc(w.t)}" aria-label="第 ${k+1} 週：${esc(w.t)}${done(w.p)?'（走過了）':''}">${k+1}${get('pos')===w.u?'<i class="face be"></i>':''}</button>`).join('')}</div></div>`}).join('');
 add('map',0,()=>{const c=WK.filter(w=>done(w.p)).length,k=nowWeek();return `<h2>52 週練習地圖</h2><div class="mhead"><p class="sub">${c?`已經走過 ${c} 週。`:'一週一個練習，照著數字走就好。'}<br>寶藏 ${gotAll()} / 12</p><button type="button" class="cta noprint" data-go="${WK[k-1].u}">寫這一週：第 ${k} 週</button></div>${rows([0,1,2,3,4,5])}`},
- ()=>rows([6,7,8,9,10,11])+`<div class="card"><p>${[['chest','年度寶箱'],['letter','給自己的信'],['help','旅途補給站'],['gear','多準備一點'],['note','日常紙條']].map(x=>lk(x[0],x[1])).join('　')}</p></div>`);
+ ()=>rows([6,7,8,9,10,11])+`<div class="card kit"><h3>旅人的隨身工具<span>不必按照順序，任何時候都可以用。</span></h3><div class="tools">${toolList()}</div></div>`);
 MONTHS.forEach((m,i)=>{const n=i+1,s=1+(i/3|0),S=SEASONS[s-1],M='m'+n,k0=WN[M+'-1'];
  add(M,n,()=>pic(M+'.jpg')+kick(`${m.name}的故事　${S.k}・${m.theme}`)+`<h2>${m.title}</h2><p class="sub">${m.sub}</p>${ps(m.s1,'story')}`,
  ()=>`<div class="tale">${ps(m.s2,'story')}</div><div class="card title"><div><h3>小熊的旅遊筆記</h3><p style="font:17px/1.7 var(--hand)">${m.note}</p><p class="sub">這個月的小收藏：${m.gift}</p></div><img class="gift" src="${img('g'+n+'.png')}" alt="${m.gift}"></div><button type="button" class="cta noprint" data-go="${M}-1">開始第 ${k0} 週的練習</button>`);
  m.e.forEach((e,j)=>{const id=`${M}.${j+1}`,u=`${M}-${j+1}`;
   add(u,n,()=>(j===3?pic(M+'.jpg','low'):'')+corner(u)+`<div class="title"><h2>${e.t}</h2>${j===3?`<img class="gift" src="${img('g'+n+'.png')}" alt="">`:''}</div>${bear(e.b)}${ps(e.p)}${e.anchor?`<div class="card"><h3>年初的心錨</h3>${echo('st1.anchor')}</div>`:''}${e.a?chips(id+'.a',e.a,e.o,e.m):''}${rab(e.r)}`,
   ()=>kick('這一週，寫這一題就好',date(id+'.d'))+W(id+'.q',e.q,{h:e.h,n:e.f?4:5})+(e.g?`<div class="card">${W(id+'.g',e.g,{h:`${m.gift}・我的收藏。一到三個詞、一個符號，或一段話。`,n:2})}</div>`:'')+(e.f||e.x?more:'')+(e.f||[]).map((f,k)=>W(id+'.f'+k,f,{n:2,opt:1})).join('')+(e.x?W(id+'.x',e.x,{opt:1,n:2}):'')+(e.n?`<p class="warn">${e.n}</p>`:'')+fin(u))});
- add(M+'-s',13,()=>kick(`旅途補給站　${m.theme}`)+`<h2>${m.s.t}</h2><p class="story">${m.s.p}</p>${m.s.n?`<p class="card">${m.s.n}</p>`:''}<p class="sub">挑一件有幫助的就好，不挑也可以。</p><p>${lk('help','回補給站列表')}</p>${rab('補給站沒有打烊時間，什麼時候來都行。')}`,
+ add(M+'-s',13,()=>kick(`旅途補給站　${m.theme}`)+`<h2>${m.s.t}</h2><p class="story">${m.s.p}</p>${m.s.n?`<p class="card">${m.s.n}</p>`:''}<p class="sub">挑一件有幫助的就好，不挑也可以。</p><p>${lk('help','回旅途補給站')}</p>${rab('補給站沒有打烊時間，什麼時候來都行。')}`,
   ()=>m.s.i.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')+W(M+'.s.q',m.s.q,{n:5})+`<p class="warn">不想探索也沒關係。如果哪個練習讓你不舒服，就停下來，做點熟悉的事，或尋求合適的支持。</p>`);
  if(n%3===0){const q=n/3,Q=QUARTERS[q-1];
   add('q'+q,n,()=>corner('q'+q)+kick(`第${'一二三四'[q-1]}季　${S.k}・行囊整理週`)+`<h2>${Q.t}</h2>${bear(Q.b)}<p>這週不學新的，回頭看看就好，不是算成績。</p><div class="card"><h3>還記得我為什麼出發嗎？</h3>${echo('st1.anchor')}</div>${chips(`q${q}.a`,'接下來這段路，我想……',['維持','休養','探索','開創','還不知道'])}`,
   ()=>kick('這一週，寫這一題就好',date(`q${q}.d`))+W(`q${q}.q`,Q.q,{n:4})+more+W(`q${q}.anchor`,'這句心錨，現在還適合我嗎？',{n:2,opt:1})+W(`q${q}.next`,'接下來想保留、改小、暫停或開始什麼？',{h:'時間、心力、金錢、身體和現實的責任，都一起算進去。',n:3,opt:1})+fin('q'+q));
   add('r'+q,n,()=>pic(`r${q}.jpg`)+kick(`第 ${q*13} 週之後　中場休息`)+`<h2>${Q.rt}</h2><p class="story">${Q.rl}</p>${rab(Q.rr)}`,()=>`<p class="sub">這頁可以只是翻過、停一下、塗塗畫畫，或什麼都不做。</p>`+W(`r${q}.free`,'',{blank:1,n:14}))}
 });
-add('chest',13,()=>kick('終章　年度寶箱')+`<h2>我這一年收集到的寶藏</h2>${bear('小熊打開寶箱，每一件都還記得是在哪裡撿到的。')}<p>每個月最後一個練習寫下的收藏，會自動出現在這裡。空著的格子不用補，那個月你也在好好生活。</p>${W('chest.three','最想繼續帶著走的三樣寶藏',{n:4})}${rab('空格子也很好，裝得下空氣。')}`,
- ()=>`<div class="chest">${MONTHS.map((m,i)=>`<button type="button" class="s${1+(i/3|0)}" data-go="m${i+1}-4"><img src="${img('g'+(i+1)+'.png')}" alt=""><b>${m.name}　${m.gift}</b>${echo(`m${i+1}.4.g`)}</button>`).join('')}</div>`);
-add('letter',13,()=>kick('終章　寫給自己的信',date('letter.d'))+`<h2>親愛的自己：</h2>${bear('壁爐很暖，小熊把紙攤平，寫下第一個字。')}<p>可以寫一段回顧、一件還想做的事，或一句真心的話。</p>${W('letter.next','下一次出發，我想提醒你……',{n:5})}${W('letter.name','你的同行者',{n:1})}<p class="story">不管走了多遠，謝謝你願意一路陪著自己。</p>`,
+add('chest',13,()=>kick('珍藏的小屋　年度寶箱')+`<h2>我這一年收集到的寶藏</h2>${bear('小熊打開寶箱，每一件都還記得是在哪裡撿到的。')}<p>每個月寫下的收藏會出現在這裡。點一下寶藏，可以回顧那個月寫過的內容。空著的格子不用補。</p>${W('chest.three','最想繼續帶著走的三樣寶藏',{n:2})}${rab('空格子也很好，裝得下空氣。')}`,
+ ()=>`<div class="chest">${MONTHS.map((m,i)=>`<button type="button" class="s${1+(i/3|0)} ${got(i+1)?'got':''}" data-gem="${i+1}"><img src="${img('g'+(i+1)+'.png')}" alt=""><b>${m.name}　${m.gift}</b>${echo(`m${i+1}.4.g`)}</button>`).join('')}</div>`);
+add('letter',13,()=>kick('壁爐旁的位子　給自己的信',date('letter.d'))+`<h2>親愛的自己：</h2>${bear('壁爐很暖，小熊把紙攤平，寫下第一個字。')}<p>可以寫一段回顧、一件還想做的事，或一句真心的話。</p>${W('letter.next','下一次出發，我想提醒你……',{n:2})}${W('letter.name','你的同行者',{n:1})}<p class="story">不管走了多遠，謝謝你願意一路陪著自己。</p>`,
  ()=>W('letter.body','這一年，謝謝你……',{n:16}));
-add('again',13,()=>kick('中途回來　重新出發站',date('again.d'))+`<h2>好久不見！</h2><p class="say">「我們沒有點名啦。」</p><p class="story">小兔挪了挪位置，小熊遞來一杯水。先坐一下。</p><p class="story">以前的頁面不用補，今天就是新的起點。</p><p>${lk('map','回 52 週地圖')}　${lk('help','找旅途補給')}　${lk('note','寫一張日常紙條')}</p>`,
+add('again',13,()=>kick('森林路口　重新出發',date('again.d'))+`<h2>好久不見！</h2><p class="say">「我們沒有點名啦。」</p><p class="story">小兔挪了挪位置，小熊遞來一杯水。先坐一下。</p><p class="story">以前的頁面不用補，今天就是新的起點。</p><p>${lk('map','回 52 週地圖')}　${lk('help','找旅途補給')}　${lk('note','寫一張日常紙條')}</p>`,
  ()=>W('again.how','最近的我過得怎麼樣？',{h:'一種感覺、生活的樣子，或最近發生的一件事。',n:4})+W('again.need','現在，我最需要什麼？',{h:'例如：休息、有人聽我說、空出一段時間，或實際的幫忙。',n:4})+W('again.do','接下來，我想陪自己做哪一件小事？',{h:'很小就好，適合現在的自己。',n:3}));
-add('help',13,()=>kick('選做　旅途補給站')+`<h2>需要的時候，來坐一下</h2><p>生活有變動的時候，回來找已經找到過的東西。這些頁面可以反覆使用，也可以和信任的人一起聊。</p><div class="grid2">`+[['認識自己的需要',0],['支持與休息',3],['行動、關係與選擇',6],['珍惜、取捨與整合',9]].map(([t,k],i)=>`<div class="s${i+1}"><h3>${t}</h3><div class="list">${[0,1,2].map(j=>lk(`m${k+j+1}-s`,`${MONTHS[k+j].name}　${MONTHS[k+j].s.t}`)).join('')}</div></div>`).join('')+'</div>',
+const supply=a=>a.map(([t,k])=>`<div class="s${k/3+1}"><h3>${t}</h3><div class="list">${[0,1,2].map(j=>lk(`m${k+j+1}-s`,`${MONTHS[k+j].name}　${MONTHS[k+j].s.t}`)).join('')}</div></div>`).join('');
+add('help',13,()=>kick('森林茶屋　旅途補給站')+`<h2>需要的時候，來坐一下</h2><p>累了，就停下來照顧自己。看哪一個標題最像現在的你，點進去就好，不用照順序。</p><div class="grid2">`+supply([['認識自己的需要',0],['支持與休息',3]])+'</div>',
+ ()=>supply([['行動、關係與選擇',6],['珍惜、取捨與整合',9]])+`<div class="card"><h3>想先整理一下行李？</h3><p>這幾頁也是選做，什麼時候寫都可以。</p><p>${[['gear','旅行裝備'],['st2','相簿'],['st3','行囊'],['st4','容量'],['st5','指南針'],['st6','地圖']].map(x=>lk(x[0],x[1])).join('　')}</p></div>`);
+add('support',13,()=>kick('亮燈的小路　我的支持資源')+`<h2>可以依靠的人與方法</h2>${bear('小熊把重要的名字寫在小卡上，放進背包最好拿的那一格。')}<p>不舒服的時候，很難臨時想起可以找誰。趁現在還有力氣，先寫下來。</p><p>可以是一個人、一個地方、一項服務，也可以是對你有用的小方法。</p>${rab('需要幫忙的時候，就打開這一頁。')}`,
  ()=>W('help.list','我想留在手邊的資源或聯絡方式',{h:'信任的人、地方、服務，或有用的生活做法。',n:9})+`<p class="warn">本手札是好好療心室的自主生活書寫工具。陪伴概念參考明鏡催眠相關公開文章與學習筆記，為獨立改寫，並非官方教材或催眠引導。</p><p class="warn">這不是心理治療或醫療。如果困擾持續、加重或影響生活，請尋求適合的醫療或心理專業協助。</p><p class="warn">好好療心室　@haohao.healing</p>`);
 let noteI=1;
-add('note',13,()=>{const N=get('notes',1),i=noteI=Math.min(noteI,N);return kick('日常紙條',date(`note${i}.d`))+`<h2>今天，跟自己見個面</h2>${bear('小熊從口袋掏出一張紙條，邊邊有一點餅乾屑。')}<p>哪一天回來都可以，用方便的方式記下此刻。</p>${W(`note${i}.sky`,'今天的天氣（心情）',{n:1})}<div class="noprint title"><button type="button" class="lk" data-note="-1" ${i<2?'hidden':''}>‹ 上一張</button><span class="sub">第 ${i} 張，共 ${N} 張</span><button type="button" class="lk" data-note="1" ${i>=N?'hidden':''}>下一張 ›</button></div><button type="button" class="cta noprint" data-note="new">再拿一張新的紙條</button>${rab('有時候，今天最重要的行程，只是把茶喝完。')}`},
+add('note',13,()=>{const N=get('notes',1),i=noteI=Math.min(noteI,N);return kick('森林郵筒　日常紙條',date(`note${i}.d`))+`<h2>今天，跟自己見個面</h2>${bear('小熊從口袋掏出一張紙條，邊邊有一點餅乾屑。')}<p>突然想說些什麼，就寫一張紙條給自己。不需要完成任何功課。</p>${W(`note${i}.sky`,'今天的天氣（心情）',{n:1})}<div class="noprint title"><button type="button" class="lk" data-note="-1" ${i<2?'hidden':''}>‹ 上一張</button><span class="sub">第 ${i} 張，共 ${N} 張</span><button type="button" class="lk" data-note="1" ${i>=N?'hidden':''}>下一張 ›</button><button type="button" class="cta" data-note="new">拿新的紙條</button></div>${rab('有時候，今天最重要的行程，只是把茶喝完。')}`},
  ()=>W(`note${noteI}.a`,'今天我想記得的事',{n:5})+W(`note${noteI}.b`,'我此刻需要的照顧或支持',{n:4})+W(`note${noteI}.c`,'這週我想留給自己的一點空間',{n:3}));
 /* 選做的準備頁與補給站收到書的最後，主線只剩故事和 52 週 */
 {const isBack=u=>/^(gear|st[2-6]|m\d+-s)$/.test(u.id),b=U.filter(isBack),f=U.filter(u=>!isBack(u));b.forEach(u=>u.tab=13);U.splice(0,U.length,...f,...b)}
@@ -467,7 +515,7 @@ const IX=Object.fromEntries(U.map((u,i)=>[u.id,i]));
 const seasonOf=u=>u.tab>=1&&u.tab<=12?'s'+(1+((u.tab-1)/3|0)):u.tab===13?'s4':'s1';
 function page(i,side){const u=U[i],d=document.createElement('section');d.className=`page ${side} ${seasonOf(u)}`;
  const f=u[side];if(!f){return d}
- d.innerHTML=f()+(i?`<p class="pg">${side==='L'?'好好療心室　2027 與自己同行　'+(i*2):i*2+1}</p>`:'');hydrate(d);return d}
+ d.innerHTML=(side==='L'?scene(u):'')+f()+(i?`<p class="pg">${side==='L'?'好好療心室　2027 與自己同行　'+(i*2):i*2+1}</p>`:'');hydrate(d);return d}
 const line=(p,c)=>{let s='';for(let i=0;i<p.length;i+=2)s+=(i?'L':'M')+(+p[i]||0)+' '+(+p[i+1]||0);if(p.length===2)s+='l.1 0';const e=document.createElementNS(NS,'path');e.setAttribute('d',s);e.setAttribute('stroke',INKS.includes(c)?c:INKS[0]);return e};
 const INKS=['#46362a','#4d7a48','#3a7fa0','#c96f78'];
 const maxY=k=>k.reduce((m,s)=>{for(let i=1;i<s[1].length;i+=2)m=Math.max(m,s[1][i]);return m},0);
@@ -494,10 +542,10 @@ let cur=0,busy=false;const book=$('#book');
 const wide=()=>innerWidth>860,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lay(i){book.className=i?'':'cover';book.replaceChildren(...(i?[page(i,'L'),page(i,'R')]:[page(0,'L')]))}
 function bar(){const u=U[cur],k=WN[u.id];$('#nav').className='bar '+seasonOf(u);
- $('#wkl').textContent=u.id==='map'?'52 週地圖':!cur?'52 個每週練習曲':k?`第 ${k} 週 / 52　${span(k)}`:u.id[0]==='r'?'中場休息':u.tab>0&&u.tab<13?`${MONTHS[u.tab-1].name}的故事`:u.tab===13?(/^(gear|st|m)/.test(u.id)?'選做的補給':'終章'):'出發以前';
+ $('#wkl').innerHTML=TOOL[u.id]?TOOL[u.id][1]:u.id==='map'?'52 週地圖':!cur?'52 個每週練習曲':k?`第 ${k} 週 / 52<i>　${span(k)}</i>`:u.id[0]==='r'?'中場休息':u.tab>0&&u.tab<13?`${MONTHS[u.tab-1].name}的故事`:u.tab===13?(/^(gear|st|m)/.test(u.id)?'選做的補給':'終章'):'出發以前';
  $('#wkb').innerHTML=WK.map((w,i)=>`<i class="s${1+(i/13|0)} ${done(w.p)?'done':''} ${i+1===k?'now':''}"></i>`).join('')}
 $('#wk').onclick=()=>goId('map');
-function chrome(){const u=U[cur];$('#prev').disabled=!cur;$('#next').disabled=cur===U.length-1;if(cur)put('pos',u.id);bar();tip();
+function chrome(){const u=U[cur];$('#prev').disabled=!cur;$('#next').disabled=cur===U.length-1;if(cur&&!TOOL[u.id])put('pos',u.id);document.querySelectorAll('#kit button').forEach(b=>b.dataset.go===u.id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));bar();tip();
  history.replaceState(null,'','#'+u.id)}
 function go(i,force){if(busy||i<0||i>=U.length||(i===cur&&!force))return;document.activeElement?.blur?.();const from=cur,fwd=i>from;cur=i;
  if(!wide()||calm()||!i||!from||force){lay(i);$('#stage').scrollTop=0;chrome();return}
@@ -507,11 +555,42 @@ function go(i,force){if(busy||i<0||i>=U.length||(i===cur&&!force))return;documen
  leaf.style.transform=fwd?'rotateY(0)':'rotateY(-180deg)';leaf.getBoundingClientRect();
  leaf.style.transform=fwd?'rotateY(-180deg)':'rotateY(0)';chrome();
  setTimeout(()=>{busy=false;lay(cur)},790)}
-const goId=id=>{if(id in IX)go(IX[id])};
+const goId=id=>{if(!(id in IX))return;const from=U[cur].id;if(TOOL[id]&&!busy&&!TOOL[from]&&!/^(gear|st[2-6]|m\d+-s)$/.test(from))back=cur?from:'';TOOL[id]&&from!==id&&!seen[id]&&!calm()&&!busy&&!opening?enter(id):go(IX[id])};
+$('#kit').innerHTML=TOOLS.map(([u,t,d,ic])=>`<button type="button" data-go="${u}" title="${d}">${ic}<span>${t}</span></button>`).join('');
+$('#kit').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goId(b.dataset.go)};
+$('#bkit').innerHTML=ICON.pack+'<span>工具</span>';
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#bmap').onclick=()=>goId('map');
 addEventListener('keydown',e=>{if(opening||e.target.closest('input,textarea,dialog')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 addEventListener('hashchange',()=>goId(location.hash.slice(1)));
 let wasWide=wide();addEventListener('resize',()=>{if(wide()!==wasWide){wasWide=wide();$('#stage').scrollTop=0}});
+
+/* 隨身工具的故事場景：[場景名, 插圖, 往上移幾 %, 進場時的一句話, 動態] */
+const some=(c,n,f)=>Array.from({length:n},(_,i)=>`<i class="${c}" style="${f(i)}"></i>`).join('');
+const steam=(x,y)=>some('steam',3,i=>`left:${x+i-1}%;top:${y}%;animation-delay:${-i*1.1}s`);
+const fire=(x,y,w)=>`<i class="fire" style="left:${x}%;top:${y}%;width:${w}%"></i>`;
+const MAILBOX='<svg class="mailbox" viewBox="0 0 120 190" stroke="#5b4636" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#a8743e" d="M52 96h16v90H52z"/><g class="mail"><path fill="#fff6df" d="M34 22h52v34H34z"/><path fill="none" d="M34 23l26 19 26-19"/><path fill="#e79a94" stroke="none" d="M60 47c-3-6-11-3-8 3l8 7 8-7c3-6-5-9-8-3z"/></g><path fill="#7fa572" d="M14 104V74c0-18 14-30 30-30h34c16 0 30 12 30 30v30z"/><path fill="#5b4636" d="M36 66h50v5H36z"/><path class="flag" fill="#e79a94" d="M100 84V52h16v13h-11v19z"/><g fill="#fff6df" stroke="none"><ellipse cx="50" cy="87" rx="3" ry="4"/><ellipse cx="57" cy="82" rx="3" ry="4"/><ellipse cx="65" cy="82" rx="3" ry="4"/><ellipse cx="72" cy="87" rx="3" ry="4"/><path d="M61 88c-5 0-8 5-8 8 0 5 5 3 8 3s8 2 8-3c0-3-3-8-8-8z"/></g></svg>';
+const PLACE={
+ help:['森林茶屋','m12.jpg',6,'累了就進來喝杯茶。',()=>steam(49,32)+steam(67,40)+fire(7,42,34)+fire(84,60,22)],
+ chest:['珍藏的小屋','m11.jpg',10,'小熊把一路收到的東西，都放在這裡。',()=>some('spark',11,i=>`left:${8+i*8.3}%;top:${22+(i*37)%50}%;animation-delay:${-(i*.7)%3}s`)],
+ letter:['壁爐旁的位子','r4.jpg',8,'坐下來，慢慢寫幾句話給自己。',()=>steam(35,46)+steam(51,50)+fire(87,51,40)],
+ support:['亮燈的小路','m4.jpg',12,'天暗的時候，有人陪你提著燈。',()=>fire(50,64,34)+some('fly2',10,i=>`left:${6+i*9.4}%;top:${28+(i*29)%48}%;animation-delay:${-i*.9}s`)],
+ note:['森林郵筒','cover.jpg',12,'想說什麼，就寫一張紙條投進來。',()=>MAILBOX],
+ again:['森林路口','m9.jpg',6,'小熊和小兔還在這裡等你。',()=>some('leaf2',10,i=>`left:${(i*31)%100}%;animation-delay:${-i*1.3}s;animation-duration:${6+i%4}s;background:${['#d9793f','#e0a83e','#c65b3c'][i%3]}`)]};
+const art=id=>{const p=PLACE[id];return `<div class="art ${p[1]==='cover.jpg'?'tall':''}" style="--up:-${p[2]}%" aria-hidden="true"><img src="${img(p[1])}" alt="">${p[4]()}</div>`};
+const scene=u=>PLACE[u.id]?`<div class="scn noprint">${art(u.id)}${backBtn(u)}</div>`:'';
+/* 第一次走進某個場景時，先看一眼小動畫；點一下就跳過 */
+const seen={};
+function enter(id){const p=PLACE[id],o=document.createElement('div');seen[id]=1;opening=true;o.id='enter';o.innerHTML=`<div class="door">${art(id)}</div><h2>${p[0]}</h2><p>${p[3]}</p>`;document.body.append(o);go(IX[id],true);
+ let t;const bye=()=>{clearTimeout(t);removeEventListener('keydown',bye);opening=false;o.classList.add('bye');setTimeout(()=>o.remove(),420)};
+ t=setTimeout(bye,2300);o.onclick=bye;addEventListener('keydown',bye)}
+/* 點寶藏，回顧那個月寫過的內容 */
+function review(n){const m=MONTHS[n-1];if(!got(n))return toast(`走到第 ${WN[lastOf(n)]} 週，蓋上腳印就能解鎖「${m.gift}」`,3500);
+ const pick=(id,l)=>{const a=get(id,[]);return a.length?`<p class="sub">${l}</p><p class="picked">${a.map(x=>esc(x==='其他'?get(id+'o','')||x:x)).join('、')}</p>`:''},say3=(id,l)=>has(id)?`<p class="sub">${l}</p><div class="echo" data-e="${id}"></div>`:'';
+ const parts=WK.filter(w=>w.n===n).map(w=>{const p=w.p;let h='';if(w.u[0]==='q'){const Q=QUARTERS[+w.u[1]-1];h=pick(p+'a','接下來這段路，我想……')+say3(p+'q',Q.q)+say3(p+'anchor','這句心錨，現在還適合我嗎？')+say3(p+'next','接下來想保留、改小、暫停或開始什麼？')}
+  else{const e=m.e[+w.u.split('-')[1]-1];h=(e.a?pick(p+'a',e.a):'')+say3(p+'q',e.q)+(e.g?say3(p+'g',e.g):'')+(e.f||[]).map((f,k)=>say3(p+'f'+k,f)).join('')+(e.x?say3(p+'x',e.x):'')}
+  return h&&`<section><button type="button" class="lk" data-go="${w.u}">第 ${WN[w.u]} 週　${w.t}</button>${h}</section>`}).join('');
+ menu.innerHTML=`<div class="rev"><img src="${img('g'+n+'.png')}" alt=""><div><p class="sub">${m.name}的寶藏</p><h2>${m.gift}</h2></div></div>${parts||'<p>這個月沒有留下文字，也沒關係。那些日子，你也好好走過來了。</p>'}<p class="row" style="margin-top:16px"><button class="cta alt" data-go="m${n}">重看${m.name}的故事</button><button class="cta" data-a="x">收好</button></p>`;
+ menu.querySelectorAll('[data-e]').forEach(fillEcho);if(!menu.open)menu.showModal();menu.scrollTop=0}
 
 /* ---------- 解鎖寶藏：寶箱打開，寶藏飛進地圖 ---------- */
 const LID='<svg viewBox="0 0 220 180" aria-hidden="true" stroke="#5b4636" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="#c98f5a" d="M22 86V66c0-26 20-44 44-44h88c24 0 44 18 44 44v20z"/><path fill="none" stroke="#a8743e" stroke-width="3" d="M34 62c4-16 16-27 34-28h84"/><path fill="#efc970" d="M54 23h18v63H54zM148 23h18v63h-18z"/></svg>',
@@ -532,18 +611,19 @@ async function unlock(n){if(opening||busy)return;opening=true;$("#toast").hidden
   await wait(slow?50:700);go2.focus();await next;
   /* 記下寶藏現在的位置，換到地圖，再飛過去 */
   const a=pic2.getBoundingClientRect();go(IX.map,true);
-  const row=book.querySelector(`.mst[data-go="m${n}"]`),to=row.querySelector('.ic');to.style.visibility='hidden';row.scrollIntoView({block:'center'});await wait(60);
+  const row=book.querySelector(`.gemb[data-gem="${n}"]`),to=row.querySelector('.ic');to.style.visibility='hidden';row.scrollIntoView({block:'center'});await wait(60);
   const b=to.getBoundingClientRect(),f=pic2.cloneNode();f.className='fly';f.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.append(f);
   o.classList.add('bye');
   if(!slow){const k=Math.min(b.width/a.width,b.height/a.height),dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
    const fly=f.animate([{transform:'none'},{transform:`translate(${dx*.35}px,${Math.min(dy*.35,0)-70}px) scale(${(1+k)/1.8}) rotate(-10deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:1150,easing:'ease-in-out',fill:'forwards'});await Promise.race([fly.finished,wait(1800)])}
   f.remove();to.style.visibility='';row.classList.add('land');row.focus({preventScroll:true});
-  const c=gotAll();toast(c===12?'十二件寶藏都收齊了，謝謝你一路陪著自己':`${m.gift}放進地圖了，已經收集 ${c} 件寶藏`,4500);await wait(slow?0:450)
+  const c=gotAll();toast(c===12?'十二件寶藏都收齊了，謝謝你一路陪著自己':`${m.gift}放進地圖了，點它可以回顧這個月`,4500);await wait(slow?0:450)
  }finally{document.querySelectorAll('.fly').forEach(x=>x.remove());o.remove();opening=false}}
 
 /* ---------- 點選與打字 ---------- */
 book.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.go)return goId(t.dataset.go);
+ if(t.dataset.gem)return review(+t.dataset.gem);
  if(t.dataset.un)return unlock(+t.dataset.un);
  if(t.dataset.ok){const on=!get(t.dataset.ok);put(t.dataset.ok,on||null);t.setAttribute('aria-pressed',on);t.lastChild.textContent=stampText(t.dataset.k,on);bar();const sl=t.parentNode.querySelector('[data-slot]');if(sl)sl.innerHTML=slotIn(+sl.dataset.slot);if(on&&canSave&&written()&&Date.now()-meta('saved')>6*DAY){mustSave=true;later.bak=0}tip();return}
  if(t.dataset.today){const d=new Date(),s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;put(t.dataset.today,s);t.previousElementSibling.value=s;return}
@@ -617,7 +697,8 @@ function printing(list){const el=$('#print');el.replaceChildren();for(const i of
  el.querySelectorAll('.page').forEach(p=>{p.style.height='auto'});el.querySelectorAll('[data-w]').forEach(fit);el.style.cssText='';
  Promise.all([...el.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>print())}
 addEventListener('afterprint',()=>$('#print').replaceChildren());
-menu.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+$('#bkit').onclick=()=>{menu.innerHTML=`<h3>旅人的隨身工具</h3><p class="warn">不必按照順序，任何時候都可以用。</p><div class="tools">${toolList(1)}</div><p style="text-align:right"><button class="b" data-a="x">關閉</button></p>`;if(!menu.open)menu.showModal()};
+menu.onclick=e=>{const g=e.target.closest('[data-go]');if(g){menu.close();return goId(g.dataset.go)}const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
  if(a==='x')menu.close();
  if(a==='save'){menu.close();save()}
  if(a==='home')homeHelp();
