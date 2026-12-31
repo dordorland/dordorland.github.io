@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 擋掉所有對外連線：資料只留在這個瀏覽器 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef4e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="朵嶼個案">
+<meta name="format-detection" content="telephone=no">
+<title>朵嶼個案資料庫</title>
+<style>
+:root{
+  --ink:#334933; --soft:#66755f; --line:#dde6d5; --bg:#f7f8f1; --card:#fffefb;
+  --matcha:#5f7f54; --matcha-d:#4d6a44; --leaf:#e3eddb; --water:#d9edf5; --water-ink:#2f5a6b;
+  --pink:#f9e1e3; --pink-ink:#8d4650; --sand:#efece2;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(#eaf2e4,var(--bg) 260px) no-repeat var(--bg);color:var(--ink);
+  font:16px/1.6 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #8fbccd;outline-offset:2px}
+main{max-width:1040px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 18px 110px}
+.tip{background:var(--water);color:var(--water-ink);border-radius:18px;padding:14px 18px;margin:18px 0 0;font-size:15px}
+.tip b{display:block}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:26px;margin:0;line-height:1.3;letter-spacing:.03em}
+header p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;min-height:44px}
+.btn:hover{background:var(--leaf)}
+.main{background:var(--matcha);border-color:var(--matcha);color:#fff;font-weight:600}
+.main:hover{background:var(--matcha-d)}
+.danger{color:var(--pink-ink);border-color:#eac5c9}
+.danger:hover{background:var(--pink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 16px}
+.stat{border:2px solid transparent;border-radius:20px;padding:14px 18px;text-align:left;background:var(--leaf)}
+.stat b{display:block;font-size:32px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat small{display:block;color:var(--soft);font-size:13px;min-height:1.6em}
+.stat.pay{background:var(--pink)} .stat.book{background:var(--water)}
+.stat[aria-pressed=true]{border-color:var(--matcha)}
+.find{display:flex;gap:10px;margin-bottom:12px}
+.find input{flex:1;min-width:0}
+input,select,textarea{border:1px solid #cbd7c2;background:#fff;border-radius:14px;padding:10px 14px;min-height:46px;width:100%}
+.find select{width:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 15px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--matcha);border-color:var(--matcha);color:#fff}
+.count{color:var(--soft);font-size:14px;margin:14px 2px 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:left;
+  display:flex;flex-direction:column;gap:7px;width:100%}
+.card:hover{border-color:#a9c09b;box-shadow:0 4px 16px #5f7f541c}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-size:19px;font-weight:700;line-height:1.35}
+.tag{border-radius:999px;padding:2px 11px;font-size:13px;white-space:nowrap;background:var(--sand);color:#5d5a49}
+.tag.pink{background:var(--pink);color:var(--pink-ink)} .tag.blue{background:var(--water);color:var(--water-ink)}
+.tag.green{background:var(--leaf);color:var(--matcha-d)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.when{font-weight:600}
+.meta{color:var(--soft);font-size:14px}
+.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;padding:48px 20px;background:var(--card);border:1px dashed #c5d4bb;border-radius:24px}
+.empty h2{margin:0 0 6px;font-size:20px}
+.empty p{color:var(--soft);margin:0 auto 18px;max-width:28em}
+.empty .tools{justify-content:center}
+footer{margin-top:26px;color:var(--soft);font-size:14px}
+footer p{margin:4px 0}
+dialog{border:0;border-radius:26px;padding:0;color:var(--ink);background:var(--card);width:min(620px,calc(100vw - 28px));
+  max-height:min(92dvh,900px);box-shadow:0 20px 60px #33493340}
+dialog::backdrop{background:#33493366}
+dialog h2{margin:0;font-size:21px}
+.sheet{padding:24px}
+#edit[open]{display:flex} #edit form{display:flex;flex-direction:column;min-height:0;width:100%}
+#edit .head{padding:22px 24px 10px}
+.fields{padding:6px 24px 18px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.wide{grid-column:1/-1}
+#eTitle:focus{outline:none}
+label{min-width:0;font-size:14px;font-weight:600;display:block}
+label>input,label>select,label>textarea{margin-top:4px;font-weight:400;font-size:16px}
+.hint{font-weight:400;color:var(--soft);font-size:13px;margin:4px 0 0}
+textarea{min-height:84px;resize:vertical;display:block}
+.foot{display:flex;gap:10px;padding:14px 24px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.foot .gap{flex:1}
+.ask p{margin:10px 0 20px;white-space:pre-line}
+.ask .tools{justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;
+  border-radius:18px;padding:12px 20px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+.toast button{background:none;border:0;color:#cfe6c2;font-weight:700;padding:6px;white-space:nowrap}
+@media(max-width:600px){
+  main{padding:calc(20px + env(safe-area-inset-top)) 14px 110px}
+  .stats{gap:8px}.stat{padding:11px 12px;border-radius:16px}.stat b{font-size:26px}.stat small{font-size:12px}
+  .find{flex-wrap:wrap}.find input{flex-basis:100%}.find select{width:100%}
+  #new{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));box-shadow:0 6px 20px #33493355;padding:12px 22px;z-index:2}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .fields{padding:6px 18px 18px}#edit .head{padding:18px 18px 8px}.foot{padding-left:18px;padding-right:18px}
+  .foot .btn{padding:9px 14px}
+  .fields input,.fields select{padding:10px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>朵嶼個案資料庫</h1><p>一次預約記一筆，慢慢來就好</p></div>
+    <div class="tools">
+      <button class="btn" id="imp">匯入 CSV</button>
+      <button class="btn" id="exp">匯出 CSV</button>
+      <button class="btn main" id="new">＋ 新增</button>
+    </div>
+    <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+  </header>
+  <div class="tip" id="tip" hidden></div>
+
+  <section class="stats" aria-label="統計">
+    <button class="stat" id="sAll"><span>總數</span><b></b><small></small></button>
+    <button class="stat pay" id="sPay"><span>未付款</span><b></b><small></small></button>
+    <button class="stat book" id="sBook"><span>待約時間</span><b></b><small></small></button>
+  </section>
+
+  <div class="find">
+    <input type="search" id="q" placeholder="搜尋稱呼、帳號、方案、備註…" aria-label="搜尋">
+    <select id="sort" aria-label="排序">
+      <option value="new">最近新增在前</option>
+      <option value="late">預約時間：新到舊</option>
+      <option value="early">預約時間：舊到新</option>
+    </select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="依付款狀態篩選"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <section class="list" id="list" aria-label="個案列表"></section>
+  <section class="empty" id="empty" hidden></section>
+
+  <footer>
+    <p id="backup"></p>
+    <p>資料只存在這個瀏覽器，不會上傳。換裝置、換瀏覽器或清除瀏覽資料，都會看不到，記得偶爾匯出 CSV 備份。</p>
+  </footer>
+</main>
+
+<dialog id="edit" aria-labelledby="eTitle">
+  <form novalidate>
+    <div class="head"><h2 id="eTitle" tabindex="-1"></h2></div>
+    <div class="fields">
+      <label class="wide">稱呼（必填）<input name="稱呼" autocomplete="off" required></label>
+      <label class="wide">聯絡方式<input name="聯絡方式" autocomplete="off" placeholder="LINE：帳號 或 IG：帳號"></label>
+      <label>來源<select name="來源"></select></label>
+      <label>方案<select name="方案"></select></label>
+      <label class="wide">需求<input name="需求" autocomplete="off" placeholder="一句話就好，例如：想釐清轉職方向"></label>
+      <label>預約日期<input type="date" name="d"></label>
+      <label>開始時間<input type="time" name="t"></label>
+      <label>狀態<select name="狀態"></select></label>
+      <label>付款狀態<select name="付款狀態"></select></label>
+      <label class="wide">備註<textarea name="備註"></textarea>
+        <span class="hint" style="display:block">出生資料、健康和創傷等私密內容，不用寫在這裡。</span></label>
+      <p class="wide hint" id="err" role="alert" style="color:var(--pink-ink);margin:0" hidden></p>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn danger" id="del">刪除</button><span class="gap"></span>
+      <button type="button" class="btn" id="cancel">取消</button>
+      <button class="btn main">儲存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ask" class="ask" aria-labelledby="aTitle"><div class="sheet">
+  <h2 id="aTitle"></h2><p id="aText"></p><div class="tools" id="aBtns"></div>
+</div></dialog>
+<div class="toast" id="toast" role="status" hidden><span></span><button>復原</button></div>
+
+<script>
+'use strict';
+const COLS = ['稱呼','聯絡方式','來源','方案','需求','預約時間','狀態','備註','付款狀態'];
+const OPTS = {
+  來源: ['IG','朋友介紹','Podcast','課程同學','舊客人','其他'],
+  方案: ['人類圖解讀','人類圖工作坊','人類圖導航課','精油蠟燭課','一對一催眠','孕產陪伴','其他'],
+  狀態: ['待敲時間','待匯款','已確認','已完成','取消'],
+  付款狀態: ['未付','部分付款','已付'],
+};
+const KEY = 'dordorland-cases-v1';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* ---------- 儲存 ---------- */
+let db = { rows: [], changes: 0, exported: '' };
+let broken = false;
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved && Array.isArray(saved.rows)) db = saved;
+  } catch (e) { broken = true; }
+}
+// 先寫進瀏覽器，成功才更新畫面，免得看起來有存、其實沒存
+function commit(rows, extra) {
+  if (broken) { toast('讀不到原本的資料，為了不蓋掉它，先停止儲存。'); return false; }
+  const next = { ...db, rows, changes: db.changes + 1, ...extra };
+  try { localStorage.setItem(KEY, JSON.stringify(next)); }
+  catch (e) { toast('沒有存成功，瀏覽器空間可能滿了，請先匯出備份。'); return false; }
+  db = next; render(); return true;
+}
+addEventListener('storage', e => { if (e.key === KEY || e.key === null) { db = { rows: [], changes: 0, exported: '' }; load(); render(); } });
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+
+/* ---------- 判斷規則 ---------- */
+// 還沒填付款狀態，但還在敲時間或等匯款的，也算未付款；取消的不算
+const unpaid = r => r.狀態 !== '取消' && (r.付款狀態 === '未付' || (!r.付款狀態 && ['待敲時間','待匯款'].includes(r.狀態)));
+const toBook = r => r.狀態 === '待敲時間' && !r.預約時間;
+const FILTERS = [
+  ['all','全部', () => true],
+  ['unpaid','未付款', unpaid],
+  ['part','部分付款', r => r.付款狀態 === '部分付款'],
+  ['paid','已付', r => r.付款狀態 === '已付'],
+  ['blank','未填', r => !r.付款狀態 && !unpaid(r)],
+];
+let pay = 'all', booking = false;
+
+/* ---------- 日期 ---------- */
+const pad = n => String(n).padStart(2, '0');
+// 認得 2026/1/5、2026-01-05 09:30、2026/1/5 下午 1:30；認不得回傳 null
+function readDate(s) {
+  s = String(s).trim(); if (!s) return '';
+  const m = s.match(/^(\d{4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})日?(?:[T\s]+(上午|下午|AM|PM)?\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?)?$/i);
+  if (!m) return null;
+  const [, y, mo, d, a, h, mi, b] = m, day = new Date(+y, mo - 1, +d);
+  if (day.getMonth() !== mo - 1 || day.getDate() !== +d) return null;
+  let out = `${y}-${pad(mo)}-${pad(d)}`;
+  if (h != null) {
+    let hour = +h; const half = (a || b || '').toUpperCase();
+    if (half === '下午' || half === 'PM') { if (hour < 12) hour += 12; }
+    else if ((half === '上午' || half === 'AM') && hour === 12) hour = 0;
+    if (hour > 23 || +mi > 59) return null;
+    out += `T${pad(hour)}:${mi}`;
+  }
+  return out;
+}
+const csvDate = s => s.replace(/-/g, '/').replace('T', ' ');
+const showDate = s => {
+  const [y, m, d] = s.slice(0, 10).split('-').map(Number);
+  return `${y}/${m}/${d}（${'日一二三四五六'[new Date(y, m - 1, d).getDay()]}）${s.slice(11)}`;
+};
+
+/* ---------- 畫面 ---------- */
+function visible() {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const test = FILTERS.find(f => f[0] === pay)[2];
+  let rows = db.rows.filter(r => test(r) && (!booking || toBook(r)) && words.every(w =>
+    COLS.some(c => (c === '預約時間' && r[c] ? showDate(r[c]) + ' ' + csvDate(r[c]) : r[c]).toLowerCase().includes(w))));
+  const by = $('sort').value;
+  if (by === 'new') return rows.reverse();
+  const dir = by === 'late' ? -1 : 1;
+  return rows.sort((a, b) => !a.預約時間 - !b.預約時間 || dir * a.預約時間.localeCompare(b.預約時間));
+}
+function tag(text, tone) { return el('span', 'tag ' + (tone || ''), text); }
+function card(r) {
+  const b = el('button', 'card'); b.type = 'button'; b.onclick = () => openEdit(r.id);
+  const top = el('div', 'top');
+  const payText = r.付款狀態 || (unpaid(r) ? '未付' : '付款未填');
+  top.append(el('span', 'name', r.稱呼), tag(payText, { 未付:'pink', 部分付款:'pink', 已付:'blue' }[payText]));
+  b.append(top);
+  const tags = el('div', 'tags');
+  if (r.方案) tags.append(tag(r.方案, 'green'));
+  if (r.狀態) tags.append(tag(r.狀態, { 待敲時間:'pink', 待匯款:'pink', 已確認:'blue' }[r.狀態]));
+  if (tags.children.length) b.append(tags);
+  b.append(el('span', r.預約時間 ? 'when' : 'meta', r.預約時間 ? showDate(r.預約時間) : '還沒有預約時間'));
+  if (r.需求) b.append(el('span', 'clip', r.需求));
+  const meta = [r.聯絡方式, r.來源 && '來源：' + r.來源].filter(Boolean).join('　');
+  if (meta) b.append(el('span', 'meta', meta));
+  if (r.備註) b.append(el('span', 'meta clip', r.備註));
+  return b;
+}
+function setStat(id, n, note, on) { const s = $(id); s.querySelector('b').textContent = n; s.querySelector('small').textContent = note; s.setAttribute('aria-pressed', on); }
+function render() {
+  const all = db.rows, num = f => all.filter(f).length;
+  const part = num(FILTERS[2][2]), blank = num(FILTERS[4][2]);
+  setStat('sAll', all.length, '筆預約', pay === 'all' && !booking);
+  setStat('sPay', num(unpaid), part ? `另有 ${part} 筆部分付款` : '', pay === 'unpaid');
+  setStat('sBook', num(toBook), '', booking);
+  $('chips').replaceChildren(...FILTERS.map(([k, name, f]) => {
+    const c = el('button', 'chip', `${name} ${num(f)}`); c.type = 'button';
+    c.setAttribute('aria-pressed', pay === k); c.onclick = () => { pay = k; render(); }; return c;
+  }));
+  const rows = visible();
+  $('list').replaceChildren(...rows.map(card));
+  $('count').textContent = all.length ? `顯示 ${rows.length} 筆${booking ? '（只看待約時間）' : ''}` : '';
+  const box = $('empty'); box.hidden = rows.length > 0;
+  if (!rows.length) {
+    const tools = el('div', 'tools');
+    const btn = (t, f, m) => { const x = el('button', 'btn ' + (m || ''), t); x.type = 'button'; x.onclick = f; tools.append(x); };
+    if (all.length) {
+      btn('清除搜尋和篩選', reset);
+      box.replaceChildren(el('h2', '', '沒有符合的資料'), el('p', '', '換個關鍵字，或清除篩選再看看。'), tools);
+    } else {
+      btn('新增第一筆', () => openEdit(), 'main'); btn('匯入 CSV', pickFile); btn('先放 3 筆範例', samples);
+      box.replaceChildren(el('h2', '', '這裡還是空的'), el('p', '', '可以新增第一筆，或把 Google 試算表下載成 CSV 後匯入。'), tools);
+    }
+  }
+  $('backup').textContent = broken ? '讀不到原本存的資料，目前不會儲存任何變更。'
+    : (db.exported ? `上次匯出：${showDate(db.exported)}。` : all.length ? '還沒有匯出備份過。' : '')
+      + (db.changes && db.exported ? `之後有 ${db.changes} 次變更還沒備份。` : '');
+}
+function reset() { $('q').value = ''; pay = 'all'; booking = false; render(); }
+
+let timer;
+function toast(text, undo) {
+  const t = $('toast'), b = t.querySelector('button');
+  t.querySelector('span').textContent = text; b.hidden = !undo;
+  b.onclick = () => { t.hidden = true; undo(); };
+  t.hidden = false; clearTimeout(timer); timer = setTimeout(() => { t.hidden = true; }, undo ? 9000 : 5000);
+}
+// 回傳按下的按鈕代號；按 Esc 等於取消
+function ask(title, text, buttons) {
+  return new Promise(done => {
+    const d = $('ask'); let answer = '';
+    $('aTitle').textContent = title; $('aText').textContent = text;
+    $('aBtns').replaceChildren(...buttons.map(([key, name, cls]) => {
+      const b = el('button', 'btn ' + (cls || ''), name); b.type = 'button'; b.onclick = () => { answer = key; d.close(); }; return b;
+    }));
+    d.onclose = () => done(answer); d.showModal();
+  });
+}
+
+/* ---------- 新增、編輯、刪除 ---------- */
+const form = $('edit').querySelector('form');
+let editing = null, before = '';
+const formState = () => JSON.stringify([...new FormData(form)]);
+function openEdit(id) {
+  const r = db.rows.find(x => x.id === id); editing = r ? id : null;
+  const v = r || { 狀態: '待敲時間', 付款狀態: '未付' };
+  for (const c in OPTS) {
+    const list = v[c] && !OPTS[c].includes(v[c]) ? [...OPTS[c], v[c]] : OPTS[c];
+    form.elements[c].replaceChildren(new Option('（未填）', ''), ...list.map(o => new Option(o, o)));
+  }
+  for (const c of COLS) if (c !== '預約時間') form.elements[c].value = v[c] || '';
+  form.elements.d.value = (v.預約時間 || '').slice(0, 10); form.elements.t.value = (v.預約時間 || '').slice(11);
+  $('eTitle').textContent = r ? '編輯：' + r.稱呼 : '新增預約';
+  $('del').hidden = !r; $('err').hidden = true;
+  before = formState(); $('edit').showModal(); form.querySelector('.fields').scrollTop = 0;
+  (r ? $('eTitle') : form.elements.稱呼).focus();
+}
+async function closeEdit() {
+  if (formState() !== before && await ask('要放棄修改嗎？', '剛剛填的內容還沒有儲存。', [['','繼續編輯'],['ok','放棄修改','danger']]) !== 'ok') return;
+  $('edit').close();
+}
+$('edit').addEventListener('cancel', e => { e.preventDefault(); closeEdit(); });
+$('cancel').onclick = closeEdit;
+form.onsubmit = e => {
+  e.preventDefault();
+  const f = form.elements, fail = (m, n) => { $('err').textContent = m; $('err').hidden = false; f[n].focus(); };
+  if (!f.稱呼.value.trim()) return fail('請填稱呼，才找得到這位客人。', '稱呼');
+  if (f.d.validity.badInput || f.t.validity.badInput) return fail('日期或時間沒有填完整。', 'd');
+  if (f.t.value && !f.d.value) return fail('有填時間，還差日期。', 'd');
+  const r = { id: editing || newId() };
+  for (const c of COLS) r[c] = c === '預約時間' ? (f.d.value ? f.d.value + (f.t.value ? 'T' + f.t.value : '') : '') : f[c].value.trim();
+  const exists = db.rows.some(x => x.id === editing);
+  if (commit(exists ? db.rows.map(x => x.id === editing ? r : x) : [...db.rows, r])) { $('edit').close(); toast(exists ? '已更新' : '已新增'); }
+};
+$('del').onclick = async () => {
+  const id = editing, i = db.rows.findIndex(x => x.id === id), r = db.rows[i];
+  if (!r) return $('edit').close();
+  if (await ask(`要刪除「${r.稱呼}」這一筆嗎？`, '刪除後，畫面下方有幾秒可以按「復原」。', [['','先不要'],['ok','刪除','danger']]) !== 'ok') return;
+  if (!commit(db.rows.filter(x => x.id !== id))) return;
+  $('edit').close();
+  toast(`已刪除「${r.稱呼}」`, () => { const rows = [...db.rows]; rows.splice(i, 0, r); commit(rows); });
+};
+function samples() {
+  const make = v => ({ id: newId(), ...Object.fromEntries(COLS.map(c => [c, ''])), ...v });
+  commit([
+    make({ 稱呼:'範例・小葉', 聯絡方式:'LINE：sample_leaf', 來源:'IG', 方案:'人類圖解讀', 需求:'想釐清轉職方向', 狀態:'待敲時間', 付款狀態:'未付', 備註:'這是範例，可以刪除' }),
+    make({ 稱呼:'範例・阿芽', 聯絡方式:'IG：sample_sprout', 來源:'朋友介紹', 方案:'孕產陪伴', 需求:'想安心迎接寶寶', 預約時間:'2027-01-12T13:30', 狀態:'已確認', 付款狀態:'部分付款', 備註:'這是範例，可以刪除' }),
+    make({ 稱呼:'範例・小花', 聯絡方式:'LINE：sample_flower', 來源:'舊客人', 方案:'精油蠟燭課', 需求:'想自己做蠟燭', 預約時間:'2026-12-12T13:00', 狀態:'已完成', 付款狀態:'已付', 備註:'這是範例，可以刪除' }),
+  ]);
+}
+
+/* ---------- CSV ---------- */
+// = + - @ 開頭的字前面加 '，免得 Excel 當成公式；匯入時會拿掉
+const cell = s => { if (/^'*[=+\-@\t]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const toCSV = rows => '\uFEFF' + [COLS, ...rows.map(r => COLS.map(c => c === '預約時間' ? csvDate(r[c]) : r[c]))]
+  .map(r => r.map(cell).join(',')).join('\r\n') + '\r\n';
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const first = text.split(/\r?\n/, 1)[0];
+  const sep = [',', '\t', ';'].reduce((a, b) => first.split(b).length > first.split(a).length ? b : a);
+  const out = [[]]; let s = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) { if (ch !== '"') s += ch; else if (text[i + 1] === '"') { s += '"'; i++; } else quoted = false; }
+    else if (ch === '"' && !s) quoted = true;
+    else if (ch === sep) { out.at(-1).push(s); s = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; out.at(-1).push(s); s = ''; out.push([]); }
+    else s += ch;
+  }
+  if (quoted) throw new Error('檔案好像不完整，有一格的引號沒有結束。');
+  out.at(-1).push(s);
+  return out.filter(r => r.some(x => x.trim()));
+}
+function readCSV(text) {
+  const [head = [], ...body] = parseCSV(text), names = head.map(h => h.trim());
+  if (!names.includes('稱呼')) throw new Error('第一列找不到「稱呼」這個欄位，請確認是從資料庫匯出的檔案。');
+  const at = Object.fromEntries(COLS.map(c => [c, names.indexOf(c)]));
+  let skipped = 0; const rows = [];
+  for (const line of body) {
+    const r = { id: newId() };
+    for (const c of COLS) r[c] = (line[at[c]] || '').trim().replace(/^'(?='*[=+\-@\t])/, '');
+    if (!r.稱呼) { skipped++; continue; }
+    const d = readDate(r.預約時間);
+    if (d === null) { r.備註 = [r.備註, '原本寫的預約時間：' + r.預約時間].filter(Boolean).join('｜'); r.預約時間 = ''; } else r.預約時間 = d;
+    rows.push(r);
+  }
+  return { rows, skipped, missing: COLS.filter(c => at[c] < 0) };
+}
+const touch = matchMedia('(pointer: coarse)').matches;
+function download(file) {
+  const a = el('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+$('exp').onclick = async () => {
+  if (!db.rows.length) return toast('目前沒有資料可以匯出。');
+  const n = new Date(), day = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
+  const file = new File([toCSV(db.rows)], `朵嶼個案資料庫_${day}.csv`, { type: 'text/csv' });
+  // 手機用系統的分享選單，可以選「儲存到檔案」；電腦直接下載
+  if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); }
+    catch (e) { if (e.name === 'AbortError') return; download(file); }
+  } else download(file);
+  if (commit(db.rows, { changes: 0, exported: `${day}T${pad(n.getHours())}:${pad(n.getMinutes())}` })) toast(`已匯出全部 ${db.rows.length} 筆`);
+};
+const pickFile = () => $('file').click();
+$('imp').onclick = pickFile;
+$('file').onchange = async () => {
+  const file = $('file').files[0]; $('file').value = ''; if (!file) return;
+  let got;
+  try {
+    const bytes = await file.arrayBuffer(); let text;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+    catch (e) { text = new TextDecoder('big5').decode(bytes); } // 舊版 Excel 存的中文 CSV
+    got = readCSV(text);
+    if (!got.rows.length) throw new Error('檔案裡沒有可以匯入的資料。');
+  } catch (e) { return ask('沒辦法匯入', e.message, [['','知道了','main']]); }
+  const same = r => JSON.stringify(COLS.map(c => r[c]));
+  const have = new Set(db.rows.map(same)), fresh = got.rows.filter(r => !have.has(same(r)));
+  const notes = [`檔案裡有 ${got.rows.length} 筆。`];
+  if (got.missing.length) notes.push(`檔案少了這些欄位，會先留空：${got.missing.join('、')}`);
+  if (got.skipped) notes.push(`${got.skipped} 列沒有稱呼，會略過。`);
+  if (db.rows.length) notes.push(`\n加入：保留現在的 ${db.rows.length} 筆，再加上 ${fresh.length} 筆不同的。\n取代：清掉現在的資料，只留檔案裡的。`);
+  const how = await ask('匯入 CSV', notes.join('\n'), db.rows.length
+    ? [['','取消'],['replace','全部取代','danger'],['add','加入','main']] : [['','取消'],['replace','匯入','main']]);
+  if (!how) return;
+  const old = db.rows, rows = how === 'add' ? [...old, ...fresh] : got.rows;
+  if (commit(rows)) { reset(); toast(`匯入完成，現在共 ${rows.length} 筆`, () => commit(old)); }
+};
+
+/* ---------- 開始 ---------- */
+$('new').onclick = () => openEdit();
+$('q').oninput = $('sort').onchange = render;
+$('sAll').onclick = reset;
+$('sPay').onclick = () => { pay = pay === 'unpaid' ? 'all' : 'unpaid'; render(); };
+$('sBook').onclick = () => { booking = !booking; render(); };
+load(); render();
+// 放在網址上時：存一份在手機裡，沒網路也能開；還沒加到主畫面就先提醒
+if (location.protocol.startsWith('http')) {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (touch && !installed) {
+    const ios = /iPhone|iPad|Mac/.test(navigator.userAgent);
+    $('tip').append(el('b', '', '先加到主畫面，再開始記'), ios
+      ? '在 Safari 按下方的「分享」，選「加入主畫面」，之後都從主畫面的圖示打開。這一頁和主畫面的資料是分開的。'
+      : '在 Chrome 按右上角「⋮」，選「加到主畫面」或「安裝應用程式」，之後從主畫面的圖示打開。');
+    $('tip').hidden = false;
+  }
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+</script>
+</body>
+</html>
