@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- 擋掉所有對外連線：資料只留在這個瀏覽器 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<!-- 只准連到自己的 Google 試算表程式，其他對外連線都擋掉 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#eef4e8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -30,6 +30,10 @@ button{cursor:pointer}
 main{max-width:1040px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 18px 110px}
 .tip{background:var(--water);color:var(--water-ink);border-radius:18px;padding:14px 18px;margin:18px 0 0;font-size:15px}
 .tip b{display:block}
+#sync .tools{margin-top:10px}
+#sync .btn{min-height:40px;padding:6px 15px;font-size:14px}
+.view ::placeholder{color:transparent}
+.view input,.view select:disabled,.view textarea{background:var(--bg);color:var(--ink);opacity:1}
 header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 h1{font-size:26px;margin:0;line-height:1.3;letter-spacing:.03em}
 header p{margin:2px 0 0;color:var(--soft);font-size:14px}
@@ -118,6 +122,10 @@ textarea{min-height:84px;resize:vertical;display:block}
     <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
   </header>
   <div class="tip" id="tip" hidden></div>
+  <section class="tip" id="sync" aria-label="試算表連線">
+    <b id="syncTitle"></b><span id="syncText" role="status"></span>
+    <div class="tools" id="syncBtns"></div>
+  </section>
 
   <section class="stats" aria-label="統計">
     <button class="stat" id="sAll"><span>總數</span><b></b><small></small></button>
@@ -140,7 +148,7 @@ textarea{min-height:84px;resize:vertical;display:block}
 
   <footer>
     <p id="backup"></p>
-    <p>資料只存在這個瀏覽器，不會上傳。換裝置、換瀏覽器或清除瀏覽資料，都會看不到，記得偶爾匯出 CSV 備份。</p>
+    <p id="note">資料只存在這個瀏覽器，不會上傳。換裝置、換瀏覽器或清除瀏覽資料，都會看不到，記得偶爾匯出 CSV 備份。</p>
   </footer>
 </main>
 
@@ -164,11 +172,18 @@ textarea{min-height:84px;resize:vertical;display:block}
     <div class="foot">
       <button type="button" class="btn danger" id="del">刪除</button><span class="gap"></span>
       <button type="button" class="btn" id="cancel">取消</button>
-      <button class="btn main">儲存</button>
+      <button class="btn main" id="save">儲存</button>
     </div>
   </form>
 </dialog>
 
+<dialog id="conn" aria-labelledby="cTitle"><form class="sheet" novalidate>
+  <h2 id="cTitle">連線 Google 試算表</h2>
+  <p>打開「朵嶼客戶資料庫」的「手機連線碼」分頁，複製第一格，貼在這裡。</p>
+  <label>連線碼<input name="code" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <p class="hint" id="cErr" role="alert" style="color:var(--pink-ink);min-height:1.6em"></p>
+  <div class="tools" style="justify-content:flex-end"><button type="button" class="btn" id="cNo">取消</button><button class="btn main" id="cYes">連線</button></div>
+</form></dialog>
 <dialog id="ask" class="ask" aria-labelledby="aTitle"><div class="sheet">
   <h2 id="aTitle"></h2><p id="aText"></p><div class="tools" id="aBtns"></div>
 </div></dialog>
@@ -276,6 +291,7 @@ function card(r) {
 }
 function setStat(id, n, note, on) { const s = $(id); s.querySelector('b').textContent = n; s.querySelector('small').textContent = note; s.setAttribute('aria-pressed', on); }
 function render() {
+  $('imp').hidden = $('new').hidden = !!link;
   const all = db.rows, num = f => all.filter(f).length;
   const part = num(FILTERS[2][2]), blank = num(FILTERS[4][2]);
   setStat('sAll', all.length, '筆預約', pay === 'all' && !booking);
@@ -295,12 +311,16 @@ function render() {
     if (all.length) {
       btn('清除搜尋和篩選', reset);
       box.replaceChildren(el('h2', '', '沒有符合的資料'), el('p', '', '換個關鍵字，或清除篩選再看看。'), tools);
+    } else if (link) {
+      box.replaceChildren(el('h2', '', '還沒有資料'), el('p', '', '試算表有資料後，按「立即更新」就會出現。'));
     } else {
       btn('新增第一筆', () => openEdit(), 'main'); btn('匯入 CSV', pickFile); btn('先放 3 筆範例', samples);
       box.replaceChildren(el('h2', '', '這裡還是空的'), el('p', '', '可以新增第一筆，或把 Google 試算表下載成 CSV 後匯入。'), tools);
     }
   }
-  $('backup').textContent = broken ? '讀不到原本存的資料，目前不會儲存任何變更。'
+  $('note').textContent = link ? '資料讀自你的 Google 試算表，並在這台裝置留一份，沒網路也看得到。App 不會改動試算表。' : LOCAL_NOTE;
+  renderSync();
+  $('backup').textContent = link && !broken ? '' : broken ? '讀不到原本存的資料，目前不會儲存任何變更。'
     : (db.exported ? `上次匯出：${showDate(db.exported)}。` : all.length ? '還沒有匯出備份過。' : '')
       + (db.changes && db.exported ? `之後有 ${db.changes} 次變更還沒備份。` : '');
 }
@@ -330,6 +350,7 @@ const form = $('edit').querySelector('form');
 let editing = null, before = '';
 const formState = () => JSON.stringify([...new FormData(form)]);
 function openEdit(id) {
+  if (link && !id) return;
   const r = db.rows.find(x => x.id === id); editing = r ? id : null;
   const v = r || { 狀態: '待敲時間', 付款狀態: '未付' };
   for (const c in OPTS) {
@@ -338,8 +359,12 @@ function openEdit(id) {
   }
   for (const c of COLS) if (c !== '預約時間') form.elements[c].value = v[c] || '';
   form.elements.d.value = (v.預約時間 || '').slice(0, 10); form.elements.t.value = (v.預約時間 || '').slice(11);
-  $('eTitle').textContent = r ? '編輯：' + r.稱呼 : '新增預約';
-  $('del').hidden = !r; $('err').hidden = true;
+  $('eTitle').textContent = link ? r.稱呼 : r ? '編輯：' + r.稱呼 : '新增預約';
+  // 連線時只能看，要改就到試算表改
+  form.classList.toggle('view', !!link); $('save').hidden = !!link; $('cancel').textContent = link ? '關閉' : '取消';
+  for (const f of form.querySelectorAll('.fields input,.fields textarea')) f.readOnly = !!link;
+  for (const f of form.querySelectorAll('.fields select')) f.disabled = !!link;
+  $('del').hidden = !r || !!link; $('err').hidden = true;
   before = formState(); $('edit').showModal(); form.querySelector('.fields').scrollTop = 0;
   (r ? $('eTitle') : form.elements.稱呼).focus();
 }
@@ -350,7 +375,7 @@ async function closeEdit() {
 $('edit').addEventListener('cancel', e => { e.preventDefault(); closeEdit(); });
 $('cancel').onclick = closeEdit;
 form.onsubmit = e => {
-  e.preventDefault();
+  e.preventDefault(); if (link) return;
   const f = form.elements, fail = (m, n) => { $('err').textContent = m; $('err').hidden = false; f[n].focus(); };
   if (!f.稱呼.value.trim()) return fail('請填稱呼，才找得到這位客人。', '稱呼');
   if (f.d.validity.badInput || f.t.validity.badInput) return fail('日期或時間沒有填完整。', 'd');
@@ -399,9 +424,10 @@ function parseCSV(text) {
   out.at(-1).push(s);
   return out.filter(r => r.some(x => x.trim()));
 }
-function readCSV(text) {
-  const [head = [], ...body] = parseCSV(text), names = head.map(h => h.trim());
-  if (!names.includes('稱呼')) throw new Error('第一列找不到「稱呼」這個欄位，請確認是從資料庫匯出的檔案。');
+const readCSV = text => readTable(parseCSV(text));
+function readTable(table) {
+  const [head = [], ...body] = table, names = head.map(h => h.trim());
+  if (!names.includes('稱呼')) throw new Error('第一列找不到「稱呼」這個欄位，請確認是客戶資料庫的內容。');
   const at = Object.fromEntries(COLS.map(c => [c, names.indexOf(c)]));
   let skipped = 0; const rows = [];
   for (const line of body) {
@@ -455,13 +481,81 @@ $('file').onchange = async () => {
   if (commit(rows)) { reset(); toast(`匯入完成，現在共 ${rows.length} 筆`, () => commit(old)); }
 };
 
+/* ---------- 連線 Google 試算表（只讀） ---------- */
+const LINK = 'dordorland-link-v1', LOCAL_NOTE = $('note').textContent;
+let link = null, busy = false, problem = '';
+function loadLink() { try { link = JSON.parse(localStorage.getItem(LINK)); } catch (e) { link = null; } }
+function readCode(s) {
+  const m = s.replace(/[\s"']/g, '').match(/^(https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec)\|(\w{32,})$/);
+  return m && { url: m[1], key: m[2] };
+}
+async function fetchRows(l) {
+  let data;
+  try {
+    const res = await fetch(l.url, { method: 'POST', body: JSON.stringify({ key: l.key }), credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(30000) });
+    data = await res.json();
+  } catch (e) { throw new Error(navigator.onLine ? '暫時連不上試算表，等一下再試。' : '現在沒有網路。'); }
+  if (!data.ok) throw new Error('連線碼不對或已經換新，請重新貼一次。');
+  return readTable(data.rows).rows;
+}
+const nowText = () => { const n = new Date(); return `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}T${pad(n.getHours())}:${pad(n.getMinutes())}`; };
+const saveLink = l => { localStorage.setItem(LINK, JSON.stringify(l)); link = l; };
+async function pull(manual) {
+  if (!link || busy) return;
+  const l = link; busy = true; renderSync();
+  try {
+    const rows = await fetchRows(l);
+    if (link !== l) return; // 更新途中已經中斷連線
+    if (commit(rows, { changes: 0 })) { saveLink({ ...l, at: nowText() }); problem = ''; if (manual) toast(`已更新，共 ${rows.length} 筆`); }
+  } catch (e) { problem = e.message; }
+  finally { busy = false; lastPull = Date.now(); renderSync(); }
+}
+let lastPull = 0;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastPull > 60000) pull(); });
+addEventListener('online', () => pull());
+function renderSync() {
+  const btns = $('syncBtns'), add = (t, f) => { const b = el('button', 'btn', t); b.type = 'button'; b.disabled = busy; b.onclick = f; btns.append(b); };
+  btns.replaceChildren();
+  $('sync').hidden = !location.protocol.startsWith('http') && !link;
+  if (!link) {
+    $('syncTitle').textContent = '連線 Google 試算表'; $('syncText').textContent = '連上後會自動顯示最新資料，不用匯入 CSV。';
+    return add('貼上連線碼', openConn);
+  }
+  $('syncTitle').textContent = busy ? '更新中…' : problem ? '還沒更新到最新' : '已連線 Google 試算表';
+  $('syncText').textContent = [problem, link.at && `上次更新：${showDate(link.at)}`].filter(Boolean).join(' ');
+  add('立即更新', () => pull(true)); if (problem.includes('連線碼')) add('重新貼連線碼', openConn); add('中斷連線', unlink);
+}
+const conn = $('conn').querySelector('form');
+function openConn() { conn.reset(); $('cErr').textContent = ''; $('conn').showModal(); }
+$('cNo').onclick = () => $('conn').close();
+conn.onsubmit = async e => {
+  e.preventDefault(); if (busy) return;
+  const l = readCode(conn.elements.code.value), err = $('cErr');
+  if (!l) { err.textContent = '這組連線碼不完整，請把整格複製過來。'; return; }
+  busy = true; $('cYes').disabled = true; err.textContent = '連線中…';
+  try {
+    const rows = await fetchRows(l);
+    if (!link && db.rows.length && await ask('換成試算表的資料？', `這裡現在的 ${db.rows.length} 筆會被試算表的 ${rows.length} 筆取代。只存在這裡的內容，請先匯出備份。`, [['','取消'],['ok','取代並連線','main']]) !== 'ok') { err.textContent = ''; return; }
+    link = { ...l, at: nowText() };
+    if (!commit(rows, { changes: 0 })) { loadLink(); render(); return; }
+    saveLink(link); problem = ''; lastPull = Date.now(); $('conn').close(); reset(); toast(`連線成功，共 ${rows.length} 筆`);
+  } catch (x) { err.textContent = x.message; }
+  finally { busy = false; $('cYes').disabled = false; renderSync(); }
+};
+async function unlink() {
+  const how = await ask('要中斷連線嗎？', '這台裝置之後不會再更新。已經抓下來的資料，要留著還是清掉？', [['','先不要'],['keep','留著'],['clear','清掉','danger']]);
+  if (!how) return;
+  localStorage.removeItem(LINK); link = null; problem = '';
+  if (how === 'clear') commit([], { changes: 0, exported: '' }); else render();
+}
+
 /* ---------- 開始 ---------- */
 $('new').onclick = () => openEdit();
 $('q').oninput = $('sort').onchange = render;
 $('sAll').onclick = reset;
 $('sPay').onclick = () => { pay = pay === 'unpaid' ? 'all' : 'unpaid'; render(); };
 $('sBook').onclick = () => { booking = !booking; render(); };
-load(); render();
+loadLink(); load(); render(); pull();
 // 放在網址上時：存一份在手機裡，沒網路也能開；還沒加到主畫面就先提醒
 if (location.protocol.startsWith('http')) {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
